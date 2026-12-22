@@ -58,7 +58,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       intro:
         '수리최적화(Operations Research) 배경의 Operations Analyst입니다. PL-300과 LSSGB를 보유하며, 운영 데이터를 구조화하고 의사결정 문제를 모델링해 현업에서 쓰는 리포팅을 만듭니다.',
       projectsLead:
-        '아래 세 가지가 근거입니다. Elevator는 OR 관점의 의사결정 실험, Kream은 운영 데이터 구조화부터 Power BI 리포팅까지, Resume Aligner는 사람 검수를 전제로 한 자동화입니다.',
+        '아래 네 가지가 근거입니다. 토론토 공공자전거는 실제 이동 데이터를 쓴 최적화, Elevator는 OR 관점의 의사결정 실험, Kream은 운영 데이터 구조화부터 Power BI 리포팅까지, Resume Aligner는 사람 검수를 전제로 한 자동화입니다.',
       experienceHeading: '경력',
       projectsHeading: '프로젝트',
       certificationsHeading: '자격증',
@@ -101,7 +101,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       intro:
         'I am an Operations Analyst with a background in Mathematical Optimization (Operations Research), holding PL-300 and LSSGB credentials. I focus on structuring operational data, modeling decisions, and shipping reporting people actually use.',
       projectsLead:
-        'Three proof points below: Elevator for OR-style decision experiments, Kream for ops data → Power BI reporting, and Resume Aligner for automation under human review.',
+        'Four proof points below: Toronto Bike Share for optimization on real trip data, Elevator for OR-style decision experiments, Kream for ops data → Power BI reporting, and Resume Aligner for automation under human review.',
       experienceHeading: 'Experience',
       projectsHeading: 'Projects',
       certificationsHeading: 'Certifications',
