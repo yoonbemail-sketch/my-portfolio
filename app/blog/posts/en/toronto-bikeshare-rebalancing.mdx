@@ -1,5 +1,5 @@
 ---
-title: 'Toronto Bike Share: Overnight Rebalancing'
+title: 'Bike Share Toronto: Overnight Rebalancing'
 publishedAt: '2026-12-21'
 summary: 'Which downtown stations should start the morning full, and which empty? 7.8 million real trips, an optimization model, and a check against what the operator actually did.'
 ---
@@ -29,11 +29,11 @@ Every weekday morning, commuters empty some downtown stations and fill others. R
 
 ## Results
 
-**Measured directly, with no model**
+**What the data shows, before any model**
 
-- The 37 downtown stations studied had no bike or no free dock **12.3% of the time** between 6 and 10am. About half of all station-mornings hit one of the two at least once.
-- The operator moves **about 320 bikes a night** across the city, mainly from the office core and waterfront to residential areas around downtown.
-- Three office-area stations fill far beyond their dock count every morning. No overnight plan can fix those; staff clear about 470 bikes a day from them between 6 and 11am.
+- On working-day mornings from May to October 2025, the 37 stations studied had no bike or no free dock **12.3% of the time** between 6 and 10am. About half of all station-mornings hit one of the two at least once. All 37 are among the 40 busiest stations downtown.
+- The operator moves **about 320 bikes a night** across the city, mainly from the office core and waterfront to residential areas around downtown. This is inferred, not recorded: I count a bike as moved when its next ride starts at a different station from where its last one ended.
+- Three office-area stations receive far more bikes every morning than they have docks. No overnight plan can fix that. Changes in the station counts suggest staff clear about 470 bikes a day from them between 6 and 11am.
 
 **From the model**
 
@@ -51,7 +51,7 @@ Failed pickups and returns per morning. Trip data leaves out riders who found a 
 - **At the same effort, the plan only ties the operator on recorded trips.** It is about 16% better once missing riders are estimated, so that gain depends on the estimate.
 - **Moving about 20 more bikes a night helps either way:** 22% fewer failures than the operator on recorded trips, and 26% fewer with missing riders added.
 
-**What I would recommend:** set a separate target for each station from its own history, and test about 50 moves a night at these stations before going further.
+**What I would recommend:** the operator already moves bikes in the direction this plan suggests, so the more certain gain is in volume. I would test about 50 moves a night at these stations instead of about 31, and check whether they spend less time empty or full before going further.
 
 ## Limitations
 
