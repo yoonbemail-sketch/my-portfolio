@@ -53,7 +53,7 @@ I studied 37 downtown stations. On working days in September–October, the oper
 The trip data only has trips that worked. A rider who finds an empty station and leaves is not in it. So I estimated them:
 
 1. **Find when stations were empty.** The saved bike counts show when each station was empty or full.
-2. **Estimate how many riders came in that time.** I looked at how many people take a bike every 15 minutes when there are bikes, and assumed the same number came while it was empty. For example, if 3 people usually take a bike every 15 minutes and the station was empty for 15 minutes, I count 3 missed riders. Returns at full stations work the same way.
+2. **Estimate how many riders came in that time.** I do this separately for each station, each 15 minutes, and for pickups and returns. The usual number of pickups when there are bikes is applied to the same time of day when there are none. For example, Bay / Wellesley usually has 0.3 pickups from 6:00 to 6:15 and 7.2 from 8:45 to 9:00. So if it is empty for 15 minutes from 8:45, I count about 7 missed riders. Returns at full stations work the same way, and I adjust for how busy each morning was.
 3. **Add those riders and replay the morning.** If a rider arrives and there is no bike or free dock, that is a failure. I don't know exactly when missed riders came, so I ran it 10 times with random times and took the average.
 
 This adds about 190 pickups and returns each morning, 10% on top of the roughly 1,890 recorded. At Bay / Wellesley, it adds about 11 missed pickups to 33 recorded ones.
