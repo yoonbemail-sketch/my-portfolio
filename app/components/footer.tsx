@@ -48,6 +48,17 @@ export default function Footer({ locale }: { locale: Locale }) {
         <li>
           <a
             className="flex items-center hover:text-neutral-900 dark:hover:text-neutral-100"
+            rel="noopener noreferrer"
+            target="_blank"
+            href="https://github.com/yoonbemail-sketch"
+          >
+            <ArrowIcon />
+            <p className="ml-2 h-7">{t.footer.github}</p>
+          </a>
+        </li>
+        <li>
+          <a
+            className="flex items-center hover:text-neutral-900 dark:hover:text-neutral-100"
             href="/rss"
           >
             <ArrowIcon />

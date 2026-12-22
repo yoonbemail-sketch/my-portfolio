@@ -22,7 +22,7 @@ Operations analyst with a background in mathematical optimization (operations re
 
 ## Operating Context
 
-The public site is https://my-portfolio-omega-mocha-79.vercel.app/. Local development is `npm run dev` at http://localhost:3000. A reader switches language in the nav, scans the home page, and opens project case studies. Experience, education, and certifications live in `app/data/experience.ts` and are meant to stay aligned with LinkedIn and the resume hub.
+The public site is https://yoonlee.dev/. Local development is `npm run dev` at http://localhost:3000. A reader switches language in the nav, scans the home page, and opens project case studies. Experience, education, and certifications live in `app/data/experience.ts` and are meant to stay aligned with LinkedIn and the resume hub.
 
 ## Capabilities and Constraints
 
