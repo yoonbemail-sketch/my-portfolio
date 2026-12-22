@@ -4,14 +4,6 @@ publishedAt: '2026-07-10'
 summary: 'Local Analyze → Apply → Autofill workflow: match resume versions to a selected job tab, then fill ATS forms under applicant review.'
 ---
 
-## Demo
-
-[GitHub](https://github.com/yoonbemail-sketch/semantic-resume-aligner)
-
-Analyze and Autofill as separate sections, each with bookmark tabs and one GIF slot.
-
-<DemoGifSections locale="en" />
-
 ## Problem
 
 How can repetitive ATS applications be accelerated without unsupervised submission, and without pasting job URLs into a third-party service?
@@ -29,17 +21,16 @@ Operating constraints: no automatic submit; fill visibility; curated hub fields 
 
 ## Results
 
-- Local **Analyze → Apply → Autofill** pipeline is implemented and documented on GitHub
+- Local **Analyze → Apply → Autofill** pipeline is implemented and runs locally
 - Recommendation labels: `APPLY` / `APPLY_WITH_CAUTION` / `DO_NOT_APPLY` / `NEEDS_REVIEW`
 - Catalog coverage includes Workday, Greenhouse, SuccessFactors, Dayforce, Phenom, Jobvite, Oracle Cloud, and similar hosts
-- A field-level validation table (ATS × fields filled × failure modes) and a published accuracy sample are forthcoming
 
 ## Limitations
 
 - Unsupervised end-to-end submission is out of scope
 - ATS coverage is incomplete and DOM-signature based; new portals need catalog or adapter work
 - Recommendation labels do not yet have a published accuracy sample
-- The private resume hub remains local; this post does not include personal data
+- The source code is private and the resume hub stays local; this post does not include personal data
 
 ## Stack
 

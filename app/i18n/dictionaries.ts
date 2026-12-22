@@ -27,6 +27,7 @@ type Dictionary = {
   footer: {
     email: string
     linkedin: string
+    github: string
     rss: string
     copyright: string
   }
@@ -71,6 +72,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     footer: {
       email: '이메일',
       linkedin: 'LinkedIn',
+      github: 'GitHub',
       rss: 'RSS',
       copyright: 'Yoon Lee · Operations Analyst',
     },
@@ -114,6 +116,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     footer: {
       email: 'email',
       linkedin: 'linkedin',
+      github: 'github',
       rss: 'rss',
       copyright: 'Yoon Lee · Operations Analyst',
     },

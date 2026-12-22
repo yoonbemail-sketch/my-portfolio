@@ -77,7 +77,8 @@ export function formatDate(
   let targetDate = new Date(date)
 
   let fullDate = targetDate.toLocaleString(locale === 'ko' ? 'ko-KR' : 'en-US', {
-    month: 'long',
+    // Listings use the short month so dates fit the 7.5rem rail.
+    month: includeRelative ? 'long' : 'short',
     day: 'numeric',
     year: 'numeric',
   })
