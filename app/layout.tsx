@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     template: '%s · Yoon Lee',
   },
   description:
-    'Portfolio of an Operations Analyst specializing in mathematical optimization, Power BI, and process improvement.',
+    'Waterloo optimization graduate looking for an Operations Analyst role in Toronto. Projects in optimization, Power BI, and simulation.',
   openGraph: {
     title: 'Yoon Lee · Operations Analyst',
     description:
-      'Portfolio of an Operations Analyst specializing in mathematical optimization, Power BI, and process improvement.',
+      'Waterloo optimization graduate looking for an Operations Analyst role in Toronto. Projects in optimization, Power BI, and simulation.',
     url: baseUrl,
     siteName: 'Yoon Lee · Portfolio',
     locale: 'en_US',
