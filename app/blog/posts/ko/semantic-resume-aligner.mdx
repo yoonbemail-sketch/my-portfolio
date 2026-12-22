@@ -4,14 +4,6 @@ publishedAt: '2026-07-10'
 summary: '로컬 Analyze → Apply → Autofill 워크플로. 선택한 채용 탭에 이력서 버전을 매칭하고, 지원자 검수 하에 ATS 폼을 채웁니다.'
 ---
 
-## Demo
-
-[GitHub](https://github.com/yoonbemail-sketch/semantic-resume-aligner)
-
-Analyze와 Autofill을 섹션으로 나누고, 각 섹션은 책갈피 탭과 GIF 슬롯 하나를 사용합니다.
-
-<DemoGifSections locale="ko" />
-
 ## Problem
 
 반복적인 ATS 지원을 어떻게 줄이되, 검수 없는 자동 제출과 채용 URL을 외부 서비스에 붙여넣는 방식은 피할 수 있을까?
@@ -29,17 +21,16 @@ Analyze와 Autofill을 섹션으로 나누고, 각 섹션은 책갈피 탭과 GI
 
 ## Results
 
-- 로컬 **Analyze → Apply → Autofill** 파이프라인이 구현되어 있으며 GitHub에 문서화됨
+- 로컬 **Analyze → Apply → Autofill** 파이프라인이 구현되어 로컬에서 동작함
 - 추천 라벨: `APPLY` / `APPLY_WITH_CAUTION` / `DO_NOT_APPLY` / `NEEDS_REVIEW`
 - 카탈로그 대상: Workday, Greenhouse, SuccessFactors, Dayforce, Phenom, Jobvite, Oracle Cloud 등
-- 필드 단위 검증 표(ATS × 채움 필드 × 실패 모드)와 공개 정확도 샘플은 추후 공개 예정
 
 ## Limitations
 
 - 검수 없는 전 구간 자동 제출은 범위 밖입니다
 - ATS 커버리지는 부분적이며 DOM signature에 의존합니다. 새 포털에는 카탈로그 또는 어댑터 작업이 필요합니다
 - 추천 라벨의 공개 정확도 샘플은 아직 없습니다
-- 비공개 resume hub는 로컬에 유지되며, 이 글에는 개인 데이터를 포함하지 않습니다
+- 소스 코드는 비공개이고 resume hub는 로컬에 유지되며, 이 글에는 개인 데이터를 포함하지 않습니다
 
 ## Stack
 

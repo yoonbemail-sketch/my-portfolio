@@ -24,7 +24,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Live
 
-https://my-portfolio-omega-mocha-79.vercel.app/
+https://yoonlee.dev/
 
 ## Deploy
 
