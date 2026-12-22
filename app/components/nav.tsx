@@ -7,8 +7,8 @@ export function Navbar({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
   const navItems = [
     { href: '/', name: t.nav.home },
-    { href: '/#experience', name: t.nav.experience },
     { href: '/#projects', name: t.nav.projects },
+    { href: '/#experience', name: t.nav.experience },
     { href: '/#certifications', name: t.nav.certifications },
     { href: '/#education', name: t.nav.education },
   ]
@@ -17,11 +17,11 @@ export function Navbar({ locale }: { locale: Locale }) {
     <aside className="-ml-[8px] mb-8 tracking-tight">
       <div className="lg:sticky lg:top-20">
         <nav
-          className="flex flex-row items-center justify-between relative px-0 pb-0 md:overflow-auto scroll-pr-6 md:relative"
+          className="flex flex-row items-baseline justify-between relative px-0 pb-0 sm:items-center md:overflow-auto scroll-pr-6 md:relative"
           id="nav"
           aria-label="Primary"
         >
-          <div className="flex flex-row space-x-0 pr-4">
+          <div className="flex flex-row flex-wrap space-x-0 pr-4">
             {navItems.map(({ href, name }) => {
               return (
                 <Link

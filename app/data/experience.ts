@@ -16,6 +16,7 @@ export type EducationItem = {
   degree: string
   school: string
   detail: string
+  award?: string
 }
 
 export type CertificationItem = {
@@ -24,13 +25,24 @@ export type CertificationItem = {
   name: string
   issuer: string
   href: string
+  note?: string
 }
 
 /** Public subset for the portfolio. Keep in sync with LinkedIn / resume hub. */
 const experienceEn: ExperienceItem[] = [
   {
+    id: 'turing',
+    dateLabel: '2026',
+    title: 'AI Quality Analyst',
+    employer: 'Turing Enterprises · project-based',
+    location: 'Remote',
+    summary:
+      'A short remote project reviewing AI model outputs for logic and data-quality errors.',
+    highlights: [],
+  },
+  {
     id: 'sneaker-resale',
-    dateLabel: '2022–Present',
+    dateLabel: '2019–Present',
     title: 'Sneaker Resale Operator',
     employer: 'Self-employed',
     location: 'Canada / South Korea',
@@ -73,7 +85,7 @@ const experienceEn: ExperienceItem[] = [
   {
     id: 'within-company',
     dateLabel: 'Jan–Jun 2020',
-    title: 'Supply Chain Manager',
+    title: 'Operations Analyst',
     employer: 'Within Company Co., Ltd.',
     location: 'South Korea',
     summary:
@@ -81,20 +93,30 @@ const experienceEn: ExperienceItem[] = [
     highlights: [
       'Identified delivery-network inefficiencies using route data from 14 drivers',
       'Cut total delivery time by 23% through route rebalancing and time-slot adjustments',
-      'Monitored daily logistics schedules and on-time delivery for 2,500 meals',
+      'Monitored daily logistics schedules and on-time delivery for 2,500 meals a day',
     ],
   },
 ]
 
 const experienceKo: ExperienceItem[] = [
   {
+    id: 'turing',
+    dateLabel: '2026',
+    title: 'AI Quality Analyst',
+    employer: 'Turing Enterprises · 프로젝트 단위',
+    location: 'Remote',
+    summary:
+      'AI 모델 출력의 논리 오류와 데이터 품질을 검토한 짧은 원격 프로젝트입니다.',
+    highlights: [],
+  },
+  {
     id: 'sneaker-resale',
-    dateLabel: '2022–Present',
+    dateLabel: '2019–Present',
     title: 'Sneaker Resale Operator',
     employer: 'Self-employed',
     location: 'Canada / South Korea',
     summary:
-      '스니커즈 리셀을 운영하며 SKU 단위 재고·가격 관리와 시장 추적으로 매입·판매 의사결정을 했습니다.',
+      '스니커즈 리셀을 운영하며 SKU 단위 재고·가격 관리와 시장 추적으로 매입·판매를 결정합니다.',
     highlights: [
       '100개 이상의 SKU를 취급해 150건 이상 판매했으며, 평균 재고 보유 기간은 약 3개월',
       '거래내역·사이즈 프리미엄·시즌성을 추적해 데이터 기반 매입·판매 기준을 설정',
@@ -132,7 +154,7 @@ const experienceKo: ExperienceItem[] = [
   {
     id: 'within-company',
     dateLabel: 'Jan–Jun 2020',
-    title: 'Supply Chain Manager',
+    title: 'Operations Analyst',
     employer: 'Within Company Co., Ltd.',
     location: 'South Korea',
     summary:
@@ -152,6 +174,8 @@ const educationEn: EducationItem[] = [
     degree: 'Bachelor of Mathematics',
     school: 'University of Waterloo',
     detail: 'Mathematical Optimization · Computational Mathematics',
+    award:
+      'CORS Diploma in Operational Research (Canadian Operational Research Society)',
   },
 ]
 
@@ -162,40 +186,46 @@ const educationKo: EducationItem[] = [
     degree: 'Bachelor of Mathematics',
     school: 'University of Waterloo',
     detail: 'Mathematical Optimization · Computational Mathematics',
+    award:
+      'CORS Diploma in Operational Research (Canadian Operational Research Society)',
   },
 ]
 
 const certificationsEn: CertificationItem[] = [
+  {
+    id: 'lssgb',
+    dateLabel: 'Jun 2026',
+    name: 'Lean Six Sigma Green Belt (LSSGB)',
+    issuer: 'Council for Six Sigma Certification',
+    href: '/certs/LSSGB.pdf',
+    note: 'Issued under my legal name, Jeongchan Lee',
+  },
   {
     id: 'pl-300',
     dateLabel: 'Dec 2025',
     name: 'PL-300 · Power BI Data Analyst Associate',
     issuer: 'Microsoft',
     href: '/certs/PL-300.pdf',
-  },
-  {
-    id: 'lssgb',
-    dateLabel: 'Jun 2026',
-    name: 'Lean Six Sigma Green Belt (LSSGB)',
-    issuer: 'Lean Six Sigma',
-    href: '/certs/LSSGB.pdf',
+    note: 'Expired Dec 2026',
   },
 ]
 
 const certificationsKo: CertificationItem[] = [
+  {
+    id: 'lssgb',
+    dateLabel: '2026.06',
+    name: 'Lean Six Sigma Green Belt (LSSGB)',
+    issuer: 'Council for Six Sigma Certification',
+    href: '/certs/LSSGB.pdf',
+    note: '본명인 Jeongchan Lee로 발급',
+  },
   {
     id: 'pl-300',
     dateLabel: '2025.12',
     name: 'PL-300 · Power BI Data Analyst Associate',
     issuer: 'Microsoft',
     href: '/certs/PL-300.pdf',
-  },
-  {
-    id: 'lssgb',
-    dateLabel: '2026.06',
-    name: 'Lean Six Sigma Green Belt (LSSGB)',
-    issuer: 'Lean Six Sigma',
-    href: '/certs/LSSGB.pdf',
+    note: '2026년 12월 만료',
   },
 ]
 

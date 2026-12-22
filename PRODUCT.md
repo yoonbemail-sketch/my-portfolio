@@ -18,7 +18,7 @@ Success means a hiring reader can tell what Yoon does, which evidence supports i
 
 ## Positioning
 
-Operations analyst with a background in mathematical optimization (operations research), PL-300, and LSSGB. The published claim is structuring operational data, modeling decisions, and shipping reporting people use. Four named proof points: Toronto Bike Share for optimization on real trip data, Elevator for OR-style decision experiments, Kream for ops data through Power BI reporting, and Resume Aligner for automation under human review.
+A mathematical optimization (operations research) graduate looking for an Operations Analyst role in Toronto. The published claim is turning messy operational data into models and dashboards, then checking them against what actually happened. LSSGB is current. PL-300 expired in December 2026, so list it only as expired. Three published projects: Bike Share Toronto for optimization on real trip data, Elevator for OR-style decision experiments, and Kream for sales data through Power BI reporting.
 
 ## Operating Context
 
@@ -27,7 +27,7 @@ The public site is https://yoonlee.dev/. Local development is `npm run dev` at h
 ## Capabilities and Constraints
 
 - English and Korean must both remain.
-- The home page currently has experience, projects, certifications, and education. The four projects are Toronto Bike Share rebalancing, Kream sneakers resale analysis, the Elevator parking simulator, and semantic-resume-aligner. Keeping that section structure through a redesign was not locked.
+- The home page currently has projects, experience, certifications, and education, in that order. The three published projects are Bike Share Toronto rebalancing, Kream sneakers resale analysis, and the Elevator parking simulator. semantic-resume-aligner is hidden (`hidden: true`). Keeping that section structure through a redesign was not locked.
 - Current wording was not locked. Do not invent employers, metrics, credentials, testimonials, or project results that are not already on the site or in the resume sources.
 - The site is a Next.js App Router app with React, MDX, and Tailwind CSS, deployed on Vercel.
 
@@ -50,4 +50,4 @@ The name is Yoon Lee. The published voice is first person, professional, and spe
 - The hiring reader is deciding fit. Lead with the role, the evidence, and a way to continue.
 - English and Korean stay in step. A change to one language is incomplete until the other matches.
 - Claims stay traceable to the published experience, projects, and credentials.
-- The four projects are proof of the work, not decoration around a bio.
+- The projects are proof of the work, not decoration around a bio.

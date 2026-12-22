@@ -24,6 +24,20 @@ export default async function Page() {
       </header>
 
       <section
+        id="projects"
+        aria-labelledby="projects-heading"
+        className="mb-16"
+      >
+        <h2
+          id="projects-heading"
+          className="mb-4 text-balance text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+        >
+          {t.home.projectsHeading}
+        </h2>
+        <BlogPosts locale={locale} />
+      </section>
+
+      <section
         id="experience"
         aria-labelledby="experience-heading"
         className="mb-16"
@@ -35,23 +49,6 @@ export default async function Page() {
           {t.home.experienceHeading}
         </h2>
         <Experience locale={locale} />
-      </section>
-
-      <section
-        id="projects"
-        aria-labelledby="projects-heading"
-        className="mb-16"
-      >
-        <h2
-          id="projects-heading"
-          className="mb-3 text-balance text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
-        >
-          {t.home.projectsHeading}
-        </h2>
-        <p className="mb-6 max-w-[68ch] leading-7 text-neutral-800 dark:text-neutral-200">
-          {t.home.projectsLead}
-        </p>
-        <BlogPosts locale={locale} />
       </section>
 
       <section

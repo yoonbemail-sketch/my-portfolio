@@ -28,11 +28,13 @@ export function Experience({ locale }: { locale: Locale }) {
           <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
             {item.summary}
           </p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:ml-[calc(7.5rem+0.75rem)] sm:pl-5">
-            {item.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
+          {item.highlights.length > 0 ? (
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:ml-[calc(7.5rem+0.75rem)] sm:pl-5">
+              {item.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          ) : null}
         </article>
       ))}
     </div>
@@ -75,6 +77,7 @@ export function Certifications({ locale }: { locale: Locale }) {
             >
               {t.home.certificatePdf}
             </a>
+            {item.note ? ` · ${item.note}` : null}
           </p>
         </article>
       ))}
@@ -104,6 +107,11 @@ export function Education({ locale }: { locale: Locale }) {
           <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
             {item.detail}
           </p>
+          {item.award ? (
+            <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
+              {item.award}
+            </p>
+          ) : null}
         </article>
       ))}
     </div>

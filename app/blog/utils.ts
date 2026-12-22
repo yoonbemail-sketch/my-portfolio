@@ -2,7 +2,6 @@ import fs from 'fs'
 import path from 'path'
 import type { Locale } from 'app/i18n/config'
 import { defaultLocale } from 'app/i18n/config'
-import { getDictionary } from 'app/i18n/dictionaries'
 
 type Metadata = {
   title: string
@@ -68,41 +67,16 @@ export function getBlogPosts(locale: Locale = defaultLocale) {
 export function formatDate(
   date: string,
   locale: Locale = defaultLocale,
-  includeRelative = false
+  // Listings use the short month so dates fit the 7.5rem rail.
+  month: 'long' | 'short' = 'short'
 ) {
-  let currentDate = new Date()
   if (!date.includes('T')) {
     date = `${date}T00:00:00`
   }
-  let targetDate = new Date(date)
 
-  let fullDate = targetDate.toLocaleString(locale === 'ko' ? 'ko-KR' : 'en-US', {
-    // Listings use the short month so dates fit the 7.5rem rail.
-    month: includeRelative ? 'long' : 'short',
+  return new Date(date).toLocaleString(locale === 'ko' ? 'ko-KR' : 'en-US', {
+    month,
     day: 'numeric',
     year: 'numeric',
   })
-
-  if (!includeRelative) {
-    return fullDate
-  }
-
-  let t = getDictionary(locale).relative
-  let yearsAgo = currentDate.getFullYear() - targetDate.getFullYear()
-  let monthsAgo = currentDate.getMonth() - targetDate.getMonth()
-  let daysAgo = currentDate.getDate() - targetDate.getDate()
-
-  let formattedDate = ''
-
-  if (yearsAgo > 0) {
-    formattedDate = t.years(yearsAgo)
-  } else if (monthsAgo > 0) {
-    formattedDate = t.months(monthsAgo)
-  } else if (daysAgo > 0) {
-    formattedDate = t.days(daysAgo)
-  } else {
-    formattedDate = t.today
-  }
-
-  return `${fullDate} (${formattedDate})`
 }

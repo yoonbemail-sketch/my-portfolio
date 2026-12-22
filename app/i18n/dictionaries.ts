@@ -13,7 +13,6 @@ type Dictionary = {
   home: {
     role: string
     intro: string
-    projectsLead: string
     experienceHeading: string
     projectsHeading: string
     certificationsHeading: string
@@ -35,12 +34,6 @@ type Dictionary = {
     title: string
     body: string
   }
-  relative: {
-    years: (n: number) => string
-    months: (n: number) => string
-    days: (n: number) => string
-    today: string
-  }
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -54,11 +47,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       language: '언어',
     },
     home: {
-      role: 'Operations Analyst · Mathematical Optimization (OR) · PL-300 · LSSGB',
+      role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
       intro:
-        '수리최적화(Operations Research) 배경의 Operations Analyst입니다. PL-300과 LSSGB를 보유하며, 운영 데이터를 구조화하고 의사결정 문제를 모델링해 현업에서 쓰는 리포팅을 만듭니다.',
-      projectsLead:
-        '아래 네 가지가 근거입니다. 토론토 공공자전거는 실제 이동 데이터를 쓴 최적화, Elevator는 OR 관점의 의사결정 실험, Kream은 운영 데이터 구조화부터 Power BI 리포팅까지, Resume Aligner는 사람 검수를 전제로 한 자동화입니다.',
+        '워털루대학교에서 수리최적화를 공부했고, 토론토에서 Operations Analyst 자리를 찾고 있습니다. 정리되지 않은 운영 데이터로 모델과 대시보드를 만들고, 실제 결과와 맞는지 확인합니다. 최근에는 Bike Share Toronto의 이동 기록 780만 건으로 야간 배치 계획을 세우고 운영사의 실제 결과와 비교했습니다.',
       experienceHeading: '경력',
       projectsHeading: '프로젝트',
       certificationsHeading: '자격증',
@@ -67,7 +58,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     projects: {
       title: '프로젝트',
-      description: '대시보드·스키마·프로세스 노트를 담은 프로젝트 사례입니다.',
+      description: '프로젝트마다 질문, 푼 방법, 결과, 한계를 순서대로 정리했습니다.',
     },
     footer: {
       email: '이메일',
@@ -80,12 +71,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: '404 - 페이지를 찾을 수 없습니다',
       body: '요청하신 페이지가 존재하지 않습니다.',
     },
-    relative: {
-      years: (n) => `${n}년 전`,
-      months: (n) => `${n}개월 전`,
-      days: (n) => `${n}일 전`,
-      today: '오늘',
-    },
   },
   en: {
     nav: {
@@ -97,11 +82,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       language: 'Language',
     },
     home: {
-      role: 'Operations Analyst · Mathematical Optimization (OR) · PL-300 · LSSGB',
+      role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
       intro:
-        'I am an Operations Analyst with a background in Mathematical Optimization (Operations Research), holding PL-300 and LSSGB credentials. I focus on structuring operational data, modeling decisions, and shipping reporting people actually use.',
-      projectsLead:
-        'Four proof points below: Toronto Bike Share for optimization on real trip data, Elevator for OR-style decision experiments, Kream for ops data → Power BI reporting, and Resume Aligner for automation under human review.',
+        'I studied mathematical optimization at the University of Waterloo and am looking for an Operations Analyst role in Toronto. I turn messy operational data into models and dashboards, then check them against what actually happened. My latest project uses 7.8 million Bike Share Toronto trips to plan overnight bike moves and compares the plan with the operator’s real results.',
       experienceHeading: 'Experience',
       projectsHeading: 'Projects',
       certificationsHeading: 'Certifications',
@@ -111,7 +94,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     projects: {
       title: 'Projects',
       description:
-        'Case write-ups with room for dashboards, schemas, and process notes.',
+        'Each one covers the question, how I worked on it, what I found, and what it can’t show.',
     },
     footer: {
       email: 'email',
@@ -123,12 +106,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
     notFound: {
       title: '404 - Page Not Found',
       body: 'The page you are looking for does not exist.',
-    },
-    relative: {
-      years: (n) => `${n}y ago`,
-      months: (n) => `${n}mo ago`,
-      days: (n) => `${n}d ago`,
-      today: 'Today',
     },
   },
 }
