@@ -1,14 +1,14 @@
 ---
 title: 'Bike Share Toronto: Overnight Rebalancing'
 publishedAt: '2026-12-21'
-summary: 'At 6am, waterfront stations have too many bikes and Bay / Wellesley has too few. Moving just 10 more bikes a night means fewer riders who cannot get or return a bike.'
+summary: 'Every morning, Bay / Wellesley runs short of bikes while waterfront stations have too many. Moving 10 bikes the night before should mean fewer riders who cannot get or return a bike.'
 ---
 
 ## The answer
 
-**Take 10 more bikes a night from the waterfront, put most of them at Bay / Wellesley, and about 8–17 fewer pickups and returns fail each morning.** This is a simulation on 43 working days in September–October 2025.
+**Every morning, Bay / Wellesley runs short of bikes while waterfront stations have too many.** The operator adds about 21 bikes to Bay / Wellesley during the morning, but it still has no bike 24% of the time between 6 and 10am.
 
-The operator already moves bikes every night, and it works. But these four stations have the wrong number of bikes almost every morning.
+**Moving 10 more bikes the night before would avoid an estimated 12–14 failed pickups and returns each morning.** I simulated this on 43 working days in September–October 2025.
 
 | Station | Actual at 6am | Should be | What happens, 6–10am |
 | --- | ---: | ---: | --- |
@@ -27,32 +27,45 @@ In the morning rush, stations near homes run empty and stations near offices fil
 
 The operator moves bikes by van overnight to prepare. **How many bikes should each station have?**
 
+## What the operator does now
+
+Bike Share Toronto is owned by the Toronto Parking Authority and run by Shift Transit, which moves bikes [day and night](https://shifttransit.net/?p=1312). These are averages per working day, May–October 2025, estimated from the data.
+
+| When | Where | Bikes a day | What happens |
+| --- | --- | ---: | --- |
+| Overnight | Whole city | about 320 | Taken from offices and the waterfront to residential areas around downtown |
+| Daytime | Whole city | about 740 | Moved between stations all day |
+| 6–11am | 3 office stations | about 470 | Cleared away as commuters arrive and return bikes |
+| 3–8pm | Same 3 stations | about 230 | Put back for the trip home |
+
+These are counted in different ways and can overlap, so they should not be added up. The three office stations are King / Bay, Temperance St, and Front / Bay.
+
+I studied 37 downtown stations. On working days in September–October, the operator moved **about 31 bikes there between 9pm and 6am**. Between 6 and 10am it added about 41 more and took away about 20. Half of the added bikes went to one station, Bay / Wellesley.
+
 ## Method
 
 1. I collected 7.8 million trips from 2025, and the number of bikes at each station, saved about every 16 minutes.
 2. I used May–August to work out how many bikes each station needs at 6am.
-3. I tested that on 43 working-day mornings in September–October that the calculation had not seen, and counted failed pickups and returns.
+3. I replayed 43 working-day mornings in September–October on a computer, including the bikes the operator moved overnight and in the morning.
 
 ## Results
 
-Failed pickups and returns per morning. Lower is better.
+A **failure** is a rider who finds no bike to take, or no free dock to return one to. The table estimates failures per morning at the 37 stations, 6–10am. Lower is better.
 
-| What happens overnight | Bikes moved | Recorded trips only | Including riders who gave up (estimated) |
-| --- | ---: | ---: | ---: |
-| Nothing | 0 | 60.3 | 204–229 |
-| Fill every station to half | 50 | 73.8 | 204–230 |
-| What the operator did | about 31 | 37.9 | 192–216 |
-| **What the operator did + 10 bikes** | **about 41** | **30.0** | **177–200** |
+| What happens overnight | Failures per morning |
+| --- | ---: |
+| What the operator did | 169–188 |
+| **10 more bikes moved** | **157–175** |
+| 20 more bikes moved | 151–167 |
 
-- **Just 10 more bikes help.** Failures fell on 35 of 43 mornings with recorded trips only, and on all 43 once riders who gave up are estimated.
-- **Filling every station to half does not work.** Stations near homes should start nearly full, and stations near offices nearly empty.
+Each number is a range because I don't know what riders did after giving up, so I tested two assumptions. With 10 more bikes, failures fell on at least 42 of the 43 mornings.
 
-**What I recommend:** before moving more bikes everywhere, try 10 more at these stations. Then check whether they spend less time empty or full.
+**What I recommend:** keep the morning work as it is, and move 10 more bikes from the waterfront the night before, most of them to Bay / Wellesley. Then check whether it is empty less than 24% of the time.
 
 ## Limitations
 
+- **The gain depends on an estimate.** The data only has trips that worked, not riders who gave up, so I estimated them from each station's usual demand. Recorded trips alone cannot confirm the gain.
 - **This is a simulation.** Nobody has moved these bikes for real.
-- **Riders who gave up are not in the data.** I estimated them from each station's usual demand.
 - **Costs are missing.** Staff and van costs are not public.
 - **I don't know why the waterfront has so many bikes.** The operator may have a reason.
 
@@ -81,11 +94,11 @@ Python · pandas · PuLP with HiGHS (cross-checked with Gurobi) · JavaScript ma
 
 **How accurate is the simulation?** Started from the real 6am count, it stays within one bike of the later real counts 89.5% of the time.
 
-**The 10-bike test.** I chose seven stations using May–August data, but set the cut-offs after a first look at September–October. Bikes come from four stations on Queens Quay and go to Bay / Wellesley and two stations on King St W. On average, 8 of the 10 go to Bay / Wellesley. Moving 20 more bikes cuts failures to 26.0.
+**The 10-bike test.** I chose seven stations using May–August data, but set the cut-offs after a first look at September–October. Bikes come from four stations on Queens Quay and go to Bay / Wellesley and two stations on King St W. On average, 8 of the 10 go to Bay / Wellesley.
 
-**The full optimization.** I also planned all 37 stations from scratch with a mixed-integer program. Moving about 31 bikes, the same as the operator, it gets 37.3 failures, about the same. With riders who gave up estimated, it is about 16% better. Moving 50 bikes, it gets 29.7.
+**The full optimization.** I also planned all 37 stations from scratch with a mixed-integer program. Leaving out morning moves and counting recorded trips only, the operator has 37.9 failures and a plan moving the same number of bikes has 37.3, about the same. Filling every station to half gives 73.8, worse than doing nothing (60.3).
 
-**Moves on the map.** If a bike's next trip starts at a different station from where its last trip ended, I count it as moved. Some of these are broken bikes collected for repair.
+**Moves on the map.** If a bike's next trip starts at a different station from where its last trip ended, I count it as moved. Some of these are broken bikes collected for repair. Moves at single stations are changes of three or more bikes that trips do not explain.
 
 The full method and result tables are in the [GitHub README](https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing#readme).
 
