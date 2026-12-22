@@ -23,7 +23,7 @@ Actual counts are medians for working days in September–October. "Should be" i
 
 ## Problem
 
-In the morning rush, stations near homes run empty and stations near offices fill up. The 37 downtown stations I studied were empty or full 12.3% of the time between 6 and 10am.
+In the morning rush, stations near homes run empty and stations near offices fill up. The 37 downtown stations I studied were empty or full 12.3% of the time between 6 and 10am. Counting times with two or fewer bikes or free docks left, it was 36%.
 
 The operator moves bikes by van overnight to prepare. **How many bikes should each station have?**
 
@@ -48,6 +48,18 @@ I studied 37 downtown stations. On working days in September–October, the oper
 2. I used May–August to work out how many bikes each station needs at 6am.
 3. I replayed 43 working-day mornings in September–October on a computer, including the bikes the operator moved overnight and in the morning.
 
+## How I estimated failures
+
+The trip data only has trips that worked. A rider who finds an empty station and leaves is not in it. So I estimated them:
+
+1. **Find when stations were empty.** The saved bike counts show when each station was empty or full.
+2. **Estimate how many riders came in that time.** I looked at how many people take a bike every 15 minutes when there are bikes, and assumed the same number came while it was empty. For example, if 3 people usually take a bike every 15 minutes and the station was empty for 15 minutes, I count 3 missed riders. Returns at full stations work the same way.
+3. **Add those riders and replay the morning.** If a rider arrives and there is no bike or free dock, that is a failure. I don't know exactly when missed riders came, so I ran it 10 times with random times and took the average.
+
+This adds about 190 pickups and returns each morning, 10% on top of the roughly 1,890 recorded. At Bay / Wellesley, it adds about 11 missed pickups to 33 recorded ones.
+
+What riders did after leaving is not recorded either. So I calculated two cases: they gave up, or they used another station within 500 m.
+
 ## Results
 
 A **failure** is a rider who finds no bike to take, or no free dock to return one to. The table estimates failures per morning at the 37 stations, 6–10am. Lower is better.
@@ -58,13 +70,13 @@ A **failure** is a rider who finds no bike to take, or no free dock to return on
 | **10 more bikes moved** | **157–175** |
 | 20 more bikes moved | 151–167 |
 
-Each number is a range because I don't know what riders did after giving up, so I tested two assumptions. With 10 more bikes, failures fell on at least 42 of the 43 mornings.
+Each number is a range because of the two cases above. With 10 more bikes, failures fell on at least 42 of the 43 mornings.
 
 **What I recommend:** keep the morning work as it is, and move 10 more bikes from the waterfront the night before, most of them to Bay / Wellesley. Then check whether it is empty less than 24% of the time.
 
 ## Limitations
 
-- **The gain depends on an estimate.** The data only has trips that worked, not riders who gave up, so I estimated them from each station's usual demand. Recorded trips alone cannot confirm the gain.
+- **The gain depends on an estimate.** Nobody knows how many riders really came while a station was empty. Recorded trips alone cannot confirm the gain.
 - **This is a simulation.** Nobody has moved these bikes for real.
 - **Costs are missing.** Staff and van costs are not public.
 - **I don't know why the waterfront has so many bikes.** The operator may have a reason.
