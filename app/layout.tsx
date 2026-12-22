@@ -13,6 +13,8 @@ const ibmPlexSansKr = IBM_Plex_Sans_KR({
   weight: ['400', '500', '600', '700'],
   variable: '--font-ibm-plex-sans-kr',
   display: 'swap',
+  // The Korean font ships as hundreds of slices; preloading fetches all of them.
+  preload: false,
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -20,6 +22,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
   variable: '--font-ibm-plex-mono',
   display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Yoon Lee · Operations Analyst',
     description:
-      'Projects in analytics, automation pipelines, and backend data design.',
+      'Portfolio of an Operations Analyst specializing in mathematical optimization, Power BI, and process improvement.',
     url: baseUrl,
     siteName: 'Yoon Lee · Portfolio',
     locale: 'en_US',
