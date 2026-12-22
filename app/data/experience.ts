@@ -37,7 +37,7 @@ const experienceEn: ExperienceItem[] = [
     summary:
       'Run a sneaker resale operation with SKU-level inventory, pricing controls, and market tracking to guide buy/sell decisions.',
     highlights: [
-      'Manage inventory and pricing across listed SKUs to protect margin and turn inventory faster',
+      'Completed 150+ sales across 100+ SKUs, holding stock for about 3 months on average',
       'Track trade history, size premiums, and seasonality to set data-backed buy/sell thresholds',
       'Build Python and Power BI workflows to monitor resale premiums, volume, and sell-through',
     ],
@@ -96,7 +96,7 @@ const experienceKo: ExperienceItem[] = [
     summary:
       '스니커즈 리셀을 운영하며 SKU 단위 재고·가격 관리와 시장 추적으로 매입·판매 의사결정을 했습니다.',
     highlights: [
-      '리스팅 SKU의 재고·가격을 관리해 마진을 지키고 재고 회전을 높임',
+      '100개 이상의 SKU를 취급해 150건 이상 판매했으며, 평균 재고 보유 기간은 약 3개월',
       '거래내역·사이즈 프리미엄·시즌성을 추적해 데이터 기반 매입·판매 기준을 설정',
       'Python·Power BI로 리셀 프리미엄, 거래량, sell-through를 모니터링하는 워크플로를 구축',
     ],

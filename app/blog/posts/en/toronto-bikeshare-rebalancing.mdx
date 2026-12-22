@@ -1,0 +1,81 @@
+---
+title: 'Toronto Bike Share: Overnight Rebalancing'
+publishedAt: '2026-12-21'
+summary: 'Which downtown stations should start the morning full, and which empty? 7.8 million real trips, an optimization model, and a check against what the operator actually did.'
+---
+
+## Demo
+
+[GitHub](https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing) · [Full-screen map](/bikeshare/index.html)
+
+Where the operator moves bikes, inferred from bike IDs. Click a neighbourhood to see where its bikes come from and where they go.
+
+<DemoEmbed
+  src="/bikeshare/index.html"
+  href="/bikeshare/index.html"
+  title="Bikes moved by the operator, May–October 2025"
+/>
+
+## Problem
+
+Every weekday morning, commuters empty some downtown stations and fill others. Riders then find no bike to take, or no dock to return one to. Vans move bikes overnight to prepare. **How many bikes should each station hold at 6am, and does a plan built from data beat what the operator already does?**
+
+## Approach
+
+1. **Clean the data.** In 10 of the 12 monthly files, the end station name was a copy of the start station name. I joined on station IDs instead, and checked them by confirming that the implied riding speeds were realistic.
+2. **Measure the problem before modelling it.** Station snapshots, taken about every 16 minutes, show when stations were really empty or full.
+3. **Optimize.** A mixed-integer program picks each station's 6am bike count, within a limit on bikes moved per night. A second model routes the vans.
+4. **Test on unseen mornings.** Plans learn from May–August and are scored on 43 working days in September–October, against no moves, a simple rule, and the operator's real result.
+
+## Results
+
+**Measured directly, with no model**
+
+- The 37 downtown stations studied had no bike or no free dock **12.3% of the time** between 6 and 10am. About half of all station-mornings hit one of the two at least once.
+- The operator moves **about 320 bikes a night** across the city, mainly from the office core and waterfront to residential areas around downtown.
+- Three office-area stations fill far beyond their dock count every morning. No overnight plan can fix those; staff clear about 470 bikes a day from them between 6 and 11am.
+
+**From the model**
+
+Failed pickups and returns per morning. Trip data leaves out riders who found a station empty or full, so the last column adds an estimate of them.
+
+| Overnight policy | Bikes moved | Recorded trips only | With missing riders estimated |
+| --- | ---: | ---: | ---: |
+| No moves | 0 | 60.3 | 204–229 |
+| Fill every station to 50% | 50 | 73.8 | 204–230 |
+| What the operator did | about 31 | 37.9 | 192–216 |
+| Optimized, same effort | about 31 | 37.3 | 161–182 |
+| Optimized, more moves | 50 | 29.7 | 142–160 |
+
+- **Filling every station to half does not help.** It is worse than doing nothing on recorded trips, and no better with missing riders added. Residential stations need to start nearly full, and office stations nearly empty.
+- **At the same effort, the plan only ties the operator on recorded trips.** It is about 16% better once missing riders are estimated, so that gain depends on the estimate.
+- **Moving about 20 more bikes a night helps either way:** 22% fewer failures than the operator on recorded trips, and 26% fewer with missing riders added.
+
+**What I would recommend:** set a separate target for each station from its own history, and test about 50 moves a night at these stations before going further.
+
+## Limitations
+
+- **Turned-away riders are not recorded.** I estimated them from each station's usual demand and tested two assumptions about what they did next. The ranking of the optimized plan, the operator, and no moves held in both, but the failure counts are for comparing policies, not for reporting how many riders were turned away.
+- **Station counts come from a community archive** of the public live feed, not from the operator.
+- **Bike moves are inferred.** They include some broken bikes collected for repair, which look the same in the data.
+- **Costs are missing.** Loading time, crew size, and real van capacity are not public.
+- **Next step:** ask people who run bike share operations how they estimate lost demand, and whether time spent empty or full is the measure they manage to.
+
+## Stack
+
+Python · pandas · PuLP with HiGHS (cross-checked with Gurobi) · JavaScript map
+
+## Notes
+
+<details>
+<summary>Data sources, replay check, van routing</summary>
+
+**Data.** [City of Toronto ridership data](https://open.toronto.ca/dataset/bike-share-toronto-ridership-data/) for 2025 (7.79 million trips after cleaning), [neighbourhood boundaries](https://open.toronto.ca/dataset/neighbourhoods/), the Bike Share Toronto station feed, and a [community archive](https://github.com/MaxHalford/bike-sharing-history) of station counts.
+
+**Does the replay match reality?** Started from the real 6am count, the replayed count stays within one bike of later snapshots 89.5% of the time. That is 98.9% in the first hour and 78.0% in the fourth, as daytime van moves the replay leaves out build up.
+
+**Van routing.** For one example night, an optimized route completes 125 of 126 planned pickups and drops in 24.9 km with a 20-bike van. Always driving to the nearest useful station covers 20.2 km but leaves 36 undone. Van capacity is an assumption, tested at 10, 20, and 30 bikes.
+
+Full method, assumptions, and every result table are in the [GitHub README](https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing#readme).
+
+</details>

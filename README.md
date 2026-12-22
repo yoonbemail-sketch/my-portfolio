@@ -8,6 +8,7 @@ Operations Analyst · Mathematical Optimization (OR) · PL-300 · LSSGB
 
 ## Projects
 
+- **Toronto Bike Share: Overnight Rebalancing** — optimization on 7.8M real trips, with an interactive map (`/bikeshare/index.html`)
 - **Kream Sneakers Resale Market Analysis** — Power BI embed + star schema / DAX notes
 - **Elevator Parking Simulator** — apartment parking strategies with fixed-scenario compare (`/elevator/index.html`)
 - **semantic-resume-aligner** — form-filling automation with human-supervised gates
