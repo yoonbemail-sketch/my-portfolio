@@ -157,7 +157,7 @@ The interface is a neutral paper-and-ink ramp. Light mode is Cool Paper with Car
 
 ## Layout
 
-A single column, `max-w-2xl` (42rem), inset by 1rem on small screens and centered from the `lg` breakpoint. The opening claim and the projects lead stay within 68ch. The page minimum width is 360px. Nav sits 2rem above the memo. The opening separates from the record by 3.5rem. Experience and projects, the evidence, separate by 4rem. Certifications, the supporting record, separate by 3rem. A heading sits 1rem above its group, closer than the gap that precedes it. Inside a record, related lines use 0.25–0.5rem and items in the same list use 1.5rem (experience, projects) or 1rem (certifications, education).
+A single column, `max-w-2xl` (42rem), inset by 1rem on small screens and centered from the `lg` breakpoint. The opening claim stays within 68ch. The page minimum width is 360px. Nav sits 2rem above the memo. The opening separates from the record by 3.5rem. Projects and experience, the evidence, separate by 4rem. Certifications, the supporting record, separate by 3rem. A heading sits 1rem above its group, closer than the gap that precedes it. Inside a record, related lines use 0.25–0.5rem and items in the same list use 1.5rem (experience, projects) or 1rem (certifications, education).
 
 The elevator demo is the one breakout: it may widen to `min(100vw - 2rem, 72rem)`. Everything else stays in the column. Dates align on a 7.5rem rail from the `sm` breakpoint up and stack above the title when the column is narrow.
 
@@ -186,7 +186,7 @@ Text first. The only buttons are the language pair.
 
 ### Navigation
 
-A single row of text links, Support Ink, with 0.25rem vertical and 0.5rem horizontal padding. Hover darkens the word. The language pair sits at the end of the same row, separated by a Quiet Gray slash. No bar, no pill, no active underline on the section links.
+A single row of text links, Support Ink, with 0.25rem vertical and 0.5rem horizontal padding. On phones the links wrap to a second row, so the page never gets wider than the screen. Hover darkens the word. The language pair sits at the end of the first row, separated by a Quiet Gray slash. No bar, no pill, no active underline on the section links.
 
 ### Tabs
 

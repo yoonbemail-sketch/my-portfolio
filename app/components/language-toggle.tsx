@@ -21,7 +21,7 @@ export function LanguageToggle({
 
   return (
     <div
-      className="flex items-center gap-1 py-1 px-2 m-1 text-sm text-neutral-600 dark:text-neutral-400"
+      className="flex shrink-0 items-center gap-1 py-1 px-2 m-1 text-sm text-neutral-600 dark:text-neutral-400"
       role="group"
       aria-label={label}
     >
