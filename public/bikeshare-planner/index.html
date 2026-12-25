@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight bike planner</title>
+<meta name="claude:search" content="An interactive planner for Toronto bike share. Choose how many trips a van makes overnight and how many bikes it carries, and see where bikes are loaded and dropped, how many riders that spares an empty or full station the next morning, and what one more trip or a bigger van would add. In English and Korean, with a downtown map, two column charts and a station failure curve. Similar to an inventory reallocation or rebalancing simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* The site's memo look (DESIGN.md): neutral paper and ink, hairlines, no shadows.
+   Colour is kept for data only, as on the bike share map: blue = bikes brought in,
+   orange = bikes taken out. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#fafafa,#0a0a0a);--raised:light-dark(#f5f5f5,#171717);--ink:light-dark(#171717,#f5f5f5);
+  --body:light-dark(#262626,#e5e5e5);--ink2:light-dark(#525252,#a3a3a3);--rule:light-dark(#e5e5e5,#262626);
+  --edge:light-dark(#a3a3a3,#525252);--bar:light-dark(#d4d4d4,#404040);--water:light-dark(#e9edf0,#14181c);
+  --land:light-dark(#ffffff,#1c1c1c);--in:light-dark(#2a78d6,#4b8fe0);--out:light-dark(#eb6834,#eb6834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.65 "IBM Plex Sans KR",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.875rem,5vw,2.5rem);line-height:1.15}
+h2{font-size:1.25rem;line-height:1.4}
+h3{font-size:1rem;letter-spacing:-.01em}
+p{margin:.5rem 0 0;max-width:68ch}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:2px}
+.lede{font-size:1.0625rem;margin-top:.75rem}
+.small{font-size:.875rem;line-height:1.5;color:var(--ink2)}
+.tool{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr);margin-top:2rem}
+.tool>section{border-top:1px solid var(--rule);padding-top:1.25rem}
+@media(min-width:900px){
+  .tool{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2.5rem}
+  .tool>section{grid-column:span 4}.tool>#s-plan{grid-column:1/6;grid-row:1}.tool>#s-map{grid-column:6/-1;grid-row:1}}
+
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{padding:0;font-weight:500;color:var(--ink);font-size:.9375rem}
+.seg{display:flex;margin-top:.375rem}
+.seg button{flex:1 1 0;min-height:44px;padding:0 .125rem;margin-left:-1px;border:1px solid var(--rule);background:var(--raised);color:var(--ink2);font:inherit;font-weight:500;line-height:1.2;cursor:pointer}
+.seg button:first-child{margin-left:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:600;position:relative;z-index:1}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--in);outline-offset:2px;z-index:2}
+
+.big{display:flex;gap:.75rem;align-items:center;margin-top:1.5rem;color:var(--ink);line-height:1.35}
+.big b{flex:none;white-space:nowrap;font-size:3.5rem;line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums;margin-top:.75rem}
+th,td{padding:.4rem 0 .4rem .75rem;border-bottom:1px solid var(--rule);text-align:right;font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:.875rem;color:var(--ink2);line-height:1.3;vertical-align:bottom}
+td+td{white-space:nowrap}
+tbody td:nth-child(2){color:var(--ink);font-weight:600}
+.next{border-left:0;margin-top:1rem;color:var(--ink);font-weight:500}
+
+.cols{position:relative;display:flex;gap:4px;height:210px;margin-top:1rem}
+.cols button{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;border:0;padding:0;background:none;color:var(--ink2);font:inherit;cursor:pointer}
+.cols .v{position:relative;z-index:1;align-self:center;padding:0 1px;background:var(--paper);font-size:.8125rem;line-height:1.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols .bar{display:block;background:var(--bar)}
+.cols .add{display:block;background:var(--edge);border-radius:3px 3px 0 0}
+.cols .k{height:1.75rem;line-height:1.75rem;border-top:1px solid var(--edge);font-size:.875rem;display:block}
+.cols button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.cols button[aria-pressed=true] .add{background:var(--ink)}
+.cols button[aria-pressed=true] .k{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.cols button:hover{color:var(--ink)}
+.cols .op{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink2);pointer-events:none}
+.axis{text-align:center;margin-top:.125rem}
+
+.head{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:0;min-height:44px;padding:0 .5rem;max-width:100%}
+#map{display:block;width:100%;height:clamp(300px,88vw,440px);background:var(--water);margin-top:.75rem}
+#map text{font:600 12px "IBM Plex Sans KR",sans-serif}
+#map .name{fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.dot{fill:var(--edge)}.hit{fill:transparent;cursor:pointer}
+.trips{list-style:none;margin:.75rem 0 0;padding:0}
+.trips li{display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.45}
+.trips .n{color:var(--ink);font-weight:600}
+.trips .g{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.key{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em}
+#curve{display:block;width:100%;height:210px;margin-top:.75rem;touch-action:pan-y}
+#curve text{font:12px "IBM Plex Sans KR",sans-serif;fill:var(--ink2)}
+.read{min-height:1.5em}
+
+.notes{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr);margin-top:3.5rem}
+@media(min-width:900px){.notes{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}}
+.notes ol,.notes ul{margin:.5rem 0 0;padding-left:1.2rem;max-width:68ch}.notes li{margin:.4rem 0}
+.wait{padding:3rem 0}
+.lang{display:flex;justify-content:flex-end;gap:.25rem;font-size:.875rem;color:var(--ink2);margin:-.75rem -.5rem .5rem}
+.lang button{border:0;background:none;padding:0 .5rem;min-height:44px;font:inherit;color:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
+.lang span{align-self:center;color:var(--edge)}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang" id="lang" role="group" aria-label="Language / 언어"><button type="button" data-v="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-v="ko" lang="ko" aria-label="한국어">KO</button></div>
+  <header>
+    <h1 data-t="h1">Where should the bikes be by 6am?</h1>
+    <p class="lede" data-t="lede">The bike share station in front of my house is always empty when I want a bike. So I treated it as a stock problem: a station is a store, bikes are its stock, and a rider who finds none is a lost sale.</p>
+  </header>
+  <p class="wait" id="wait" data-t="wait">Loading the station data…</p>
+
+  <div class="tool" id="tool" hidden>
+    <section id="s-plan" aria-labelledby="h-plan">
+      <h2 id="h-plan" data-t="planH">You have one van tonight</h2>
+      <p class="small" data-t="planP">On each trip it loads at a station with too many bikes and drops at one with too few.</p>
+      <fieldset><legend data-t="tripsL">Van trips overnight</legend><div class="seg" id="trips"></div></fieldset>
+      <fieldset><legend data-t="vanL">Bikes the van can carry</legend><div class="seg" id="van"></div></fieldset>
+      <div aria-live="polite">
+        <p class="big"><b id="avoided"></b><span data-t="big">fewer failures each morning than with no van overnight</span></p>
+        <p class="small" data-t="define">A failure is a rider who finds no bike, or no free dock. Simulated on 43 working mornings in fall 2025, 6–10am, at 37 downtown stations.</p>
+        <table>
+          <thead><tr><th scope="col" data-t="cNight">Average night</th><th scope="col" data-t="cPlan">Your plan</th><th scope="col" data-t="cOp">The operator</th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+        <p class="next" id="next"></p>
+      </div>
+      <fieldset><legend data-t="ridersL">Which riders count?</legend><div class="seg" id="riders"></div></fieldset>
+      <p class="small" id="riders-note"></p>
+    </section>
+
+    <section aria-labelledby="h-t">
+      <h2 id="h-t" data-t="tH">What each trip adds</h2>
+      <p class="small" data-t="tP">Failures avoided a morning. The top part of each column is what that trip adds.</p>
+      <div class="cols" id="c-trips"></div>
+      <p class="small axis" data-t="tAxis">Van trips overnight</p>
+      <p class="small" id="n-trips"></p>
+    </section>
+
+    <section aria-labelledby="h-v">
+      <h2 id="h-v" data-t="vH">What a bigger van adds</h2>
+      <p class="small" id="v-sub"></p>
+      <div class="cols" id="c-van"></div>
+      <p class="small axis" data-t="vAxis">Bikes the van can carry</p>
+      <p class="small" id="n-van"></p>
+    </section>
+
+    <section id="s-map" aria-labelledby="h-map">
+      <div class="head"><h2 id="h-map" data-t="mapH">The plan for one night</h2><select id="night" aria-labelledby="h-map"></select></div>
+      <svg id="map" role="group" aria-labelledby="h-map"></svg>
+      <p class="small"><span class="key" style="background:var(--out)"></span><span data-t="load">Load</span> &nbsp; <span class="key" style="background:var(--in)"></span><span data-t="drop">Drop</span> &nbsp; <span class="key" style="background:var(--edge)"></span><span data-t="mapP">No stop. Numbers are trips. Tap a station to see why.</span></p>
+      <ol class="trips" id="list"></ol>
+      <p class="small" id="night-note"></p>
+    </section>
+
+    <section id="s-why" aria-labelledby="h-why">
+      <h2 id="h-why" data-t="whyH">Why that station?</h2>
+      <p class="small" data-t="whyP">Too few bikes and riders find none. Too many and they find no free dock.</p>
+      <select id="station" aria-labelledby="h-why" style="width:100%;margin-top:.75rem"></select>
+      <svg id="curve" role="img" aria-labelledby="h-why" aria-describedby="why"></svg>
+      <p class="small axis" data-t="whyAxis">Bikes at 6am</p>
+      <p class="small read" id="read"></p>
+      <p class="small" id="why"></p>
+    </section>
+  </div>
+
+  <div class="notes" id="notes" hidden>
+    <section>
+      <h2 data-t="firstH">What I recommend</h2>
+      <p data-t="first1"><b>Change where the van loads, not how many bikes it moves.</b> Load on Queens Quay, where docks fill up, and drop at Bay / Wellesley and the subway station next to it. One bike then helps twice: it frees a dock where riders cannot return a bike, and it is there where riders cannot find one.</p>
+      <p data-t="first2">Two van trips a night, with up to 20 bikes each, avoid an estimated 28–34 failures a morning. What the operator did avoids 15–17, with the same four stops and about the same 30 bikes. <b>On recorded trips alone, my plan does not beat the operator.</b></p>
+      <p data-t="first3">It needs no extra stops or bikes. The 13–17 fewer failures are worth $29–38 a morning at the very most. I would try it on nights picked at random and compare, because that would be a fair test.</p>
+    </section>
+    <section>
+      <h2 data-t="howH">How it works</h2>
+      <ol>
+        <li data-t="how1">Count the bikes at each station at 9pm.</li>
+        <li data-t="how2">Guess the 6am count by adding the station's average overnight change over the last 20 working nights.</li>
+        <li data-t="how3">For every possible 6am count, work out how many failures to expect, by replaying the station's mornings from May to August.</li>
+        <li data-t="how4">Try every load size. Find the station that suffers least from giving up that many bikes and the one that gains most from getting them. Send the van on the best trip, then repeat.</li>
+        <li data-t="how5">Replay a September or October morning the plan has never seen, and count the failures.</li>
+      </ol>
+      <p data-t="how6">An integer program confirms that this reaches 99% of the best possible gain.</p>
+    </section>
+    <section>
+      <h2 data-t="doubtH">Reasons to doubt it</h2>
+      <p id="doubt-sub"></p>
+      <table>
+        <thead><tr><th scope="col" data-t="dRiders">Riders</th><th scope="col" data-t="cPlan">Your plan</th><th scope="col" data-t="cOp">The operator</th><th scope="col" data-t="dDiff">Difference, 95% range</th></tr></thead>
+        <tbody id="doubt"></tbody>
+      </table>
+      <p id="hope"></p>
+      <p class="small" data-t="dNote">The range covers luck from morning to morning. It does not cover an error in my estimate of missing riders.</p>
+    </section>
+    <section>
+      <h2 data-t="outH">What it leaves out</h2>
+      <ul>
+        <li data-t="out1"><b>The street.</b> This is a simulation. Nobody has moved these bikes for real.</li>
+        <li data-t="out2"><b>Costs and driving.</b> Staff costs, van costs and the real van size are not public, and I did not plan the route.</li>
+        <li data-t="out3"><b>The operator's reasons.</b> I infer its moves from station counts. It may have a reason to load elsewhere, or to keep bikes on the waterfront.</li>
+        <li data-t="out4"><b>Other stations.</b> The operator takes most of its bikes from outside these 37. I charge the plan for the harm there if that stops, but bike IDs trace only 69% of those bikes.</li>
+        <li data-t="out5"><b>After 10am.</b> I only count failures from 6 to 10am.</li>
+        <li data-t="out6"><b>Quiet stations.</b> I picked 37 busy stations, so one that is always empty may be missing.</li>
+      </ul>
+    </section>
+    <p data-t="foot">The evidence is in <a href="https://yoonlee.dev/blog/toronto-bikeshare-rebalancing">the full report</a> and <a href="https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing">the code</a>. <span class="small">Trip and station data: Bike Share Toronto, under the Open Government Licence – Toronto.</span></p>
+  </div>
+</main>
+<script src="planner.js"></script>
+<script src="text.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
