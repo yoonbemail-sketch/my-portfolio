@@ -1,19 +1,15 @@
-/* Draws the page. The planning itself is in planner.js. */
+/* Draws the page. The planning is in planner.js and the wording in text.js. */
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const TRIPS = [1, 2, 3, 4, 5, 6, 7, 8], VANS = [5, 10, 15, 20, 25, 30];
 const FARE = 17.056 / 7.8;                 // 2025 revenue / rides, Toronto Parking Authority annual report
-const RIDERS = {low: 'With missing riders', recorded: 'Recorded trips only'};
 const state = {trips: 2, van: 20, riders: 'low', night: '2025-10-24', station: null};
-let data = null;
+let data = null, lang = 'en', T = TEXT.en;
 
 const num = v => { const r = Math.abs(v) < 9.95 ? Math.round(v * 10) / 10 : Math.round(v); return (r < 0 ? '−' : '') + (Math.abs(v) < 9.95 ? Math.abs(r).toFixed(1) : Math.abs(r)); };
 const signed = v => (v > 0.04 ? '+' : '') + num(v);
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const ordinal = n => ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'][n];
 const name = s => data.stations[s].name.replace(/ - SMART$/, '');
-const dayName = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {weekday: 'short', month: 'short', day: 'numeric'});
 
 // Results for one way of counting riders and one van size, on all 43 mornings
 const done = new Map();
@@ -22,7 +18,7 @@ function result(riders = state.riders, van = state.van) {
   if (!done.has(key)) done.set(key, Planner.evaluate(data, data.cases[riders], van, TRIPS.length));
   return done.get(key);
 }
-const avoided = (r, n) => r.none - r.byTrips[n].failures;
+const more = v => v < 0.05 ? '' : num(v);  // empty when there is nothing more to gain
 
 // ---- controls ----
 function segment(id, options, key) {
@@ -38,31 +34,22 @@ function set(change) {
 
 // ---- result ----
 function drawResult() {
-  const r = result(), n = state.trips, plan = r.byTrips[n], mine = avoided(r, n), theirs = r.none - r.operator;
+  const r = result(), n = state.trips, plan = r.byTrips[n], theirs = r.operatorAvoids, top = VANS[VANS.length - 1];
   const bikes = Planner.average(data.nights.map(k => k.operator_bikes)), stops = Planner.average(data.nights.map(k => k.operator_stops));
-  $('avoided').textContent = num(mine);
+  $('avoided').textContent = num(plan.avoids);
   $('compare').innerHTML = [
-    ['Failed trips avoided', num(mine), num(theirs)],
-    ['Bikes moved', Math.round(plan.moved), Math.round(bikes)],
-    ['Stops', Math.round(plan.stops), Math.round(stops)],
-    ['Avoided per bike moved', (mine / plan.moved).toFixed(1), (theirs / bikes).toFixed(1)],
-    ['Avoided per stop', num(mine / plan.stops), num(theirs / stops)]
-  ].map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
-
-  const more = n < TRIPS.length ? avoided(r, n + 1) - mine : null, top = VANS[VANS.length - 1];
-  const wide = state.van < top ? avoided(result(state.riders, top), n) - mine : null;
-  const gain = v => v < 0.05 ? 'nothing more' : `${num(v)} more`;
+    [num(plan.avoids), num(theirs)],
+    [Math.round(plan.moved), Math.round(bikes)],
+    [Math.round(plan.stops), Math.round(stops)],
+    [(plan.avoids / plan.moved).toFixed(1), (theirs / bikes).toFixed(1)],
+    [num(plan.avoids / plan.stops), num(theirs / stops)]
+  ].map((c, i) => `<tr><td>${T.rows[i]}</td><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('');
   $('next').textContent = [
-    more == null ? '' : `One more trip would avoid ${gain(more)}.`,
-    wide == null ? 'This is the biggest van here.' : `A ${top}-bike van would avoid ${gain(wide)}.`].join(' ').trim();
-
-  const [lo, hi] = Planner.range(r.rows, n);
-  $('riders-note').textContent = state.riders === 'low'
-    ? 'Riders who find no bike leave no record, so I estimate them. The gain depends on that estimate.'
-    : 'These are only the trips that worked, so they lean toward what the operator did. '
-      + (lo > 0 ? `Your plan still avoids ${num(r.operator - plan.failures)} more than the operator.`
-        : hi < 0 ? `Here the operator does better, by ${num(plan.failures - r.operator)} a morning.`
-        : 'Here your plan and the operator are too close to call.');
+    n < TRIPS.length ? T.moreTrip(more(r.byTrips[n + 1].avoids - plan.avoids)) : '',
+    state.van < top ? T.moreVan(more(result(state.riders, top).byTrips[n].avoids - plan.avoids)) : T.biggest].join(' ').trim();
+  const [lo, hi] = Planner.range(r.rows, n), gap = num(Math.abs(plan.fewer));
+  $('riders-note').textContent = state.riders === 'low' ? T.estimated
+    : `${T.recorded} ${lo > 0 ? T.ahead(gap) : hi < 0 ? T.behind(gap) : T.noise(gap, plan.fewer > 0)}`;
 }
 
 // ---- the two column charts ----
@@ -75,18 +62,16 @@ function columns(id, items, max, operator, key) {
   press(id, state[key]);
 }
 function drawColumns() {
-  const r = result(), n = state.trips, operator = r.none - r.operator;
-  const total = [0, ...TRIPS].map(t => avoided(r, t)), vans = VANS.map(v => avoided(result(state.riders, v), n));
-  const max = Math.max(...total, ...vans, operator);
-  columns('c-trips', TRIPS.map(t => { const add = total[t] - total[t - 1];
-    return {v: t, label: signed(add), add: Math.max(add, 0), base: Math.min(total[t], total[t - 1]), say: `${plural(t, 'trip')}: the last one adds ${num(add)}, ${num(total[t])} in all`}; }), max, operator, 'trips');
-  columns('c-van', VANS.map((v, i) => ({v, label: num(vans[i]), add: vans[i], base: 0, say: `${v}-bike van: ${num(vans[i])} avoided`})), max, operator, 'van');
-  const last = total[n] - total[n - 1], dollars = v => `$${Math.round(v * FARE)}`;
-  const worth = (t, v) => v < 0.05 ? `A ${ordinal(t)} trip adds nothing on real mornings.` : `The ${ordinal(t)} trip adds ${num(v)}, worth about ${dollars(v)} a morning in fares.`;
-  $('n-trips').textContent = `${worth(n, last)} ${n < TRIPS.length ? worth(n + 1, total[n + 1] - total[n]) : ''} Dashed line: what the operator's moves avoid (${num(operator)}).`;
-  $('v-trips').textContent = plural(n, 'trip');
-  const at = v => vans[VANS.indexOf(v)], step = (a, b) => { const d = at(b) - at(a); return d < 0.05 ? `${a} to ${b} adds nothing` : `${a} to ${b} adds ${num(d)}`; };
-  $('n-van').textContent = `Going from ${step(10, 20)}. Going from ${step(20, 30)}: each extra bike at a station helps less than the one before.`;
+  const r = result(), n = state.trips, operator = r.operatorAvoids, wide = result(state.riders, 30).byTrips[n];
+  const total = r.byTrips.map(b => b.avoids), vans = VANS.map(v => result(state.riders, v).byTrips[n].avoids);
+  const max = Math.max(...total, ...vans, operator), added = t => total[t] - total[t - 1];
+  columns('c-trips', TRIPS.map(t => ({v: t, label: signed(added(t)), add: Math.max(added(t), 0), base: Math.min(total[t], total[t - 1]), say: T.tripSay(t, num(added(t)), num(total[t]))})), max, operator, 'trips');
+  columns('c-van', VANS.map((v, i) => ({v, label: num(vans[i]), add: vans[i], base: 0, say: T.vanSay(v, num(vans[i]))})), max, operator, 'van');
+  const worth = t => T.tripWorth(t, more(added(t)), Math.round(added(t) * FARE));
+  $('n-trips').textContent = [worth(n), n < TRIPS.length ? worth(n + 1) : '', T.dashed(num(operator))].filter(Boolean).join(' ');
+  const step = (a, b) => T.vanStep(a, b, more(vans[VANS.indexOf(b)] - vans[VANS.indexOf(a)]));
+  $('v-sub').textContent = T.vanSub(n);
+  $('n-van').textContent = `${step(10, 20)} ${step(20, 30)} ${T.vanWhy(Math.round(wide.moved / n))}`;
 }
 
 // ---- one night: map and trips ----
@@ -120,15 +105,15 @@ function drawMap() {
   data.stations.forEach((st, s) => { const [x, y] = spot(s); out += `<circle class="hit" data-s="${s}" cx="${x}" cy="${y}" r="15"><title>${esc(name(s))}</title></circle>`; });
   svg.innerHTML = out;
 
-  $('list').innerHTML = trips.map((t, i) => `<li><span class="n">${i + 1}</span><span>Load ${t.bikes} at <a href="#s-why" data-s="${t.from}">${esc(name(t.from))}</a>, drop at <a href="#s-why" data-s="${t.to}">${esc(name(t.to))}</a></span><span class="g">expects ${num(t.gain)}</span></li>`).join('');
-  const after = row.after[Math.min(state.trips, trips.length)], planned = Planner.sum(trips.map(t => t.bikes)), gap = row.operator - after.failures;
-  const mine = row.after[0].failures - after.failures, count = new Map();
+  const link = i => `<a href="#s-why" data-s="${i}">${esc(name(i))}</a>`;
+  $('list').innerHTML = trips.map((t, i) => `<li><span class="n">${i + 1}</span><span>${T.route(t.bikes, link(t.from), link(t.to))}</span><span class="g">${T.expects(num(t.gain))}</span></li>`).join('');
+  const after = row.after[state.trips], count = new Map();
   for (const r of result().rows) for (const s of new Set(r.trips.slice(0, state.trips).map(t => t.to))) count.set(s, (count.get(s) || 0) + 1);
   const [often, nights] = [...count].sort((a, b) => b[1] - a[1])[0];
-  $('night-note').textContent = `At 9pm the plan expects to avoid ${num(Planner.sum(trips.map(t => t.gain)))} failed trips. `
-    + (after.moved < planned ? `The van finds bikes and docks for ${after.moved} of the ${planned}. ` : '')
-    + `Replayed on the real morning, it avoids ${num(mine)}, ${Math.abs(gap) < 0.05 ? 'the same as the operator' : `${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the operator's moves`}. `
-    + `Over all 43 nights, the most common drop is ${name(often)}, on ${nights}.`;
+  $('night-note').textContent = T.night({
+    expected: num(Planner.sum(trips.map(t => t.gain))), planned: Planner.sum(trips.map(t => t.bikes)), moved: after.moved,
+    avoids: num(row.after[0].failures - after.failures), gap: num(Math.abs(after.fewer)), more: after.fewer > 0,
+    same: Math.abs(after.fewer) < 0.05, often: name(often), nights});
 }
 
 // ---- one station: failures for every starting count ----
@@ -136,7 +121,7 @@ function drawCurve() {
   const {night, row} = tonight(), s = state.station, riders = data.cases[state.riders], svg = $('curve');
   const totals = Planner.curvesFor(data, night, riders)[s], W = svg.clientWidth, H = svg.clientHeight;
   $('station').value = s;
-  if (!totals || !W) { svg.innerHTML = ''; $('read').textContent = ''; $('why').textContent = 'No count was saved for this station that night. Pick another night.'; return; }
+  if (!totals || !W) { svg.innerHTML = ''; $('read').textContent = ''; $('why').textContent = T.noCount; return; }
   const g = totals.map(v => v / riders.plan_divisor), docks = g.length - 1, top = Math.max(...g) * 1.06 || 1;
   const x = b => 28 + b / docks * (W - 40), y = v => H - 22 - v / top * (H - 34);
   const change = Planner.sum(row.trips.slice(0, state.trips).map(t => (t.to === s ? t.bikes : 0) - (t.from === s ? t.bikes : 0)));
@@ -150,16 +135,15 @@ function drawCurve() {
     + `<line id="cross" y1="10" y2="${H - 22}" stroke="var(--edge)" visibility="hidden"/>`
     + `<circle cx="${x(from)}" cy="${y(g[from])}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`
     + (change ? `<circle cx="${x(to)}" cy="${y(g[to])}" r="6.5" fill="${colour}" stroke="var(--paper)" stroke-width="2"/>` : '');
-  const rest = `Shaded: the best range, ${good[0] === good[good.length - 1] ? good[0] : `${good[0]} to ${good[good.length - 1]}`} bikes.`;
+  const rest = T.best(good[0], good[good.length - 1]);
   $('read').textContent = rest;
   svg.onpointermove = svg.onpointerdown = e => {
     const b = Math.max(0, Math.min(docks, Math.round((e.clientX - svg.getBoundingClientRect().left - 28) / (W - 40) * docks))), c = svg.querySelector('#cross');
     c.setAttribute('x1', x(b)); c.setAttribute('x2', x(b)); c.setAttribute('visibility', 'visible');
-    $('read').textContent = `With ${plural(b, 'bike')}: ${num(g[b])} failed trips expected.`;
+    $('read').textContent = T.at(b, num(g[b]));
   };
   svg.onpointerleave = () => { svg.querySelector('#cross').setAttribute('visibility', 'hidden'); $('read').textContent = rest; };
-  $('why').textContent = `The 9pm forecast is ${plural(from, 'bike')} at 6am (open circle), with ${num(g[from])} failed trips expected. `
-    + (change ? `The van ${change > 0 ? 'brings' : 'takes'} ${Math.abs(change)}, which makes it ${num(g[to])}.` : 'The van does not stop here: other stations gain more from the trips it has.');
+  $('why').textContent = T.why({from, before: num(g[from]), change, after: num(g[to])});
 }
 
 function draw() {
@@ -168,12 +152,12 @@ function draw() {
   drawResult(); drawColumns(); drawMap(); drawCurve(); drawDoubt();
 }
 function drawDoubt() {
-  $('d-set').textContent = `${plural(state.trips, 'trip')} and a ${state.van}-bike van`;
-  const r = result(), hoped = Planner.average(r.rows.map(row => Planner.sum(row.trips.slice(0, state.trips).map(t => t.gain))));
-  $('hope').textContent = `At 9pm this plan expects to avoid ${num(hoped)} a morning. The replay gives ${num(avoided(r, state.trips))}, because the forecast is often off and fall mornings differ from summer ones. Every total on this page is the replayed one.`;
-  $('doubt').innerHTML = [['low', 'Recorded, plus a cautious estimate of missing riders'], ['high', 'Recorded, plus a higher estimate'], ['recorded', 'Recorded trips only']].map(([c, label]) => {
-    const r = result(c), b = r.byTrips[state.trips], [lo, hi] = Planner.range(r.rows, state.trips);
-    return `<tr><td>${label}</td><td>${num(avoided(r, state.trips))}</td><td>${num(r.none - r.operator)}</td><td>${signed(r.operator - b.failures)}<br><span class="small">${num(lo)} to ${num(hi)}</span></td></tr>`;
+  const r = result(), n = state.trips, hoped = Planner.average(r.rows.map(row => Planner.sum(row.trips.slice(0, n).map(t => t.gain))));
+  $('doubt-sub').textContent = T.doubtSub(n, state.van);
+  $('hope').textContent = T.hope(num(hoped), num(r.byTrips[n].avoids));
+  $('doubt').innerHTML = Object.entries(T.cases).map(([c, label]) => {
+    const r = result(c), b = r.byTrips[n], [lo, hi] = Planner.range(r.rows, n);
+    return `<tr><td>${label}</td><td>${num(b.avoids)}</td><td>${num(r.operatorAvoids)}</td><td>${signed(b.fewer)}<br><span class="small">${T.range(num(lo), num(hi))}</span></td></tr>`;
   }).join('');
 }
 const pick = e => {
@@ -182,22 +166,46 @@ const pick = e => {
   if (t.tagName === 'A') { e.preventDefault(); $('s-why').scrollIntoView({block: 'nearest'}); $('station').focus({preventScroll: true}); }
 };
 
+// ---- language ----
+// ?lang=ko, or the site's own language cookie, or English
+const fixed = [...document.querySelectorAll('[data-t]')].map(el => [el, el.dataset.t, el.innerHTML]);
+function speak(next) {
+  lang = next; T = TEXT[lang];
+  document.documentElement.lang = lang; document.title = T.title;
+  for (const [el, key, english] of fixed) el.innerHTML = lang === 'en' ? english : T.fixed[key];
+  press('lang', lang);
+  if (!data) return;
+  segment('riders', Object.entries(T.riders), 'riders');
+  $('night').innerHTML = data.nights.map(n => `<option value="${esc(n.day)}">${esc(T.date(new Date(n.day + 'T12:00:00')))}</option>`).join('');
+  $('night').value = state.night;
+  draw();
+}
+function firstLanguage() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (TEXT[asked]) return asked;
+  try { return document.cookie.match(/(?:^|; )portfolio-locale=(ko|en)/)?.[1] || 'en'; } catch (error) { return 'en'; }
+}
+
 async function start() {
+  $('lang').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    speak(b.dataset.v);
+    try { document.cookie = `portfolio-locale=${lang};path=/;max-age=31536000;samesite=lax`; } catch (error) { /* the page still switches */ }
+  };
+  speak(firstLanguage());
   try {
     const response = await fetch('data.json');
     if (!response.ok) throw new Error(response.status);
     data = await response.json();
-  } catch (error) { $('wait').textContent = 'The station data did not load. Please reload the page.'; return; }
+  } catch (error) { $('wait').textContent = T.failed; return; }
   segment('trips', TRIPS.map(v => [v, v]), 'trips');
   segment('van', VANS.map(v => [v, v]), 'van');
-  segment('riders', Object.entries(RIDERS), 'riders');
-  $('night').innerHTML = data.nights.map(n => `<option value="${esc(n.day)}">${esc(dayName(n.day))}, 2025</option>`).join('');
-  $('night').value = state.night; $('night').onchange = e => set({night: e.target.value});
+  $('night').onchange = e => set({night: e.target.value});
   $('station').innerHTML = data.stations.map((_, s) => [name(s), s]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, s]) => `<option value="${s}">${esc(n)}</option>`).join('');
   $('station').onchange = e => { state.station = +e.target.value; drawMap(); drawCurve(); };
   $('map').onclick = $('list').onclick = pick;
   $('wait').hidden = true; $('tool').hidden = $('notes').hidden = false;
-  draw();
+  speak(lang);
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; drawMap(); drawCurve(); } });
 }
