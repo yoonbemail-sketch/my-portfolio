@@ -1,7 +1,7 @@
 ---
 title: 'Bike Share Toronto: Overnight Rebalancing'
 publishedAt: '2026-12-21'
-summary: 'Bay / Wellesley runs out of bikes in the morning, and more often each fall. About 8 more bikes there the night before should mean fewer riders who cannot get or return a bike.'
+summary: 'Bay / Wellesley runs out of bikes in the morning, and more often each fall. Loading the overnight van on Queens Quay, with no extra stops, should mean fewer riders who cannot get or return a bike.'
 ---
 
 ## The answer
@@ -28,7 +28,9 @@ summary: 'Bay / Wellesley runs out of bikes in the morning, and more often each 
 
 Both are counted from station data, with no model. Fall means September–October.
 
-**I recommend putting about 8 more bikes there the night before, taken from Queens Quay.** I replayed 43 working days from fall 2025 with 10 more bikes moved overnight, about 8 of them to Bay / Wellesley, using only what is known at 9pm the night before. That would avoid an estimated 10–12 failed pickups and returns each morning, about 6%.
+**I recommend changing where the van loads, not how many bikes it moves.** Load on Queens Quay, where docks fill up, and drop at Bay / Wellesley and the subway station next to it. One bike then helps twice: it frees a dock where riders cannot return a bike, and it is there where riders cannot find one.
+
+I simulated 43 working mornings from fall 2025. Two van trips a night, with up to 20 bikes each, avoid an estimated 28–34 failed pickups and returns a morning. What the operator did avoids 15–17, with the same four stops and about the same 30 bikes. **These numbers include riders I estimate are missing from the data. On recorded trips alone, my plan does not beat the operator.**
 
 [GitHub](https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing) · [Full-screen map](/bikeshare/index.html)
 
@@ -51,14 +53,14 @@ Bike Share Toronto is owned by the Toronto Parking Authority and run by Shift Tr
 
 These are counted in different ways and can overlap, so they should not be added up. The three office stations are King / Bay, Temperance St, and Front / Bay.
 
-I studied 37 downtown stations. On working days in September–October, the operator moved **about 31 bikes there between 9pm and 6am**. Between 6 and 10am it added about 41 more and took away about 20. Half of the added bikes went to one station, Bay / Wellesley.
+I studied 37 downtown stations. On working days in September–October, the operator moved **about 30 bikes there between 9pm and 6am, in about four stops**. Between 6 and 10am it added about 41 more and took away about 20. Half of the added bikes went to one station, Bay / Wellesley.
 
 ## Method
 
 1. I collected 7.8 million trips from 2025, and the number of bikes at each station from 2024 to 2026, saved about every 16 minutes in 2025.
 2. I used May–August to work out how many failures to expect at each station for every possible number of bikes at 6am.
-3. An integer program picks how many bikes each station should start with, within a limit on bikes moved and using only what is known at 9pm the night before.
-4. I replayed 43 working-day mornings in September–October on a computer, including the bikes the operator moved overnight and in the morning.
+3. For each night, I pick the best place to load the van and the best place to drop, then the next best trip, using only what is known at 9pm the night before. An integer program confirms that this reaches 99% of the best possible gain.
+4. I replayed 43 working-day mornings in September–October on a computer, including the bikes the operator moved in the morning.
 
 ## How I estimated failures
 
@@ -76,15 +78,20 @@ What those riders did next is not recorded either. Some of them used a station n
 
 ## Results
 
-A **failure** is a rider who finds no bike to take, or no free dock to return one to. The table estimates failures per morning at the 37 stations, 6–10am, in fall 2025. Lower is better.
+A **failure** is a rider who finds no bike to take, or no free dock to return one to. The table shows how many failures each kind of overnight work avoids per morning, 6–10am, at the 37 stations in fall 2025. Higher is better.
 
-| What happens overnight | Failures per morning |
-| --- | ---: |
-| What the operator did | 169–188 |
-| **10 more bikes moved** | **159–176** |
-| 20 more bikes moved | 155–171 |
+| Overnight work | Stops | Bikes dropped | Failures avoided | Per bike |
+| --- | ---: | ---: | ---: | ---: |
+| What the operator did | 4 | 29 | 15–17 | 0.5–0.6 |
+| Two trips, van of 10 bikes | 4 | 16 | 20–23 | 1.2–1.4 |
+| **Two trips, van of 20 bikes** | **4** | **about 30** | **28–34** | **1.0–1.1** |
+| Two trips, van of 30 bikes | 4 | about 34 | 29–36 | 0.9–1.0 |
 
-Each number is a range because of the two cases above. With 10 more bikes, simulated failures fell on all 43 mornings.
+Each number is a range because of the two cases above. With no overnight van there would be about 183–204 failures. Two trips of 20 have 13–17 fewer than the operator, about 8–9%, and do better on 37–39 of the 43 mornings.
+
+**Why does the same work avoid more?** Mostly because of where the van loads. Three loads in four are on Queens Quay, and loading alone avoids 10–13 failures by freeing docks. The operator loads almost all of its overnight bikes elsewhere, so its loading avoids only 1–2 here. The drops are places it already goes, but more often: the plan brings bikes to Bay / Wellesley on 36 of the 43 nights, the operator on 16.
+
+**Would a bigger van be better?** Up to a point. On the same two trips, going from 10 to 20 bikes avoids 8–12 more failures. Going from 20 to 30 avoids only about 1 more, because even a van that can take 30 carries about 17 on an average trip. The operator's real van size is not public.
 
 **Where should the bikes come from?** In fall 2025, two stations on Queens Quay started the same mornings almost full.
 
@@ -97,9 +104,9 @@ Each number is a range because of the two cases above. With 10 more bikes, simul
 
 Bikes at 6am are medians. "Best level" had the fewest failures on those mornings, with the operator's morning moves included. The operator adds about 21 bikes to Bay / Wellesley during the morning, but that hardly lowers the number it needs at 6am. Without them it would be 29–31.
 
-**What I recommend:** keep the morning work as it is, and move 10 more bikes from Queens Quay the night before, most of them to Bay / Wellesley. Then check whether the time with no bike goes down. Doing it on nights picked at random would make that a fair test.
+**What I recommend:** keep the morning work as it is, and try two overnight trips from Queens Quay to Bay / Wellesley and Wellesley Station. Do it on nights picked at random and compare, because that would be a fair test. If the present overnight moves have to stay, one more trip of 10 bikes avoids another 8–10 failures.
 
-**Is it worth it?** Not as a separate van run. Bike Share Toronto [earned $17.1 million from 7.8 million trips](https://parking.greenp.com/app/uploads/2026/06/TPA_2025_Annual_Report.pdf) in 2025, about $2.19 a trip. So 10–12 failures are worth $22–26 a morning at the very most. The operator brought bikes to Bay / Wellesley overnight on 16 of the 43 nights, so the case is to make that drop bigger and regular. Only bringing the morning drop forward, with no extra bikes, avoids about 4 failures.
+**Is it worth it?** It needs no extra stops or bikes, so it only has to beat the present routine. Bike Share Toronto [earned $17.1 million from 7.8 million trips](https://parking.greenp.com/app/uploads/2026/06/TPA_2025_Annual_Report.pdf) in 2025, about $2.19 a trip. So 13–17 fewer failures are worth $29–38 a morning at the very most.
 
 ## Is it only this station?
 
@@ -117,10 +124,10 @@ The shortage covers the north side of downtown, not one corner. But many of thes
 
 ## Limitations
 
-- **The gain depends on an estimate.** Nobody knows how many riders really came while a station was empty. Recorded trips alone show almost no gain, because they are the rides that worked. Both cases above use the same estimate, so the ranges do not cover an error in it.
+- **The gain depends on an estimate.** Nobody knows how many riders really came while a station was empty. On recorded trips alone, the plan has 41 failures a morning and the operator 38. Those trips lean toward the operator, because they are the rides that worked under what it did. Both cases above use the same estimate, so the ranges do not cover an error in it.
 - **This is a simulation.** Nobody has moved these bikes for real. The mornings that started with more bikes were not picked at random either.
-- **Costs are missing.** Staff and van costs are not public.
-- **I don't know why the waterfront has so many bikes.** The operator may have a reason.
+- **Costs and driving are missing.** Staff and van costs are not public, and I did not plan the route. A trip is about 2.5 km in a straight line, close to the 2.2 km the operator's bikes travel now.
+- **I don't know why the operator loads where it does.** It may have a reason to load elsewhere, or to keep bikes on the waterfront.
 
 ## Map
 
@@ -147,13 +154,15 @@ Python · pandas · DuckDB · PuLP with HiGHS (cross-checked with Gurobi) · Jav
 
 **How accurate is the simulation?** Started from the real 6am count, it stays within one bike of the later real counts 89.5% of the time. Guessing that the count never changes gets 41%.
 
-**The 10-bike test.** I chose seven stations using May–August data, but set the cut-offs after a first look at September–October. Bikes come from four stations on Queens Quay and go to Bay / Wellesley and two stations on King St W. About 8 of the 10 go to Bay / Wellesley. Each night's moves come from the 9pm count plus each station's average overnight change. By fall, the two King St W stations mostly had enough bikes, so a plan that learns from recent weeks should do better.
+**The van trips.** Each trip loads at one station and drops at one other, chosen from all 37. The start is the 9pm count plus each station's average overnight change over the last 20 working nights. To keep the comparison fair, I charge the plan for two things. Counts also drift by a bike or two overnight, so the plan gets the same drift as the operator. And if the operator stopped its moves, the stations outside the 37 at the other end would change too. Bike IDs trace 69% of those bikes, and replaying those stations costs the plan about 1 failure.
 
-**After 10am.** I only score 6–10am. In fall 2025, three of the four Queens Quay stations had no bike less than 2% of the time in every part of the day, so taking bikes from them looks safe. The fourth, the Ferry Terminal, had no bike 12% of the time after 7pm, so I would leave it out. That changes the result by only 0.1.
+**Recorded trips alone.** The plan has 41 failures and the operator 38, which is within day-to-day noise (95% range: 2 fewer to 9 more). That leaves out the operator's morning moves. With them, it is 26 against 13, but those are exactly the trips that worked under those moves.
 
-**Error ranges.** The 95% ranges for Bay / Wellesley are 7–14% in fall 2024, 17–32% in 2025, and 29–46% in 2026.
+**After 10am.** I only score 6–10am. In fall 2025, three of the four Queens Quay stations had no bike less than 2% of the time in every part of the day, so there is room to take bikes from them. The fourth, the Ferry Terminal, had no bike 12% of the time after 7pm. I have not tested what taking 30 bikes a night does to the rest of the day.
 
-**The full optimization.** I also planned all 37 stations from scratch with a mixed-integer program, using only what is known at 9pm. It beats the operator only when missed riders are counted.
+**Error ranges.** The 95% ranges for Bay / Wellesley are 7–14% in fall 2024, 17–32% in 2025, and 29–46% in 2026. For the failures two trips of 20 avoid beyond the operator, the range is 8 to 23 a morning.
+
+**The full optimization.** I also planned all 37 stations at once with a mixed-integer program, using only what is known at 9pm. It beats the operator only when missed riders are counted.
 
 | Failures per morning | Operator | Plan, no more bikes than the operator |
 | --- | ---: | ---: |
@@ -162,7 +171,7 @@ Python · pandas · DuckDB · PuLP with HiGHS (cross-checked with Gurobi) · Jav
 | Stops a night | about 4 | about 13 |
 
 - **On recorded trips alone, the plan does not beat the operator.** Those trips lean toward the operator, because they are the rides that worked under what it did.
-- **With missed riders, the plan has 10% fewer failures** (95% range: 12 to 25 a morning). But it makes about three times as many stops. With the operator's number of stops, it has 7% fewer.
+- **With missed riders, the plan has 10% fewer failures** (95% range: 12 to 25 a morning). But it makes about three times as many stops. Two whole van trips do almost as well with four, so that is what I recommend.
 - **An earlier version of this plan looked better.** I had given it that night's real trips, which nobody knows in advance, so I took them out and ran it again.
 - **Filling every station to half is worse than doing nothing:** 73.8 against 60.3 on recorded trips.
 
