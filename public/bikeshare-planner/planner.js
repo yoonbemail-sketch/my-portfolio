@@ -3,13 +3,15 @@
 
    data.json holds, for 37 stations and 43 nights in September-October 2025:
      expected_6am   the 9pm count plus the station's average overnight change
-     no_moves_6am   what was really there at 6am if no van had come
+     start_6am      what would really be there at 6am if no van had come
      operator_6am   what was really there at 6am
    and for each way of counting riders:
      plan["7030-33"][y]   failures at station 7030 with 33 docks if it starts with y bikes,
                           summed over the May-August mornings (divide by plan_divisor)
      real[night][s][y]    failures at station s on that night's real morning (divide by
                           real_divisor)
+     outside[night]       extra failures at stations outside the 37 if the operator's moves
+                          stop, because it takes most of its bikes from there
    A station with no count that night is null. */
 const Planner = (() => {
   const sum = list => list.reduce((a, b) => a + b, 0);
@@ -51,9 +53,9 @@ const Planner = (() => {
   /* What the van finds. The plan was made at 9pm, so by morning some bikes or docks are not
      there. Loads and drops are cut to what is possible, then to each other. */
   function carryOut(night, trips) {
-    const n = night.no_moves_6am.length, change = Array(n).fill(0);
+    const n = night.start_6am.length, change = Array(n).fill(0);
     for (const t of trips) { change[t.from] -= t.bikes; change[t.to] += t.bikes; }
-    const have = night.no_moves_6am, docks = night.docks_6am;
+    const have = night.start_6am, docks = night.docks_6am;
     const load = change.map((c, s) => have[s] == null ? 0 : Math.min(Math.max(-c, 0), have[s]));
     const drop = change.map((c, s) => have[s] == null ? 0 : Math.min(Math.max(c, 0), docks[s] - have[s]));
     while (sum(load) !== sum(drop)) {
@@ -67,28 +69,31 @@ const Planner = (() => {
   const failures = (riders, k, bikes) =>
     sum(bikes.map((b, s) => b == null ? 0 : riders.real[k][s][b])) / riders.real_divisor;
 
-  /* One setting on all 43 mornings: average failures with no moves, with the operator's
-     moves and after 1, 2, ... `most` trips. */
+  /* One setting on all 43 mornings: average failures with no van, with the operator's moves
+     and after 1, 2, ... `most` trips. The trips replace the operator's moves, so a plan also
+     pays for what happens outside the 37 stations when those moves stop: `fewer`. */
   function evaluate(data, riders, vanSize, most) {
     const rows = data.nights.map((night, k) => {
-      const trips = planTrips(data, night, riders, vanSize, most);
-      const after = [];
+      const trips = planTrips(data, night, riders, vanSize, most), after = [];
+      const operator = failures(riders, k, night.operator_6am);
       for (let n = 0; n <= most; n++) {
         const done = carryOut(night, trips.slice(0, n));
-        after.push({failures: failures(riders, k, done.bikes), moved: done.moved,
-          stops: done.load.filter(Boolean).length + done.drop.filter(Boolean).length});
+        const failed = failures(riders, k, done.bikes);
+        after.push({failures: failed, moved: done.moved, stops: 2 * Math.min(n, trips.length),
+          fewer: operator - failed - riders.outside[k]});
       }
-      return {trips, after, operator: failures(riders, k, night.operator_6am)};
+      return {trips, after, operator, outside: riders.outside[k]};
     });
+    const over = pick => average(rows.map(pick)), none = over(r => r.after[0].failures);
     return {
-      rows,
-      none: average(rows.map(r => r.after[0].failures)),
-      operator: average(rows.map(r => r.operator)),
+      rows, none,
+      operatorAvoids: none + over(r => r.outside) - over(r => r.operator),
       byTrips: rows[0].after.map((_, n) => ({
-        failures: average(rows.map(r => r.after[n].failures)),
-        moved: average(rows.map(r => r.after[n].moved)),
-        stops: average(rows.map(r => r.after[n].stops)),
-        better: rows.filter(r => r.after[n].failures < r.operator).length
+        avoids: none - over(r => r.after[n].failures),
+        fewer: over(r => r.after[n].fewer),             // than the operator
+        moved: over(r => r.after[n].moved),
+        stops: over(r => r.after[n].stops),
+        better: rows.filter(r => r.after[n].fewer > 0).length
       }))
     };
   }
@@ -96,7 +101,7 @@ const Planner = (() => {
   /* 95% range for the average difference from the operator: draw 43 mornings again and
      again, with repeats, and see how much the average moves. */
   function range(rows, n, draws = 10000) {
-    const diff = rows.map(r => r.operator - r.after[n].failures), means = [];
+    const diff = rows.map(r => r.after[n].fewer), means = [];
     let seed = 2025;
     const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
     for (let i = 0; i < draws; i++) means.push(average(diff.map(() => diff[Math.floor(random() * diff.length)])));
