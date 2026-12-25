@@ -32,35 +32,37 @@ Compared with keeping both at the lobby, the rule cuts the wait by 22–46%, and
 
 [Try the simulator](/elevator/index.html) · [GitHub](https://github.com/yoonbemail-sketch/elevator) · [Notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md)
 
-## The question
+## Why it works
 
-When an elevator has nothing to do, it has to wait somewhere. An optimization model can choose the best floors. **Is the model worth it, or is the simple rule good enough?**
+1. **The lobby has the most calls.** 43% of trips start there, against about 3% on each floor above. So one elevator waits at the lobby.
+2. **The middle is closest to the rest.** The other trips can start on any floor above the lobby. The middle of those floors has the shortest average distance to all of them. In a 20-floor building it is floor 11: half the number of floors, plus one, rounded down.
+3. **A higher floor costs more than it saves.** The lobby elevator can take the low floors, so a higher spot looks better. An optimization model that plans only for the next call chooses floor 14. But when the lobby elevator is busy, the other one is alone, and it has to serve the lobby too.
+
+This table shows how many floors away the nearest free elevator is when a call comes, on average:
+
+| 20 floors | Share of calls | Floor 11 | Floor 14 |
+| --- | ---: | ---: | ---: |
+| Both in place | 40% | 2.1 | **1.9** |
+| Upstairs one alone | 16% | **7.0** | 8.6 |
+
+Floor 14 saves 0.2 floors in 40% of calls, but costs 1.6 floors in 16% of them. In the other calls the choice matters little, so the middle floor comes out ahead.
+
+You can work out these distances by hand. Only the shares come from the simulation. I did the same for all five buildings, and the best floor was never more than one away from the rule's.
+
+The simulated waits agree. With the model's floors, riders waited **0.2 seconds longer** in the 20-floor building and 0.3 seconds longer in the 30-floor one. In the three shorter buildings both elevators are in place more often, and there the model was better by less than 0.1 seconds.
+
+The exact floor is not critical either. In the 20-floor building, any floor from 9 to 14 is within 0.2 seconds of the best one.
+
+[Brand and Nikovski](https://merl.com/publications/docs/TR2004-044.pdf) (2004) at Mitsubishi Electric Research Laboratories describe the same weakness for lobby traffic: planning only for the next call leaves the lobby empty for the one after it.
 
 ## How I tested it
+
+The question was whether the simple rule is good enough, or whether a model is worth the work.
 
 1. **Riders.** I used a published table from the elevator company KONE. It shows [when people ride and where they start](https://liftescalatorlibrary.org/paper_indexing/abstract_pages/00000051.html), averaged over four apartment buildings in Finland, France, Singapore and Hong Kong.
 2. **Simulation.** The 20-floor building has 300 residents and about 1,000 trips a day. Every rule gets the same riders at the same times.
 3. **Every pair of floors.** The 20-floor building has 210 pairs. I chose the best pair on 20 days, then compared it with the rule on 100 other days, so it could not win by luck.
 4. **The model.** It chooses the floors that put the nearest elevator as close as possible to the next call (a p-median problem).
-
-The middle floor is half the number of floors, plus one, rounded down. In a 20-floor building, it is floor 11.
-
-## The model did no better
-
-In the 20-floor building, the model chose floors 1 and 14. Riders waited **0.2 seconds longer** than with the simple rule. In the 30-floor building it was 0.3 seconds longer, and in the three shorter ones less than 0.1 seconds shorter.
-
-To find out why, I looked at what the elevators were doing when each call came:
-
-| 20 floors | Share of calls | Simple rule | Model |
-| --- | ---: | ---: | ---: |
-| Both in place | 40% | 3.4 s | **3.0 s** |
-| One is busy | 37% | **10.2 s** | 11.0 s |
-| Other | 22% | 14.7 s | **14.4 s** |
-| All calls | 100% | **8.5 s** | 8.6 s |
-
-The model plans for one call, with both elevators in place, and there it wins. But that is only 40% of calls. When one elevator is busy, the other is alone. From floor 14, it is too far from the lobby, where 43% of trips start.
-
-[Brand and Nikovski](https://merl.com/publications/docs/TR2004-044.pdf) (2004) at Mitsubishi Electric Research Laboratories describe the same problem for lobby traffic: planning only for the next call leaves the lobby empty for the one after it.
 
 ## The riders change through the day
 
@@ -118,6 +120,7 @@ I changed one thing at a time in the 20-floor building:
 
 - This is a simulation. I have not tested it in a real building.
 - The riders are an average of four buildings, none of them in Canada.
+- The table does not say which upper floors are busier, so I spread those trips evenly. If the high floors are busier, the second spot moves up.
 - I assumed 1.6 seconds a floor and 8 seconds a stop. The 30-floor building has faster elevators, at 1 second a floor. Real waits are longer, so the differences matter more than the seconds.
 
 ## Try it
