@@ -10,7 +10,7 @@ Operations Analyst · Mathematical Optimization (OR) · LSSGB
 
 - **Bike Share Toronto: Overnight Rebalancing** — optimization on 7.8M real trips, with an interactive map (`/bikeshare/index.html`)
 - **Kream Sneakers Resale Market Analysis** — Power BI embed + star schema / DAX notes
-- **Elevator Parking Simulator** — apartment parking strategies with fixed-scenario compare (`/elevator/index.html`)
+- **Elevator Parking Simulator** — where idle apartment elevators should wait, tested with measured traffic (`/elevator/index.html`)
 - **semantic-resume-aligner** — hidden from the site (`hidden: true`)
 
 ## Local development

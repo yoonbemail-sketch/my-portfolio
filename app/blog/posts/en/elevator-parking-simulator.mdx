@@ -1,95 +1,99 @@
 ---
 title: 'Elevator Parking Simulator'
 publishedAt: '2026-11-24'
-summary: 'Where should idle apartment elevators wait? In simulated evening traffic, sending them to the lobby cut the average wait by 74%. When elevators are almost always busy, the choice barely matters.'
+summary: 'Where should idle elevators wait in an apartment building? In a simulation with measured traffic, keeping one at the lobby and spreading out the rest halves the average wait, with 5% less elevator travel than sending them all down.'
 ---
 
-## Demo
+## The answer
 
-[GitHub](https://github.com/yoonbemail-sketch/elevator) · [Full demo](/elevator/index.html) · [Advanced lab](/elevator/index.html?mode=advanced) · [Insights](/elevator/INSIGHTS.md)
+**Keep one idle elevator at the lobby and spread the rest up the building.** In a simulated weekday, this cuts the average wait in half compared with sending them all to the lobby, from 8.6 to 4.3 seconds. The elevators also travel 5% less.
 
-Pick a **time of day** and where free elevators wait, then press **Start**, or press **Watch it** to see the winning strategy. **Advanced mode** adds regime presets, **Compare all** and **Batch N=100**. Prefer **Open full screen** if the embed feels tight.
+<figure className="my-8">
+  <img
+    src="/elevator/charts/wait-by-hour.svg"
+    alt="Line chart of the average wait by hour, from 6am to midnight, for three rules. One elevator at the lobby with the rest spread out is the lowest at every hour, between 1 and 6 seconds. All to the lobby is highest in the morning, at 15 seconds, and drops below 4 seconds late at night. Staying put is between 6 and 14 seconds."
+    width="480"
+    height="310"
+    className="w-full max-w-[600px] h-auto"
+  />
+</figure>
+
+The lobby is the busiest floor, but 57% of trips start somewhere else. One elevator is usually enough for the people coming in. The others can wait closer to everyone else.
+
+**The same setting works all day.** It has the shortest wait of the three at every hour, so the building doesn't need a morning mode and an evening mode.
+
+[Try it](/elevator/index.html) · [GitHub](https://github.com/yoonbemail-sketch/elevator) · [Notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md)
+
+## What it costs
+
+Moving empty elevators around uses energy, so a shorter wait has to be worth the travel. These are averages for a building with 20 floors, 4 elevators, 760 residents and about 2,500 trips a day.
+
+| Where idle elevators wait | Average wait | Waits over 30 s | Floors travelled a day |
+| --- | ---: | ---: | ---: |
+| Where they stopped | 7.9 s | 119 | 29,000 |
+| All at the lobby | 8.6 s | 152 | 38,100 |
+| **One at the lobby, the rest spread out** | **4.3 s** | **43** | **36,000** |
+| New spots every time one becomes busy or free | 3.3 s | 34 | 50,400 |
+
+- **Compared with leaving them where they stop,** my rule adds 7,000 floors a day and saves 3.6 seconds a trip.
+- **Moving them all the time** saves only 1 more second and adds another 14,400 floors. I would not do it.
+- **Riders at the lobby wait a little longer:** 3.0 seconds instead of 0.7. Riders upstairs wait 5.3 instead of 14.6.
+
+## Try it
+
+Pick a time of day and where the free elevators wait, then press **Start**. **Watch it** plays the rule I recommend. Advanced mode lets you change the building, compare all the rules, and run up to 200 simulations.
 
 <DemoEmbed
   src="/elevator/index.html"
   href="/elevator/index.html"
-  title="Elevator Parking Simulator — fixed scenario compare"
+  title="Elevator Parking Simulator"
 />
 
-## Problem
+## Method
 
-Where should idle elevators wait in an **apartment** bank? Parking placement is a policy choice; rankings depend on traffic regime.
+1. **Traffic.** I used a published table from the elevator company KONE. It shows [when people ride and where they start](https://liftescalatorlibrary.org/paper_indexing/abstract_pages/00000051.html), every 15 minutes, averaged over four apartment buildings in Finland, France, Singapore and Hong Kong.
+2. **Waiting floors.** An optimization model (p-median) picks the floors that put the nearest elevator as close as possible to the next call. For this building they are floors 1, 6, 11 and 17. A free elevator goes to the nearest spot that no other free elevator has taken.
+3. **Test.** I simulated 100 weekdays. On each day, every rule got exactly the same riders at the same times. My rule had a shorter average wait than the first two rules in the table on all 100 days.
 
-| Strategy | Idle cars go to… |
-| --- | --- |
-| Stay | Last stop |
-| Lobby | Floor 1 |
-| Mid | Mid-building |
-| Spread | Even homes along the shaft |
-| Demand | Recent call-heat floors |
-| Optimized | p-median floors for the period and idle-car count (Gurobi) |
+An elevator takes about 1.6 seconds a floor and 8 seconds for each stop. The formulas are in the [notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md#the-optimization-model).
 
-## Approach
+## When it stops being true
 
-1. Traffic knobs + **scenario seed** define one passenger stream
-2. **Replay** / **Compare all** hold that stream fixed so only parking policy changes
-3. **Batch N=100** (seeds 42…141) ranks strategies with sticky hall dispatch
-4. Change one Policy knob; re-run Batch before claiming a win
+I changed the building and the assumptions 18 times. The rule still beat the lobby in 16 of them.
 
-Metrics: avg / max wait (ticks), empty travel (floors), **IdleFrac** (parking-sensitive / mixed / saturated), ticks, completed. Rank-by picks the objective — there is no single score.
+| Case | Average wait, compared with all at the lobby |
+| --- | ---: |
+| 2 elevators | −23% |
+| 6 elevators | −67% |
+| 40 floors, 6 elevators | −55% |
+| Three times as many residents | −4% |
+| 63% of trips start at the lobby (measured: 43%) | −20% |
+| **73% of trips start at the lobby** | **+10%** |
 
-## Results
+- **If almost everyone gets on at the lobby, send them all there.** The rule stops working when about 70% of trips start at the lobby. In an apartment building this is unlikely over a whole day, because people who come home also go out.
+- **If the elevators are never idle, it makes little difference** where they wait.
 
-Evening default vs morning vs saturated high-arrival ([REGIME](/elevator/benchmarks/REGIME.md)):
+## What I got wrong the first time
 
-| Regime | IdleFrac | 1st by avgWait | Stay−best gap |
-| --- | ---: | --- | ---: |
-| Evening (arr 15%, target 80) | 54% | **Lobby** 1.60 | 4.63 |
-| Morning (arr 15%, target 80) | 50% | **Optimized** 3.69 (best baseline Spread 4.36) | 4.83 |
-| High arrival (arr 90%, target 200) | **5%** | Mid ≈ pack ~34–35 | **0.90** |
+The first version of this post said that sending elevators to the lobby cut the evening wait by 74%. The calculation was right, but it didn't mean what I thought:
 
-Pick parking by regime (Lobby for evening ingress; Optimized p-median or Spread for morning egress). When IdleFrac is saturated, stop tuning parking — next lever is **zoning** (documented, not coded). Do not ship a “global best” from one Replay. Parking needs idle time; parking policy is not the same as hall dispatch.
+1. **I guessed the traffic.** I assumed that 90% of evening trips start at the lobby. In the measured buildings it is 53%, because many people are going out while others come home.
+2. **I compared against the weakest rule.** 74% was against elevators that never move. Two other rules were almost as good as the lobby.
+3. **My code had a bug.** An empty elevator already on its way to a rider was treated as busy, so another one could take the call and both lost time. That made reassigning calls look bad, when it actually helps a little.
 
-## Limitations
+With measured traffic, leaving them where they stop beats sending them all to the lobby on 98 of 100 days.
 
-Synthetic lab: Bernoulli arrivals, tick time, distance+load hall cost (not group ETA), **no real-building calibration**. Use for lever separation and fair A/B — not as a vendor-controller replacement study. Batch winRate can exceed 100% on ties.
+## Limits
+
+- This is a simulation. I have not tested it in a real building.
+- The traffic is an average of four buildings, none of them in Canada.
+- Real elevators speed up, slow down and get held open, so real waits are longer. The difference between the rules matters more than the seconds.
+- Modern controllers assign calls in smarter ways than mine does.
+
+**Next step:** one week of call logs from a real Toronto building. The share of trips that start at the lobby would show whether the rule fits there.
 
 ## Stack
 
-Vanilla HTML · CSS · JavaScript · `/elevator/`
+HTML, CSS, JavaScript, Python
 
-## Notes
-
-<details>
-<summary>Takeaways, sticky vs reassign, traffic model</summary>
-
-**Takeaways**
-
-1. No universal best parking policy — evening Lobby, morning Optimized (p-median) then Spread; gaps collapse when saturated
-2. IdleFrac diagnoses parking-sensitive vs saturated regimes
-3. Sticky orphans vs reassign thrash (Mid worse on N=100 sticky vs reassign A/B)
-4. Re-run Batch N=100 before/after one Policy change
-
-Full notes: [`/elevator/INSIGHTS.md`](/elevator/INSIGHTS.md) · [한국어](/elevator/INSIGHTS.ko.md).
-
-**Sticky vs reassign:** Sticky keeps the first car; Reassign rescores each tick.
-
-```text
-E1: MOVING ↑ load 4/8   pickup #76 @16→L1
-E3: IDLE @ 20
-E4: IDLE @ 20
-```
-
-Evening sticky vs reassign A/B: Stay max wait improves under reassign; Mid mean wait **worsens** (4.17→5.02) — myopic idle steal.
-
-**Traffic model (apartment default):** Passenger OD is generated once from the seed + traffic knobs, then reused for Replay / Compare all.
-
-| Period | Origin mix (approx.) | Story |
-| --- | --- | --- |
-| Morning egress | ~90% upper, ~10% lobby | Leaving |
-| Evening ingress | ~90% lobby, ~10% upper | Coming home |
-| Midday / off-peak | ~45% lobby, ~55% upper | Mixed |
-
-Arrival rate = per-tick Bernoulli (default 15%). Interfloor % = upper→upper chance (default 10%).
-
-</details>
+The page started as a copy of [boarding-sim](https://github.com/codingapple1/boarding-sim), an airplane boarding simulator by codingapple1 (MIT licence). The elevator model, the waiting rules and the tests were added in this project.
