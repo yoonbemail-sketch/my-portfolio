@@ -112,13 +112,15 @@ function drawMap() {
     if (d > ra + rb) out += `<path d="M${ax + ux * ra},${ay + uy * ra}Q${(ax + bx) / 2 - uy * bend},${(ay + by) / 2 + ux * bend} ${bx - ux * rb},${by - uy * rb}" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#tip)"/>`;
   }
   for (const [s, o] of stop) { const [x, y] = spot(s), label = o.n.length > 3 ? `${o.n.length}×` : o.n.join(' ');
-    out += `<circle cx="${x}" cy="${y}" r="${size(Math.abs(o.bikes))}" fill="var(--${o.bikes < 0 ? 'out' : 'in'})" stroke="var(--paper)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#fff"${o.n.length > 1 ? ' style="font-size:10px"' : ''}>${label}</text>`; }
+    out += `<circle cx="${x}" cy="${y}" r="${size(Math.abs(o.bikes))}" fill="var(--${o.bikes < 0 ? 'out' : 'in'})" stroke="var(--paper)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="${o.bikes < 0 ? '#171717' : '#fff'}"${o.n.length > 1 ? ' style="font-size:10px"' : ''}>${label}</text>`; }
   const [sx, sy] = spot(state.station), so = stop.get(state.station);
-  out += `<circle cx="${sx}" cy="${sy}" r="${(so ? size(Math.abs(so.bikes)) : 3.5) + 4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  const ring = (so ? size(Math.abs(so.bikes)) : 3.5) + 4, side = sx < W * .3 ? 'start' : sx > W * .7 ? 'end' : 'middle';
+  out += `<circle cx="${sx}" cy="${sy}" r="${ring}" fill="none" stroke="var(--ink)" stroke-width="2"/>`
+    + `<text class="name" x="${side === 'start' ? Math.max(8, sx - ring) : side === 'end' ? Math.min(W - 8, sx + ring) : sx}" y="${sy < 40 ? sy + ring + 14 : sy - ring - 6}" text-anchor="${side}">${esc(name(state.station))}</text>`;
   data.stations.forEach((st, s) => { const [x, y] = spot(s); out += `<circle class="hit" data-s="${s}" cx="${x}" cy="${y}" r="15"><title>${esc(name(s))}</title></circle>`; });
   svg.innerHTML = out;
 
-  $('list').innerHTML = trips.map((t, i) => `<li><span class="n">${i + 1}</span><span>Load ${t.bikes} at <button type="button" class="link" data-s="${t.from}">${esc(name(t.from))}</button>, drop at <button type="button" class="link" data-s="${t.to}">${esc(name(t.to))}</button></span><span class="g">expects ${num(t.gain)}</span></li>`).join('');
+  $('list').innerHTML = trips.map((t, i) => `<li><span class="n">${i + 1}</span><span>Load ${t.bikes} at <a href="#s-why" data-s="${t.from}">${esc(name(t.from))}</a>, drop at <a href="#s-why" data-s="${t.to}">${esc(name(t.to))}</a></span><span class="g">expects ${num(t.gain)}</span></li>`).join('');
   const after = row.after[Math.min(state.trips, trips.length)], planned = Planner.sum(trips.map(t => t.bikes)), gap = row.operator - after.failures;
   const mine = row.after[0].failures - after.failures, count = new Map();
   for (const r of result().rows) for (const s of new Set(r.trips.slice(0, state.trips).map(t => t.to))) count.set(s, (count.get(s) || 0) + 1);
@@ -174,7 +176,11 @@ function drawDoubt() {
     return `<tr><td>${label}</td><td>${num(avoided(r, state.trips))}</td><td>${num(r.none - r.operator)}</td><td>${signed(r.operator - b.failures)}<br><span class="small">${num(lo)} to ${num(hi)}</span></td></tr>`;
   }).join('');
 }
-const pick = e => { const t = e.target.closest('[data-s]'); if (t) { state.station = +t.dataset.s; drawMap(); drawCurve(); if (t.classList.contains('link')) $('list').querySelector(`[data-s="${t.dataset.s}"]`)?.focus(); } };
+const pick = e => {
+  const t = e.target.closest('[data-s]'); if (!t) return;
+  state.station = +t.dataset.s; drawMap(); drawCurve();
+  if (t.tagName === 'A') { e.preventDefault(); $('s-why').scrollIntoView({block: 'nearest'}); $('station').focus({preventScroll: true}); }
+};
 
 async function start() {
   try {
