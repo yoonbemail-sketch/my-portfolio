@@ -49,7 +49,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     home: {
       role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
       intro:
-        '워털루대학교에서 수리최적화를 공부했고, 토론토에서 Operations Analyst 자리를 찾고 있습니다. 정리되지 않은 운영 데이터로 모델과 대시보드를 만들고, 실제 결과와 맞는지 확인합니다. 최근에는 Bike Share Toronto의 이동 기록 780만 건으로 야간 배치 계획을 세우고 운영사의 실제 결과와 비교했습니다.',
+        '워털루대학교에서 수리최적화를 공부했고, 토론토에서 Operations Analyst 자리를 찾고 있습니다. 정리되지 않은 운영 데이터로 모델과 대시보드를 만들고, 실제 결과와 맞는지 확인합니다. 최근에는 Bike Share Toronto의 이동 기록 780만 건으로 야간 배치 계획을 세우고, 운영사의 실제 대여소 기록을 바탕으로 시뮬레이션해 비교했습니다.',
       experienceHeading: '경력',
       projectsHeading: '프로젝트',
       certificationsHeading: '자격증',
@@ -84,7 +84,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     home: {
       role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
       intro:
-        'I studied mathematical optimization at the University of Waterloo and am looking for an Operations Analyst role in Toronto. I turn messy operational data into models and dashboards, then check them against what actually happened. My latest project uses 7.8 million Bike Share Toronto trips to plan overnight bike moves and compares the plan with the operator’s real results.',
+        'I studied mathematical optimization at the University of Waterloo and am looking for an Operations Analyst role in Toronto. I turn messy operational data into models and dashboards, then check them against what actually happened. My latest project uses 7.8 million Bike Share Toronto trips to plan overnight bike moves, and tests them against the station counts the operator really had.',
       experienceHeading: 'Experience',
       projectsHeading: 'Projects',
       certificationsHeading: 'Certifications',
