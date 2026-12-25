@@ -1,56 +1,128 @@
 ---
-title: 'Elevator Parking Simulator'
+title: 'Where Should Idle Elevators Wait?'
 publishedAt: '2026-11-24'
-summary: 'Where should idle elevators wait in an apartment building? In a simulation with measured traffic, keeping one at the lobby and spreading out the rest halves the average wait, with 5% less elevator travel than sending them all down.'
+summary: 'A common rule for two elevators: keep one at the lobby and one at a middle floor. I tested it against every other pair of floors in five simulated buildings. The best pair was less than 0.1 seconds better.'
 ---
 
 ## The answer
 
-**Keep one idle elevator at the lobby and spread the rest up the building.** In a simulated weekday, this cuts the average wait in half compared with sending them all to the lobby, from 8.6 to 4.3 seconds. The elevators also travel 5% less.
+**With two elevators, keep one at the lobby and the other at the middle floor.** This is a [common rule](https://www.elevator.tr/en/glossary/duplex-control) for two-elevator buildings. I tested it against every possible pair of waiting floors in five simulated buildings. The best pair was less than 0.1 seconds better.
 
 <figure className="my-8">
   <img
-    src="/elevator/charts/wait-by-hour.svg"
-    alt="Line chart of the average wait by hour, from 6am to midnight, for three rules. One elevator at the lobby with the rest spread out is the lowest at every hour, between 1 and 6 seconds. All to the lobby is highest in the morning, at 15 seconds, and drops below 4 seconds late at night. Staying put is between 6 and 14 seconds."
+    src="/elevator/charts/second-elevator.svg"
+    alt="Line chart for a 20-floor building with one elevator at the lobby. It shows the average wait by the floor where the other elevator waits. The wait is 11.1 seconds if both are at the lobby, falls to 8.5 seconds at the middle floor, 11, and rises to 10.7 seconds at floor 20. The optimization model chose floor 14, with 8.6 seconds."
     width="480"
-    height="310"
+    height="330"
     className="w-full max-w-[600px] h-auto"
   />
 </figure>
 
-The lobby is the busiest floor, but 57% of trips start somewhere else. One elevator is usually enough for the people coming in. The others can wait closer to everyone else.
+This is the average wait in seconds, over 100 simulated weekdays:
 
-**The passengers change through the day. The rule stays the same.** In the morning most people are going out, so only 20% of trips start at the lobby. Late in the evening, 71% do. In each part of the day, the same rule has a shorter average wait, in seconds, than the other two:
+| Floors | Both at lobby | Simple rule | Best pair |
+| --- | ---: | ---: | ---: |
+| 10 | 4.7 | **2.5** | 2.5 |
+| 12 | 5.8 | **3.5** | 3.4 |
+| 15 | 7.6 | **5.2** | 5.1 |
+| 20 | 11.1 | **8.5** | 8.5 |
+| 30 | 10.8 | **8.4** | 8.4 |
 
-| When | Trips from lobby | Stay put | All to lobby | One at lobby |
+Compared with keeping both at the lobby, the rule cuts the wait by 22–46%, and the elevators travel 3–4% less.
+
+[Try the simulator](/elevator/index.html) · [GitHub](https://github.com/yoonbemail-sketch/elevator) · [Notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md)
+
+## The question
+
+When an elevator has nothing to do, it has to wait somewhere. An optimization model can choose the best floors. **Is the model worth it, or is the simple rule good enough?**
+
+## How I tested it
+
+1. **Riders.** I used a published table from the elevator company KONE. It shows [when people ride and where they start](https://liftescalatorlibrary.org/paper_indexing/abstract_pages/00000051.html), averaged over four apartment buildings in Finland, France, Singapore and Hong Kong.
+2. **Simulation.** The 20-floor building has 300 residents and about 1,000 trips a day. Every rule gets the same riders at the same times.
+3. **Every pair of floors.** The 20-floor building has 210 pairs. I chose the best pair on 20 days, then compared it with the rule on 100 other days, so it could not win by luck.
+4. **The model.** It chooses the floors that put the nearest elevator as close as possible to the next call (a p-median problem).
+
+The middle floor is half the number of floors, plus one, rounded down. In a 20-floor building, it is floor 11.
+
+## The model did no better
+
+In the 20-floor building, the model chose floors 1 and 14. Riders waited **0.2 seconds longer** than with the simple rule. In the 30-floor building it was 0.3 seconds longer, and in the three shorter ones less than 0.1 seconds shorter.
+
+To find out why, I looked at what the elevators were doing when each call came:
+
+| 20 floors | Share of calls | Simple rule | Model |
+| --- | ---: | ---: | ---: |
+| Both in place | 40% | 3.4 s | **3.0 s** |
+| One is busy | 37% | **10.2 s** | 11.0 s |
+| Other | 22% | 14.7 s | **14.4 s** |
+| All calls | 100% | **8.5 s** | 8.6 s |
+
+The model plans for one call, with both elevators in place, and there it wins. But that is only 40% of calls. When one elevator is busy, the other is alone. From floor 14, it is too far from the lobby, where 43% of trips start.
+
+[Brand and Nikovski](https://merl.com/publications/docs/TR2004-044.pdf) (2004) at Mitsubishi Electric Research Laboratories describe the same problem for lobby traffic: planning only for the next call leaves the lobby empty for the one after it.
+
+## The riders change through the day
+
+In the morning most people are going out, so few trips start at the lobby. Late in the evening, most do. **The rule stays the same, and it has the shortest wait in every period.** Seconds, 20 floors:
+
+| When | Trips from lobby | Stay put | Both at lobby | Simple rule |
 | --- | ---: | ---: | ---: | ---: |
-| Morning | 20% | 11.5 | 13.2 | **5.3** |
-| Daytime | 40% | 6.5 | 8.8 | **3.6** |
-| Evening | 53% | 7.0 | 7.0 | **5.2** |
-| Late | 71% | 7.8 | 3.8 | **2.4** |
+| Morning | 20% | 13.8 | 15.0 | **10.4** |
+| Daytime | 40% | 10.5 | 11.1 | **7.9** |
+| Evening | 53% | 11.9 | 10.7 | **9.4** |
+| Late | 71% | 10.1 | 5.0 | **4.0** |
 
-Morning is 6 to 10am, daytime 10am to 4pm, evening 4 to 7:15pm, and late is until midnight.
-
-[Try it](/elevator/index.html) · [GitHub](https://github.com/yoonbemail-sketch/elevator) · [Notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md)
+Morning is 6 to 10am, daytime 10am to 4pm, evening 4 to 7:15pm, and late is until midnight. "Stay put" means each elevator waits where it stopped.
 
 ## What it costs
 
-Moving empty elevators around uses energy, so a shorter wait has to be worth the travel. These are averages for one day in a building with 20 floors, 4 elevators, 760 residents and about 2,500 trips a day.
+Moving empty elevators uses energy, so a shorter wait has to be worth the travel. For one day in the 20-floor building:
 
 | Idle elevators | Average wait | Waits over 30 s | Floors a day |
 | --- | ---: | ---: | ---: |
-| Stay put | 7.9 s | 119 | 29,000 |
-| All to lobby | 8.6 s | 152 | 38,100 |
-| **One at lobby** | **4.3 s** | **43** | **36,000** |
-| Keep moving | 3.3 s | 34 | 50,400 |
+| Stay put | 11.6 s | 77 | 13,500 |
+| Both at lobby | 11.1 s | 85 | 17,000 |
+| **Simple rule** | **8.5 s** | **50** | **16,300** |
+| Keep moving | 7.4 s | 43 | 20,800 |
 
-- **Compared with leaving them where they stop,** my rule adds 7,000 floors a day and saves 3.6 seconds a trip.
-- **Keep moving** gives every idle elevator a new spot each time one becomes busy or free. It saves only 1 more second and adds another 14,400 floors. I would not do it.
-- **Riders at the lobby wait a little longer:** 3.0 seconds instead of 0.7. Riders upstairs wait 5.3 instead of 14.6.
+- **Compared with staying put,** the rule adds 2,800 floors a day and saves about 3 seconds a trip.
+- **Keep moving** lets the model pick new floors each time an elevator becomes busy or free. It saves 1 more second for another 4,500 floors. I would not do it.
+- **Riders at the lobby wait longer:** 4.5 seconds instead of 2.6 with both elevators there. Riders upstairs wait 11.5 instead of 17.5.
+
+## With four elevators
+
+The same idea works: one at the lobby, and the rest evenly spaced at floors 6, 11 and 16. In a 20-floor building with 760 residents, the average wait is 5.3 seconds, against 9.5 with all four at the lobby. I checked all 8,855 ways to place four elevators, and the best one was no faster.
+
+## When the rule breaks
+
+I changed one thing at a time in the 20-floor building:
+
+| Case | Wait, compared with both at lobby |
+| --- | ---: |
+| Half the residents | −39% |
+| Twice the residents | −8% |
+| 63% of trips from lobby | −8% |
+| **73% of trips from lobby** | **+8%** |
+
+- **Almost everyone gets on at the lobby.** If about 70% of a whole day's trips start there, keep both at the lobby. In the measured buildings it is 43%. Late in the evening it is 71%, but few people ride then, so the rule still works.
+- **The elevators are almost never idle.** Then it matters little where they wait.
+
+## What I would do in a real building
+
+1. Get one week of call logs, and count how many trips start at the lobby.
+2. If it is well below 70%, use the simple rule. It needs no model.
+3. Compare the average wait and the waits over 30 seconds for two weeks before and after.
+
+## Limits
+
+- This is a simulation. I have not tested it in a real building.
+- The riders are an average of four buildings, none of them in Canada.
+- I assumed 1.6 seconds a floor and 8 seconds a stop. The 30-floor building has faster elevators, at 1 second a floor. Real waits are longer, so the differences matter more than the seconds.
 
 ## Try it
 
-Pick a time of day and where the free elevators wait, then press **Start**. **Watch it** plays the rule I recommend. Advanced mode lets you change the building, compare all the rules, and run up to 200 simulations.
+Pick a time of day and where the elevators wait, then press **Start**. **Watch it** plays the simple rule. One run is short, so luck matters. Advanced mode can compare all the rules, run up to 200 simulations, and change the number of elevators.
 
 <DemoEmbed
   src="/elevator/index.html"
@@ -58,51 +130,14 @@ Pick a time of day and where the free elevators wait, then press **Start**. **Wa
   title="Elevator Parking Simulator"
 />
 
-## Method
+## What changed
 
-1. **Traffic.** I used a published table from the elevator company KONE. It shows [when people ride and where they start](https://liftescalatorlibrary.org/paper_indexing/abstract_pages/00000051.html), every 15 minutes, averaged over four apartment buildings in Finland, France, Singapore and Hong Kong.
-2. **Waiting floors.** An optimization model (p-median) picks the floors that put the nearest elevator as close as possible to the next call. For this building they are floors 1, 6, 11 and 17. A free elevator goes to the nearest spot that no other free elevator has taken.
-3. **Test.** I simulated 100 weekdays. On each day, every rule got exactly the same riders at the same times. My rule had a shorter average wait than staying put or sending all to the lobby on all 100 days, in each of the four periods.
-
-An elevator takes about 1.6 seconds a floor and 8 seconds for each stop. The formulas are in the [notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md#the-optimization-model).
-
-## When it stops being true
-
-I changed the building and the assumptions 18 times. The rule still beat the lobby in 16 of them. In the measured buildings, 43% of a day's trips start at the lobby.
-
-| Case | Average wait, compared with all to lobby |
-| --- | ---: |
-| 2 elevators | −23% |
-| 6 elevators | −67% |
-| 40 floors, 6 elevators | −55% |
-| 3 times the residents | −4% |
-| 63% of trips from lobby | −20% |
-| **73% of trips from lobby** | **+10%** |
-
-- **If almost everyone gets on at the lobby, send them all there.** The rule stops working when about 70% of a whole day's trips start at the lobby. In an apartment building this is unlikely, because people who come home also go out. Late in the evening it is 71%, but few people ride then, so one elevator at the lobby is enough.
-- **If the elevators are never idle, it makes little difference** where they wait.
-
-## What I got wrong the first time
-
-The first version of this post said that sending elevators to the lobby cut the evening wait by 74%. The calculation was right, but it didn't mean what I thought:
-
-1. **I guessed the traffic.** I assumed that 90% of evening trips start at the lobby. In the measured buildings it is 53%, because many people are going out while others come home.
-2. **I compared against the weakest rule.** 74% was against elevators that never move. Two other rules were almost as good as the lobby.
-3. **My code had a bug.** An empty elevator already on its way to a rider was treated as busy, so another one could take the call and both lost time. That made reassigning calls look bad, when it actually helps a little.
-
-With measured traffic, leaving them where they stop beats sending them all to the lobby on 98 of 100 days.
-
-## Limits
-
-- This is a simulation. I have not tested it in a real building.
-- The traffic is an average of four buildings, none of them in Canada.
-- Real elevators speed up, slow down and get held open, so real waits are longer. The difference between the rules matters more than the seconds.
-- Modern controllers assign calls in smarter ways than mine does.
-
-**Next step:** one week of call logs from a real Toronto building. The share of trips that start at the lobby would show whether the rule fits there.
+The first version of this post said that sending elevators to the lobby cut the evening wait by 74%. I had guessed that 90% of evening trips start at the lobby. In the measured buildings it is 53%. I also found and fixed two errors in how the simulator assigned calls and counted short waits.
 
 ## Stack
 
 HTML, CSS, JavaScript, Python
+
+Where to park idle elevators is a known problem. [Parlar, Moosa and Ou](https://ink.library.smu.edu.sg/lkcsb_research/883) (2006) solve it for two elevators, with a policy that depends on where both of them are. This project asks a smaller question: how good is the simple rule among fixed waiting floors?
 
 The page started as a copy of [boarding-sim](https://github.com/codingapple1/boarding-sim), an airplane boarding simulator by codingapple1 (MIT licence). The elevator model, the waiting rules and the tests were added in this project.
