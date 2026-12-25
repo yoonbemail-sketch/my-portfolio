@@ -20,7 +20,14 @@ summary: 'Where should idle elevators wait in an apartment building? In a simula
 
 The lobby is the busiest floor, but 57% of trips start somewhere else. One elevator is usually enough for the people coming in. The others can wait closer to everyone else.
 
-**The same setting works all day.** It has the shortest wait of the three at every hour, so the building doesn't need a morning mode and an evening mode.
+**The passengers change through the day. The rule stays the same.** In the morning most people are going out, so only 20% of trips start at the lobby. Late in the evening, 71% do. In each part of the day, the same rule has a shorter average wait than the other two:
+
+| Time of day | Trips from the lobby | Where they stopped | All at the lobby | One at the lobby |
+| --- | ---: | ---: | ---: | ---: |
+| Morning, 6–10 | 20% | 11.5 s | 13.2 s | **5.3 s** |
+| Daytime, 10–4 | 40% | 6.5 s | 8.8 s | **3.6 s** |
+| Evening, 4–7:15 | 53% | 7.0 s | 7.0 s | **5.2 s** |
+| Late, 7:15–12 | 71% | 7.8 s | 3.8 s | **2.4 s** |
 
 [Try it](/elevator/index.html) · [GitHub](https://github.com/yoonbemail-sketch/elevator) · [Notes](https://github.com/yoonbemail-sketch/elevator/blob/main/INSIGHTS.md)
 
@@ -70,7 +77,7 @@ I changed the building and the assumptions 18 times. The rule still beat the lob
 | 63% of trips start at the lobby (measured: 43%) | −20% |
 | **73% of trips start at the lobby** | **+10%** |
 
-- **If almost everyone gets on at the lobby, send them all there.** The rule stops working when about 70% of trips start at the lobby. In an apartment building this is unlikely over a whole day, because people who come home also go out.
+- **If almost everyone gets on at the lobby, send them all there.** The rule stops working when about 70% of a whole day's trips start at the lobby. In an apartment building this is unlikely, because people who come home also go out. Late in the evening it is 71%, but few people ride then, so one elevator at the lobby is enough.
 - **If the elevators are never idle, it makes little difference** where they wait.
 
 ## What I got wrong the first time
