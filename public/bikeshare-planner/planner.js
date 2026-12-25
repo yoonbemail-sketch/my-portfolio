@@ -1,6 +1,5 @@
 /* The planning rule and the replay behind the page. No drawing here, so it can be
-   checked on its own: tests/planner_page.cjs in the toronto-bikeshare-rebalancing repo
-   compares it with the model's tables, morning by morning.
+   checked on its own against the model's tables, morning by morning.
 
    data.json holds, for 37 stations and 43 nights in September-October 2025:
      expected_6am   the 9pm count plus the station's average overnight change
