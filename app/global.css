@@ -174,8 +174,12 @@ body {
   @apply whitespace-nowrap font-medium text-neutral-800 dark:text-neutral-100;
 }
 
-/* Phones: let the first column wrap, so the number columns fit on the screen.
-   Numbers (right-aligned cells) stay on one line. */
+/* Numbers (right-aligned cells) stay on one line. */
+.prose td[style*='right'] {
+  white-space: nowrap;
+}
+
+/* Phones: let the first column wrap, so the number columns fit on the screen. */
 @media (max-width: 640px) {
   .prose th,
   .prose td {
@@ -186,10 +190,6 @@ body {
 
   .prose td:first-child {
     white-space: normal;
-  }
-
-  .prose td[style*='right'] {
-    white-space: nowrap;
   }
 }
 
