@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Share of calls reached within 6:24, by week">
+<style>text{font-family:'IBM Plex Sans KR','Helvetica Neue',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;fill:#525252}.bg{fill:#fafafa}.grid{stroke:#e5e5e5}.goal{stroke:#737373;stroke-dasharray:3 4}.band{fill:#ededed}.usual{stroke:#a3a3a3}.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fafafa;stroke-width:2}.l1{stroke:#257de0}.d1{fill:#257de0}.l2{stroke:#f47230}.d2{fill:#f47230}.l3{stroke:#525252}.d3{fill:#525252}.t{font-size:15px;fill:#171717}.b{font-weight:600;fill:#171717}@media(prefers-color-scheme:dark){text{fill:#a3a3a3}.bg{fill:#0a0a0a}.grid{stroke:#262626}.goal{stroke:#8a8a8a}.band{fill:#1f1f1f}.usual{stroke:#525252}.dot{stroke:#0a0a0a}.l1{stroke:#338ced}.d1{fill:#338ced}.l2{stroke:#e76624}.d2{fill:#e76624}.l3{stroke:#a3a3a3}.d3{fill:#a3a3a3}.t,.b{fill:#f5f5f5}}</style>
+<rect class="bg" width="480" height="300"/>
+<text class="t" x="0" y="16">Share of calls reached within 6:24, by week</text>
+<rect class="band" x="34" width="440" y="140.8" height="58.2"/>
+<line class="grid" x1="34" x2="474" y1="224.0" y2="224.0"/><text x="28" y="228.0" text-anchor="end">70%</text>
+<line class="grid" x1="34" x2="474" y1="148.0" y2="148.0"/><text x="28" y="152.0" text-anchor="end">80%</text>
+<line class="goal" x1="34" x2="474" y1="72.0" y2="72.0"/><text x="28" y="76.0" text-anchor="end">90%</text>
+<line class="usual" x1="34" x2="474" y1="169.9" y2="169.9"/>
+<text x="40" y="65.0">Goal 90%</text>
+<text x="40" y="133.8">Normal range 73–81%, usual level 77%</text>
+<path class="line l3" style="stroke-width:1.5" d="M34.4,170.7 L37.2,164.2 L40.0,159.4 L42.8,195.0 L45.6,192.3 L48.5,168.3 L51.3,171.2 L54.1,199.8 L56.9,213.7 L59.7,185.7 L62.5,167.6 L65.3,154.3 L68.1,152.9 L70.9,149.3 L73.7,170.8 L76.6,145.3 L79.4,159.5 L82.2,142.7 L85.0,161.4 L87.8,156.0 L90.6,155.2 L93.4,173.3 L96.2,179.8 L99.0,175.0 L101.8,176.7 L104.7,173.9 L107.5,171.2 L110.3,177.0 L113.1,178.1 L115.9,175.7 L118.7,180.8 L121.5,175.3 L124.3,180.3 L127.1,163.8 L129.9,161.7 L132.8,162.2 L135.6,162.7 L138.4,168.5 L141.2,172.4 L144.0,159.4 L146.8,171.1 L149.6,161.3 L152.4,150.7 L155.2,154.1 L158.1,175.4 L160.9,174.7 L163.7,171.1 L166.5,173.8 L169.3,165.4 L172.1,170.3 L174.9,155.4 L177.7,142.8 L180.5,150.1 L183.3,156.2 L186.2,158.3 L189.0,159.1 L191.8,154.1 L194.6,175.7 L197.4,184.2 L200.2,154.1 L203.0,168.7 L205.8,147.2 L208.6,156.0 L211.4,168.3 L214.3,147.9 L217.1,165.2 L219.9,160.5 L222.7,160.7 L225.5,161.4 L228.3,155.2 L231.1,172.4 L233.9,154.3 L236.7,176.0 L239.5,167.8 L242.4,158.2 L245.2,168.2 L248.0,207.7 L250.8,171.9 L253.6,199.2 L256.4,174.4 L259.2,235.0 L262.0,173.5 L264.8,170.6 L267.6,165.5 L270.5,177.3 L273.3,173.5 L276.1,171.6 L278.9,169.0 L281.7,171.1 L284.5,178.2 L287.3,167.8 L290.1,165.6 L292.9,163.5 L295.8,179.4 L298.6,179.5 L301.4,178.5 L304.2,180.6 L307.0,182.0 L309.8,180.0 L312.6,183.7 L315.4,195.4 L318.2,188.2 L321.0,175.4 L323.9,167.2 L326.7,164.6 L329.5,177.8 L332.3,177.7 L335.1,179.3 L337.9,186.7 L340.7,196.1 L343.5,244.0 L346.3,231.1 L349.1,215.3 L352.0,187.6 L354.8,158.3 L357.6,170.0 L360.4,173.4 L363.2,169.3 L366.0,167.3 L368.8,162.4 L371.6,182.7 L374.4,198.0 L377.2,172.7 L380.1,182.9 L382.9,176.2 L385.7,173.2 L388.5,190.2 L391.3,164.3 L394.1,209.7 L396.9,198.9 L399.7,185.9 L402.5,179.1 L405.4,190.1 L408.2,185.3 L411.0,170.2 L413.8,167.0 L416.6,180.2 L419.4,184.5 L422.2,174.5 L425.0,156.4 L427.8,180.0 L430.6,185.2 L433.5,162.5 L436.3,168.0 L439.1,172.7 L441.9,170.5 L444.7,186.1 L447.5,188.5 L450.3,168.4 L453.1,185.2 L455.9,171.7 L458.7,178.3 L461.6,207.0 L464.4,216.4 L467.2,194.6 L470.0,185.4"/>
+<circle class="dot d2" cx="54.1" cy="199.8" r="4.5"/>
+<circle class="dot d2" cx="56.9" cy="213.7" r="4.5"/>
+<circle class="dot d2" cx="248.0" cy="207.7" r="4.5"/>
+<circle class="dot d2" cx="253.6" cy="199.2" r="4.5"/>
+<circle class="dot d2" cx="259.2" cy="235.0" r="4.5"/>
+<circle class="dot d2" cx="343.5" cy="244.0" r="4.5"/>
+<circle class="dot d2" cx="346.3" cy="231.1" r="4.5"/>
+<circle class="dot d2" cx="349.1" cy="215.3" r="4.5"/>
+<circle class="dot d2" cx="394.1" cy="209.7" r="4.5"/>
+<circle class="dot d2" cx="461.6" cy="207.0" r="4.5"/>
+<circle class="dot d2" cx="464.4" cy="216.4" r="4.5"/>
+<text class="b" x="250.2" y="240.0" text-anchor="end">Flood, July 2024: 69%</text>
+<text class="b" x="343.5" y="265.0" text-anchor="middle">Snow, Feb 2025: 67%</text>
+<text x="107.1" y="290" text-anchor="middle">2023</text>
+<text x="254.0" y="290" text-anchor="middle">2024</text>
+<text x="400.5" y="290" text-anchor="middle">2025</text>
+</svg>
