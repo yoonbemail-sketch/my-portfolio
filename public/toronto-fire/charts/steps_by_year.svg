@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Share of emergency calls that met the time goal">
+<style>text{font-family:'IBM Plex Sans KR','Helvetica Neue',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;fill:#525252}.bg{fill:#fafafa}.grid{stroke:#e5e5e5}.goal{stroke:#737373;stroke-dasharray:3 4}.band{fill:#ededed}.usual{stroke:#a3a3a3}.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fafafa;stroke-width:2}.l1{stroke:#257de0}.d1{fill:#257de0}.l2{stroke:#f47230}.d2{fill:#f47230}.l3{stroke:#525252}.d3{fill:#525252}.t{font-size:15px;fill:#171717}.b{font-weight:600;fill:#171717}@media(prefers-color-scheme:dark){text{fill:#a3a3a3}.bg{fill:#0a0a0a}.grid{stroke:#262626}.goal{stroke:#8a8a8a}.band{fill:#1f1f1f}.usual{stroke:#525252}.dot{stroke:#0a0a0a}.l1{stroke:#338ced}.d1{fill:#338ced}.l2{stroke:#e76624}.d2{fill:#e76624}.l3{stroke:#a3a3a3}.d3{fill:#a3a3a3}.t,.b{fill:#f5f5f5}}</style>
+<rect class="bg" width="480" height="300"/>
+<text class="t" x="0" y="16">Share of emergency calls that met the time goal</text>
+<line class="grid" x1="34" x2="390" y1="268.0" y2="268.0"/><text x="28" y="272.0" text-anchor="end">40%</text>
+<line class="grid" x1="34" x2="390" y1="192.0" y2="192.0"/><text x="28" y="196.0" text-anchor="end">60%</text>
+<line class="grid" x1="34" x2="390" y1="116.0" y2="116.0"/><text x="28" y="120.0" text-anchor="end">80%</text>
+<line class="goal" x1="34" x2="390" y1="78.0" y2="78.0"/><text x="40" y="71.0">Goal 90%</text>
+<text x="40" y="290" text-anchor="middle">2020</text>
+<text x="108" y="290" text-anchor="middle">2021</text>
+<text x="176" y="290" text-anchor="middle">2022</text>
+<text x="244" y="290" text-anchor="middle">2023</text>
+<text x="312" y="290" text-anchor="middle">2024</text>
+<text x="380" y="290" text-anchor="middle">2025</text>
+<path class="line l3" d="M40,119.8 L108,131.2 L176,135.0 L244,127.4 L312,127.4 L380,131.2"/>
+<circle class="dot d3" cx="40" cy="119.8" r="5"/>
+<circle class="dot d3" cx="380" cy="131.2" r="5"/>
+<text class="b" x="40" y="108.8" text-anchor="middle">79</text>
+<text class="b" x="390" y="136.2">76% Total</text>
+<path class="line l2" d="M40,154.0 L108,184.4 L176,192.0 L244,195.8 L312,207.2 L380,218.6"/>
+<circle class="dot d2" cx="40" cy="154.0" r="5"/>
+<circle class="dot d2" cx="380" cy="218.6" r="5"/>
+<text class="b" x="40" y="174.0" text-anchor="middle">70</text>
+<text class="b" x="390" y="223.6">53% Driving</text>
+<path class="line l1" d="M40,230.0 L108,161.6 L176,154.0 L244,119.8 L312,89.4 L380,81.8"/>
+<circle class="dot d1" cx="40" cy="230.0" r="5"/>
+<circle class="dot d1" cx="380" cy="81.8" r="5"/>
+<text class="b" x="40" y="250.0" text-anchor="middle">50</text>
+<text class="b" x="390" y="86.8">89% Leaving</text>
+</svg>

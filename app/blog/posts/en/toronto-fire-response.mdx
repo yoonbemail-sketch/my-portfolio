@@ -1,0 +1,166 @@
+---
+title: 'Why Toronto Fire Misses Its 6:24 Goal'
+publishedAt: '2026-11-26'
+summary: 'Toronto Fire wants to reach 90% of emergency calls within 6 minutes 24 seconds, and reaches about 77%. Crews leave faster than before, but driving got slower. Three new stations would close less than 1 of the 13 missing points.'
+---
+
+## The answer
+
+**Toronto Fire misses its goal because of driving time, and new stations alone will not fix it.** The goal is to reach 90% of emergency calls within [6 minutes 24 seconds](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf#page=38). In 2024 it reached 76.9%, about 13 percentage points short.
+
+<figure className="my-8">
+  <img
+    src="/toronto-fire/charts/steps_by_year.svg"
+    alt="Line chart of the share of emergency calls that met the time goal for each step, 2020 to 2025, against a goal of 90%. Leaving the station rises from 50% to 89%. Driving falls from 70% to 53%. The total goes from 79% to 76%."
+    width="480"
+    height="300"
+    className="w-full max-w-[600px] h-auto"
+  />
+</figure>
+
+This chart uses Toronto Fire's own reports for [2024](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf) and [2025](https://www.toronto.ca/wp-content/uploads/2026/07/971d-FINAL-UPDATED-2025-Annual-Report-2026-07-27.pdf). Crews became much faster at leaving the station: 89% now leave within the goal of 1:20, up from 50% in 2020. Over the same years, trips within the 4-minute driving goal fell from 70% to 53%. One cancelled the other.
+
+Then I used public records of 516,000 emergency calls from 2023 to 2025 to ask **how much each fix could add at most:**
+
+| Fix | Most it could add, points |
+| --- | ---: |
+| One new station, in the best place | 0.1–0.3 |
+| Three new stations | 0.3–0.8 |
+| Nights as fast as days | 1.8 |
+| No station ever busy with another call | 2.3 |
+| **Missing to reach 90%** | **13.1** |
+
+Even all of them together would add only about 5 points. The other 8 have to come from faster driving, or from a goal that differs by area.
+
+[Open the dashboard](/toronto-fire/index.html)
+
+## Which calls are late
+
+A call is late when the first truck takes longer than 6:24. This is the share of late calls in 2024:
+
+| When | With it | Without it |
+| --- | ---: | ---: |
+| More than 1.5 km from the station | 52% | 20% |
+| Another call already open in the area | 36% | 21% |
+| Car crash or other vehicle call | 36% | 22% |
+| Midnight to 6am | 32% | 22% |
+
+The first row uses the 38% of calls that have an exact location. The four overlap, so I also tested them together on those calls. Each one still matters: distance adds about 32 points, a busy area 17, night 11 and a vehicle call 7.
+
+**Late calls are not in a few problem spots.** It takes 30 of the 84 station areas to reach half of them. Only 4 areas meet the goal.
+
+**Even easy calls miss it:**
+
+| Calls in 2024 | Reached in time |
+| --- | ---: |
+| All calls | 76.9% |
+| Daytime, station free | 80.6% |
+| The same, within 1 km | 88.1% |
+| The same, within 500 m | 90.7% |
+
+The last two rows use calls with an exact location. Only the last one passes 90%. So better staffing and faster nights would help, but they cannot reach the goal by themselves.
+
+## Would new stations fix it?
+
+I built an optimization model. It splits the city into 250 m squares, tests about 2,600 possible sites, and picks the ones that prevent the most late calls.
+
+| New stations | Late calls prevented a year | Points added |
+| --- | ---: | ---: |
+| 1 | 200–550 | 0.1–0.3 |
+| 3 | 540–1,500 | 0.3–0.8 |
+
+Toronto has about 40,000 late calls a year. The low number counts only calls with an exact location. The high number assumes that medical calls, which have none, would gain as much.
+
+**The City is already planning one.** A [station in Flemingdon Park](https://createto.ca/projects/flemingdon-fire-hall) is due in 2029. It will cost [$16.3 million to build and about $3.7 million a year to run](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261164.pdf). In my model it prevents about 85–230 late calls a year. That is $16,000–43,000 in running costs for each one.
+
+This is not a case against that station. It also brings another crew when others are busy, and it prepares for growth that my model cannot see. But a station has to be judged by what it does for its own area, not as a fix for the citywide number.
+
+## Different areas, different problems
+
+I grouped 79 areas by two questions. Are calls late even in the daytime when the station is free? And how many more are late when it is busy?
+
+| Group | Areas | What would help |
+| --- | ---: | --- |
+| Far from the station | 18 | A closer station, or better road access |
+| Often busy | 18 | Another truck or crew |
+| Both | 21 | Both |
+| Neither | 22 | Lower priority |
+
+- **These labels come from one year, 2024.** Only 47 of the 79 areas had the same label in all three years. I would check the others again before spending money there.
+- **The worst list depends on how you rank.** Of the 10 areas with the most late calls, 9 have both problems. Of the 10 with the highest share of late calls, 5 have both and 5 are only far.
+
+## Week by week: a control chart
+
+<figure className="my-8">
+  <img
+    src="/toronto-fire/charts/weekly.svg"
+    alt="Control chart of the weekly share of calls reached within 6:24, 2023 to 2025. Most weeks are in the normal range of 73 to 81%, around a usual level of 77%. The goal of 90% is far above. Eleven weeks are below the range. The lowest are 69% in the flood of July 2024 and 67% in the snow of February 2025."
+    width="480"
+    height="300"
+    className="w-full max-w-[600px] h-auto"
+  />
+</figure>
+
+A control chart separates normal ups and downs from real changes. The normal range comes from 2023 and 2024.
+
+- **The goal is far outside the normal range.** The best week in three years reached 81%. A good week will not get to 90%. The system has to change.
+- **2025 was worse.** Six weeks fell below the range, against two in 2023 and three in 2024. The lowest weeks match the flood of July 2024 and three weeks of snow in February 2025.
+- **The same calls got slower.** From 2023 to 2025, the share of late calls rose by 1.9 points. All of it came from the same kinds of calls, in the same areas and at the same times of day. The city did not simply get busier, and it is not only the snow: without those three weeks, 2025 is still at 75.7%.
+
+## What I would do
+
+1. **Find where trucks lose time on the road.** Toronto Fire measures when each truck leaves and arrives, but the public data leaves it out. I would compare the same trips by hour and by street. This comes first, because driving is the biggest part.
+2. **Try one extra crew in a few areas that are often busy,** and compare them with similar areas for six months. Keeping a truck free has a higher ceiling than new stations.
+3. **Judge each new station by its own area,** with a target set before it opens.
+4. **Report storm weeks separately,** so a bad February does not hide a slow change, or look like one.
+
+## How I checked the numbers
+
+| Year | My data | Toronto Fire |
+| --- | ---: | ---: |
+| 2023 | 77.3%, 7:36 | 77%, 7:36 |
+| 2024 | 76.9%, 7:41 | 77%, 7:38 |
+| 2025 | 75.4%, 7:47 | 76%, 7:44 |
+
+The first number is the share reached within 6:24. The second is the time within which 90% of calls were reached. The number of calls in 2024 and 2025 matches their reports exactly.
+
+For the model, I measured how distance affects lateness in 2023–2024 and used it to predict 2025. It came within 4% of the real number of late calls. Testing every site one by one gives the same best site.
+
+## Limits
+
+- **The data does not say which truck answered.** "Busy" means that another call was open in the same station area. That is my estimate.
+- **Medical calls have no exact location,** and they are 61% of all calls. They are missing from the distance results and from the model.
+- **"Most it could add" is a ceiling.** It assumes the problem disappears completely, which no real fix does.
+- **The model measures distance in a straight line.** Before I added a rule, it wanted to move the fire station on Toronto Island, because it could not see the water. Read its sites as areas to look at, not addresses.
+- This is my own analysis of public data, not a Toronto Fire report.
+
+## Try it
+
+Pick a station area to see how it is doing and what makes it slow.
+
+<DemoEmbed
+  src="/toronto-fire/index.html"
+  href="/toronto-fire/index.html"
+  title="Toronto Fire response dashboard"
+/>
+
+## Stack
+
+Python (pandas, NumPy), PuLP and HiGHS for the optimization, Plotly for the dashboard.
+
+The study follows the DMAIC steps from Lean Six Sigma: define, measure, analyze, improve, control. The data is from [City of Toronto Open Data](https://open.toronto.ca/dataset/fire-services-emergency-incident-basic-detail/) and contains information licensed under the Open Government Licence – Toronto.
+
+<details>
+<summary>The optimization model</summary>
+
+```
+minimise    Σ w(i) · p(distance from i to j) · x(i,j)
+subject to  each square i is served by one station j
+            only open stations can serve
+            the 84 existing stations stay open
+            exactly K new sites open
+```
+
+`w` is the number of calls a year in each square, and `p` is the chance that a call is late at that distance, measured from the data. There are 7,031 squares. HiGHS proves that each answer is the best one for this model.
+
+</details>
