@@ -9,6 +9,7 @@ type Dictionary = {
     certifications: string
     education: string
     language: string
+    contact: string
     skip: string
   }
   home: {
@@ -26,6 +27,10 @@ type Dictionary = {
   }
   posts: {
     openFullScreen: string
+    tools: string
+    next: string
+    questions: string
+    email: string
   }
   footer: {
     email: string
@@ -50,12 +55,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       certifications: '자격증',
       education: '학력',
       language: '언어',
+      contact: '연락처',
       skip: '본문으로 건너뛰기',
     },
     home: {
-      role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
+      role: 'Operations Analyst · Excel, SQL, Python, Power BI · Lean Six Sigma Green Belt',
       intro:
-        '워털루대학교에서 수리최적화를 공부했고, 토론토에서 Operations Analyst 자리를 찾고 있습니다. 정리되지 않은 운영 데이터로 모델과 대시보드를 만들고, 실제 결과와 맞는지 확인합니다. 최근에는 Bike Share Toronto의 이동 기록 780만 건으로 야간 배치 계획을 세우고, 운영사의 실제 대여소 기록을 바탕으로 시뮬레이션해 비교했습니다.',
+        '워털루대학교에서 수리최적화를 공부했고, 토론토에서 공급망·운영 분석가(Supply Chain / Operations Analyst) 자리를 찾고 있습니다. 한국의 식사 배송 회사에서 기사 14명의 배송 경로를 엑셀로 다시 짜서 총 배송 시간을 23% 줄였습니다. 프로젝트에서는 운영 결정을 실제 데이터로 시험하고, 데이터로 알 수 없는 것도 함께 적습니다.',
       experienceHeading: '경력',
       projectsHeading: '프로젝트',
       certificationsHeading: '자격증',
@@ -68,6 +74,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     posts: {
       openFullScreen: '전체 화면으로 열기',
+      tools: '도구',
+      next: '다음 프로젝트',
+      questions: '이 프로젝트가 궁금하신가요?',
+      email: '이메일 보내기',
     },
     footer: {
       email: '이메일',
@@ -90,12 +100,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       certifications: 'certifications',
       education: 'education',
       language: 'Language',
+      contact: 'Contact',
       skip: 'Skip to content',
     },
     home: {
-      role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
+      role: 'Operations Analyst · Excel, SQL, Python, Power BI · Lean Six Sigma Green Belt',
       intro:
-        'I studied mathematical optimization at the University of Waterloo and am looking for an Operations Analyst role in Toronto. I turn messy operational data into models and dashboards, then check them against what actually happened. My latest project uses 7.8 million Bike Share Toronto trips to plan overnight bike moves, and tests them against the station counts the operator really had.',
+        'I studied mathematical optimization at the University of Waterloo and am looking for a supply chain or operations analyst role in Toronto. At a meal delivery company in Korea, I rebuilt routes for 14 drivers in Excel and cut total delivery time by 23%. My projects test operating decisions on real data, and each one says what it can’t show.',
       experienceHeading: 'Experience',
       projectsHeading: 'Projects',
       certificationsHeading: 'Certifications',
@@ -109,6 +120,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     posts: {
       openFullScreen: 'Open full screen',
+      tools: 'Tools',
+      next: 'Next project',
+      questions: 'Questions about this project?',
+      email: 'Email me',
     },
     footer: {
       email: 'email',

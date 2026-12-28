@@ -1,3 +1,4 @@
+import { ContactLinks } from 'app/components/contact-links'
 import { BlogPosts } from 'app/components/posts'
 import {
   Certifications,
@@ -20,9 +21,10 @@ export default async function Page() {
           Yoon Lee
         </h1>
         <p className="mb-4 text-neutral-600 dark:text-neutral-400">{t.home.role}</p>
-        <p className="leading-7 text-neutral-800 dark:text-neutral-200">
+        <p className="mb-4 leading-7 text-neutral-800 dark:text-neutral-200">
           {t.home.intro}
         </p>
+        <ContactLinks locale={locale} />
       </header>
 
       <section

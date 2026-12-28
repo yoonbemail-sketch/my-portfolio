@@ -1,3 +1,4 @@
+import { contact } from 'app/components/contact-links'
 import { getDictionary } from 'app/i18n/dictionaries'
 import type { Locale } from 'app/i18n/config'
 
@@ -28,7 +29,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <li>
           <a
             className="flex items-center hover:text-neutral-900 dark:hover:text-neutral-100"
-            href="mailto:yoonbemail@gmail.com"
+            href={contact.email}
           >
             <ArrowIcon />
             <p className="ml-2 h-7">{t.footer.email}</p>
@@ -39,7 +40,7 @@ export default function Footer({ locale }: { locale: Locale }) {
             className="flex items-center hover:text-neutral-900 dark:hover:text-neutral-100"
             rel="noopener noreferrer"
             target="_blank"
-            href="https://www.linkedin.com/in/yoondata/"
+            href={contact.linkedin}
           >
             <ArrowIcon />
             <p className="ml-2 h-7">{t.footer.linkedin}</p>
@@ -50,7 +51,7 @@ export default function Footer({ locale }: { locale: Locale }) {
             className="flex items-center hover:text-neutral-900 dark:hover:text-neutral-100"
             rel="noopener noreferrer"
             target="_blank"
-            href="https://github.com/yoonbemail-sketch"
+            href={contact.github}
           >
             <ArrowIcon />
             <p className="ml-2 h-7">{t.footer.github}</p>

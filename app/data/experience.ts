@@ -41,6 +41,16 @@ const experienceEn: ExperienceItem[] = [
     highlights: [],
   },
   {
+    id: 'bts-pop-up',
+    dateLabel: 'Aug–Sep 2026',
+    title: 'Seasonal Retail Staff',
+    employer: 'BTS Pop-Up Store (IPBY Canada)',
+    location: 'Toronto',
+    summary:
+      'Cut item lookup from 5 minutes to under 1 by building an Excel ledger that maps every SKU and size to a shelf.',
+    highlights: [],
+  },
+  {
     id: 'rok-army',
     dateLabel: '2021–2022',
     title: 'Inventory & Transportation Specialist',
@@ -105,6 +115,16 @@ const experienceKo: ExperienceItem[] = [
     location: 'Remote',
     summary:
       'AI 모델의 출력이 논리, 정확성, 형식 기준에 맞는지 검토하고, Python으로 데이터 확인을 빠르게 합니다.',
+    highlights: [],
+  },
+  {
+    id: 'bts-pop-up',
+    dateLabel: '2026.08–09',
+    title: 'Seasonal Retail Staff',
+    employer: 'BTS Pop-Up Store (IPBY Canada)',
+    location: 'Toronto',
+    summary:
+      '모든 SKU와 사이즈의 선반 위치를 적은 엑셀 장부를 만들어, 물건 찾는 시간을 5분에서 1분 아래로 줄였습니다.',
     highlights: [],
   },
   {

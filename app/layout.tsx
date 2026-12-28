@@ -26,18 +26,19 @@ const ibmPlexMono = IBM_Plex_Mono({
   preload: false,
 })
 
+const description =
+  'Waterloo optimization graduate looking for a supply chain or operations analyst role in Toronto. Projects on bike share, fire response and elevators.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: 'Yoon Lee · Operations Analyst',
     template: '%s · Yoon Lee',
   },
-  description:
-    'Waterloo optimization graduate looking for an Operations Analyst role in Toronto. Projects in optimization, Power BI, and simulation.',
+  description,
   openGraph: {
     title: 'Yoon Lee · Operations Analyst',
-    description:
-      'Waterloo optimization graduate looking for an Operations Analyst role in Toronto. Projects in optimization, Power BI, and simulation.',
+    description,
     url: baseUrl,
     siteName: 'Yoon Lee · Portfolio',
     locale: 'en_US',

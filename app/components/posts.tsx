@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getSortedPosts } from 'app/blog/utils'
+import { getDictionary } from 'app/i18n/dictionaries'
 import type { Locale } from 'app/i18n/config'
 
 export function BlogPosts({
@@ -9,25 +10,13 @@ export function BlogPosts({
   locale: Locale
   heading?: 'h2' | 'h3'
 }) {
-  let allBlogs = getBlogPosts(locale)
+  const t = getDictionary(locale)
 
   return (
     <div className="flex flex-col gap-6">
-      {allBlogs
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1
-          }
-          return 1
-        })
-        .map((post) => (
-          <Link
-            key={post.slug}
-            className="group block"
-            href={`/blog/${post.slug}`}
-          >
+      {getSortedPosts(locale).map((post) => (
+        <div key={post.slug} className="flex flex-col gap-1">
+          <Link className="group block" href={`/blog/${post.slug}`}>
             <div className="flex flex-col gap-1">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
                 <time
@@ -45,7 +34,24 @@ export function BlogPosts({
               </p>
             </div>
           </Link>
-        ))}
+          {post.metadata.tools ? (
+            <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
+              {t.posts.tools}: {post.metadata.tools}
+              {post.metadata.demo ? (
+                <>
+                  {' · '}
+                  <a
+                    href={post.metadata.demo}
+                    className="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
+                  >
+                    {post.metadata.demoLabel}
+                  </a>
+                </>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
+      ))}
     </div>
   )
 }
