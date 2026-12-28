@@ -21,7 +21,7 @@ export function LanguageToggle({
 
   return (
     <div
-      className="flex shrink-0 items-center gap-1 py-1 px-2 m-1 text-sm text-neutral-600 dark:text-neutral-400"
+      className="flex shrink-0 items-center text-sm text-neutral-600 dark:text-neutral-400"
       role="group"
       aria-label={label}
     >
@@ -30,9 +30,10 @@ export function LanguageToggle({
         onClick={() => setLocale('en')}
         className={
           locale === 'en'
-            ? 'font-medium text-neutral-900 dark:text-neutral-100'
-            : 'hover:text-neutral-800 dark:hover:text-neutral-200'
+            ? 'px-2 py-2 font-medium text-neutral-900 dark:text-neutral-100'
+            : 'px-2 py-2 hover:text-neutral-800 dark:hover:text-neutral-200'
         }
+        aria-label="EN, English"
         aria-pressed={locale === 'en'}
       >
         EN
@@ -45,9 +46,10 @@ export function LanguageToggle({
         onClick={() => setLocale('ko')}
         className={
           locale === 'ko'
-            ? 'font-medium text-neutral-900 dark:text-neutral-100'
-            : 'hover:text-neutral-800 dark:hover:text-neutral-200'
+            ? 'px-2 py-2 font-medium text-neutral-900 dark:text-neutral-100'
+            : 'px-2 py-2 hover:text-neutral-800 dark:hover:text-neutral-200'
         }
+        aria-label="KO, 한국어"
         aria-pressed={locale === 'ko'}
       >
         KO

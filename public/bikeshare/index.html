@@ -229,7 +229,7 @@ function detail() {
   if (!st.sel) { $('detail').innerHTML = `<p class="muted" style="margin-top:16px">Showing the largest flows across the city. Pick or click a neighbourhood to see where its bikes come from and go.</p>`; return; }
   if (!v) { $('detail').innerHTML = `<p class="muted" style="margin-top:16px">No operator moves recorded here in this period.</p>`; return; }
   const rows = (list, col) => {
-    return list.length ? `<div class="rows">${list.map(([nb, val]) => `<div class="n">${esc(nb)}<i style="width:${Math.max(1, 100 * val / m).toFixed(0)}%;background:var(--${col})"></i></div><div class="v">${f1(val)}</div>`).join('')}</div>` : '<p class="muted">None above 0.05 ${unit()}.</p>';
+    return list.length ? `<div class="rows">${list.map(([nb, val]) => `<div class="n">${esc(nb)}<i style="width:${Math.max(1, 100 * val / m).toFixed(0)}%;background:var(--${col})"></i></div><div class="v">${f1(val)}</div>`).join('')}</div>` : `<p class="muted">None above 0.05 ${unit()}.</p>`;
   };
   const ins = fl.filter(f => f[1] === st.sel && f[0] !== st.sel).sort((a, b) => b[2] - a[2]).slice(0, 6).map(f => [f[0], f[2]]);
   const outs = fl.filter(f => f[0] === st.sel && f[1] !== st.sel).sort((a, b) => b[2] - a[2]).slice(0, 6).map(f => [f[1], f[2]]);

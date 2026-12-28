@@ -180,9 +180,12 @@ function speak(next) {
   $('night').value = state.night;
   draw();
 }
+function remember(choice = lang) {
+  try { document.cookie = `portfolio-locale=${choice};path=/;max-age=31536000;samesite=lax`; } catch (error) { /* the page still switches */ }
+}
 function firstLanguage() {
   const asked = new URLSearchParams(location.search).get('lang');
-  if (TEXT[asked]) return asked;
+  if (TEXT[asked]) { remember(asked); return asked; }
   try { return document.cookie.match(/(?:^|; )portfolio-locale=(ko|en)/)?.[1] || 'en'; } catch (error) { return 'en'; }
 }
 
@@ -190,7 +193,7 @@ async function start() {
   $('lang').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     speak(b.dataset.v);
-    try { document.cookie = `portfolio-locale=${lang};path=/;max-age=31536000;samesite=lax`; } catch (error) { /* the page still switches */ }
+    remember();
   };
   speak(firstLanguage());
   try {

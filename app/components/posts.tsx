@@ -2,7 +2,13 @@ import Link from 'next/link'
 import { formatDate, getBlogPosts } from 'app/blog/utils'
 import type { Locale } from 'app/i18n/config'
 
-export function BlogPosts({ locale }: { locale: Locale }) {
+export function BlogPosts({
+  locale,
+  heading: Heading = 'h3',
+}: {
+  locale: Locale
+  heading?: 'h2' | 'h3'
+}) {
   let allBlogs = getBlogPosts(locale)
 
   return (
@@ -24,12 +30,15 @@ export function BlogPosts({ locale }: { locale: Locale }) {
           >
             <div className="flex flex-col gap-1">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-                <time className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-500 sm:w-[7.5rem]">
+                <time
+                  dateTime={post.metadata.publishedAt}
+                  className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400 sm:w-[7.5rem]"
+                >
                   {formatDate(post.metadata.publishedAt, locale)}
                 </time>
-                <h3 className="text-base font-medium tracking-tight text-neutral-900 group-hover:underline group-hover:underline-offset-4 dark:text-neutral-100">
+                <Heading className="text-base font-medium tracking-tight text-neutral-900 group-hover:underline group-hover:underline-offset-4 dark:text-neutral-100">
                   {post.metadata.title}
-                </h3>
+                </Heading>
               </div>
               <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
                 {post.metadata.summary}

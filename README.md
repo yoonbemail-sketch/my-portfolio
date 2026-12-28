@@ -4,13 +4,14 @@ Personal portfolio based on the [Vercel Portfolio Starter Kit](https://vercel.co
 
 ## Profile
 
-Operations Analyst · Mathematical Optimization (OR) · LSSGB
+Operations Analyst · Mathematical Optimization (Operations Research) · Lean Six Sigma Green Belt
 
 ## Projects
 
 - **Bike Share Toronto: Overnight Rebalancing** — optimization on 7.8M real trips, with an interactive map (`/bikeshare/index.html`)
 - **Kream Sneakers Resale Market Analysis** — Power BI embed + star schema / DAX notes
 - **Elevator Parking Simulator** — a common rule for where idle elevators should wait, tested in simulated apartments, an office and a department store (`/elevator/index.html`)
+- **Toronto Fire Response** — why trucks miss the 6:24 goal, with a dashboard (`/toronto-fire/index.html`)
 - **semantic-resume-aligner** — hidden from the site (`hidden: true`)
 
 ## Local development
