@@ -8,6 +8,11 @@ type Metadata = {
   publishedAt: string
   summary: string
   image?: string
+  /** Shown under the summary in the project list. */
+  tools?: string
+  /** A page to try, linked from the project list. */
+  demo?: string
+  demoLabel?: string
   /** When true, omit from listings, sitemap, and RSS (direct URL → 404). */
   hidden?: boolean
 }
@@ -61,6 +66,15 @@ function getMDXData(dir: string) {
 export function getBlogPosts(locale: Locale = defaultLocale) {
   return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts', locale)).filter(
     (post) => !post.metadata.hidden
+  )
+}
+
+/** Newest first. */
+export function getSortedPosts(locale: Locale = defaultLocale) {
+  return getBlogPosts(locale).sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() -
+      new Date(a.metadata.publishedAt).getTime()
   )
 }
 

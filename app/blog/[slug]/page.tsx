@@ -1,6 +1,8 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { contact } from 'app/components/contact-links'
 import { CustomMDX } from 'app/components/mdx'
-import { formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getBlogPosts, getSortedPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import { getDictionary } from 'app/i18n/dictionaries'
 import { getLocale } from 'app/i18n/get-locale'
@@ -78,6 +80,8 @@ export default async function Blog(props: {
   }
 
   const t = getDictionary(locale)
+  // The newest other project.
+  const next = getSortedPosts(locale).find((p) => p.slug !== post.slug)
 
   return (
     <section>
@@ -120,6 +124,30 @@ export default async function Blog(props: {
       <article className="prose">
         <CustomMDX source={post.content} openLabel={t.posts.openFullScreen} />
       </article>
+      <aside className="mt-16 flex flex-col gap-6 border-t border-neutral-200 pt-8 dark:border-neutral-800">
+        {next ? (
+          <p>
+            <span className="block text-sm text-neutral-500 dark:text-neutral-400">
+              {t.posts.next}
+            </span>
+            <Link
+              href={`/blog/${next.slug}`}
+              className="font-medium underline underline-offset-4 decoration-neutral-400 hover:decoration-neutral-700 dark:decoration-neutral-600 dark:hover:decoration-neutral-300"
+            >
+              {next.metadata.title}
+            </Link>
+          </p>
+        ) : null}
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          {t.posts.questions}{' '}
+          <a
+            href={contact.email}
+            className="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
+          >
+            {t.posts.email}
+          </a>
+        </p>
+      </aside>
     </section>
   )
 }
