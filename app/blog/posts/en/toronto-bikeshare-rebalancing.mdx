@@ -26,11 +26,11 @@ summary: 'Bay / Wellesley runs out of bikes in the morning, and more often each 
 | 3–9 | 8% | 7% | 29% |
 | 10 or more | 4% | 8% | 18% |
 
-Both are counted from station data, with no model. Fall means September–October.
+The chart and the table are counted from station data, with no model. Fall means September–October. In fall 2026, only 6 mornings started with 3–9 bikes and 9 with 10 or more, so read those two numbers as rough.
 
 **I recommend changing where the van loads, not how many bikes it moves.** Load on Queens Quay, where docks fill up, and drop at Bay / Wellesley and the subway station next to it. One bike then helps twice: it frees a dock where riders cannot return a bike, and it is there where riders cannot find one.
 
-I simulated 43 working mornings from fall 2025. Two van trips a night, with up to 20 bikes each, avoid an estimated 28–34 failed pickups and returns a morning. What the operator did avoids 15–17, with the same four stops and about the same 30 bikes. **These numbers include riders I estimate are missing from the data. On recorded trips alone, my plan does not beat the operator.**
+I simulated 43 working mornings from fall 2025. Two van trips a night, with up to 20 bikes each, avoid an estimated 28–34 failures a morning: riders who find no bike, or no free dock. What the operator did avoids 15–17, with the same four stops and about the same 30 bikes. **These numbers include riders I estimate are missing from the data. On recorded trips alone, my plan does not beat the operator.**
 
 [Plan a night yourself](/bikeshare-planner/index.html?lang=en) · [GitHub](https://github.com/yoonbemail-sketch/toronto-bikeshare-rebalancing) · [Full-screen map](/bikeshare/index.html)
 
@@ -42,7 +42,7 @@ The operator moves bikes by van overnight to prepare. **How many bikes should ea
 
 ## What the operator does now
 
-Bike Share Toronto is owned by the Toronto Parking Authority and run by Shift Transit, which moves bikes [day and night](https://shifttransit.net/?p=1312). These are averages per working day, May–October 2025, estimated from the data.
+Bike Share Toronto is owned by the Toronto Parking Authority and run by Shift Transit, which says it moves bikes [day and night](https://shifttransit.net/?p=1312). These are averages per working day, May–October 2025, estimated from the data.
 
 | When | Where | Bikes a day | What happens |
 | --- | --- | ---: | --- |
@@ -60,7 +60,7 @@ I studied 37 downtown stations. On working days in September–October, the oper
 1. I collected 7.8 million trips from 2025, and the number of bikes at each station from 2024 to 2026, saved about every 16 minutes in 2025.
 2. I used May–August to work out how many failures to expect at each station for every possible number of bikes at 6am.
 3. For each night, I pick the best place to load the van and the best place to drop, then the next best trip, using only what is known at 9pm the night before. An integer program confirms that this reaches 99% of the best possible gain.
-4. I replayed 43 working-day mornings in September–October on a computer, including the bikes the operator moved in the morning.
+4. I simulated 43 working-day mornings in September–October, including the bikes the operator moved in the morning.
 
 ## How I estimated failures
 
@@ -74,7 +74,7 @@ This adds about 190 pickups and returns each morning, 10% on top of the roughly 
 
 What those riders did next is not recorded either. Some of them used a station nearby, so their trip is already in the data there. I calculated two cases: none of them did, or as many as possible did, within 500 m. A rider who cannot return a bike has to find another station, so for the 80 or so missed returns, the second case is closer to the truth.
 
-**Does the estimate hold up?** Bay / Wellesley started some fall 2025 mornings with about 15 bikes and others with about 1. With 15, it had no bike 9% of the time instead of 43%, and people took 39 bikes instead of 30. My estimate of missed riders fell by about 8 on the same mornings, close to that rise of 10.
+**Does the estimate hold up?** Bay / Wellesley started some fall 2025 mornings with about 15 bikes and others with about 1. With 15, it had no bike 9% of the time instead of 43%, and people took 39 bikes instead of 30. My estimate of missed riders fell by about 8 on the same mornings, close to that rise.
 
 ## Results
 
@@ -106,11 +106,11 @@ Bikes at 6am are medians. "Best level" had the fewest failures on those mornings
 
 **What I recommend:** keep the morning work as it is, and try two overnight trips from Queens Quay to Bay / Wellesley and Wellesley Station. Do it on nights picked at random and compare, because that would be a fair test. If the present overnight moves have to stay, one more trip of 10 bikes avoids another 8–10 failures.
 
-**Is it worth it?** It needs no extra stops or bikes, so it only has to beat the present routine. Bike Share Toronto [earned $17.1 million from 7.8 million trips](https://parking.greenp.com/app/uploads/2026/06/TPA_2025_Annual_Report.pdf) in 2025, about $2.19 a trip. So 13–17 fewer failures are worth $29–38 a morning at the very most.
+**Is it worth it?** It needs no extra stops or bikes, so it only has to beat the present routine. Bike Share Toronto [earned $17.1 million from 7.8 million trips](https://parking.greenp.com/app/uploads/2026/06/TPA_2025_Annual_Report.pdf) in 2025, about $2.19 a trip. So 13–17 fewer failures are worth at most $29–38 a morning in fares.
 
 ## Is it only this station?
 
-No. In fall 2025, 49 of 262 downtown stations had no bike more of the time than Bay / Wellesley. Only two of them are among the 37 I studied, because I picked the busiest stations. A station that is always empty records few trips, so it never makes that list.
+No. In fall 2025, 49 of 262 downtown stations were empty more of the time than Bay / Wellesley. Only two of them are among the 37 I studied, because I picked the busiest stations. A station that is always empty records few trips, so it never makes that list.
 
 | Downtown neighbourhood, fall 2025 | Stations | No bike, 6–10am |
 | --- | ---: | ---: |
@@ -141,7 +141,7 @@ Where the operator moves bikes. Click a neighbourhood for details.
 
 ## Tools
 
-Python · pandas · DuckDB · PuLP with HiGHS (cross-checked with Gurobi) · JavaScript map
+Python · pandas · DuckDB (SQL) · PuLP with HiGHS (cross-checked with Gurobi) · JavaScript map
 
 ## Details
 
@@ -170,10 +170,10 @@ Python · pandas · DuckDB · PuLP with HiGHS (cross-checked with Gurobi) · Jav
 | With missed riders and morning moves | 169–188 | 152–169 |
 | Stops a night | about 4 | about 13 |
 
-- **On recorded trips alone, the plan does not beat the operator.** Those trips lean toward the operator, because they are the rides that worked under what it did.
+- **On recorded trips alone, the plan does not beat the operator.**
 - **With missed riders, the plan has 10% fewer failures** (95% range: 12 to 25 a morning). But it makes about three times as many stops. Two whole van trips do almost as well with four, so that is what I recommend.
 - **An earlier version of this plan looked better.** I had given it that night's real trips, which nobody knows in advance, so I took them out and ran it again.
-- **Filling every station to half is worse than doing nothing:** 73.8 against 60.3 on recorded trips.
+- **Filling every station to half is worse than doing nothing:** 73.8 failures a morning against 60.3, on recorded trips.
 
 **Why an integer program?** While a stop costs nothing, moving the one bike that helps most, again and again, gives the same plan. The integer program is needed once each stop has a cost. With a small cost per stop, a plan for up to 50 bikes drops from about 18 stops to 12 and loses almost nothing.
 

@@ -6,11 +6,12 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
 import { baseUrl } from './sitemap'
+import { getDictionary } from './i18n/dictionaries'
 import { getLocale } from './i18n/get-locale'
 
 const ibmPlexSansKr = IBM_Plex_Sans_KR({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-ibm-plex-sans-kr',
   display: 'swap',
   // The Korean font ships as hundreds of slices; preloading fetches all of them.
@@ -41,7 +42,9 @@ export const metadata: Metadata = {
     siteName: 'Yoon Lee · Portfolio',
     locale: 'en_US',
     type: 'website',
+    images: [{ url: '/og', width: 1200, height: 630 }],
   },
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,
@@ -65,6 +68,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const locale = await getLocale()
+  const t = getDictionary(locale)
 
   return (
     <html
@@ -81,13 +85,19 @@ export default async function RootLayout({
           'antialiased max-w-2xl mx-4 mt-8 lg:mx-auto'
         )}
       >
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:underline focus:underline-offset-4"
+        >
+          {t.nav.skip}
+        </a>
+        <div className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
           <Navbar locale={locale} />
-          {children}
+          <main id="content">{children}</main>
           <Footer locale={locale} />
           <Analytics />
           <SpeedInsights />
-        </main>
+        </div>
       </body>
     </html>
   )

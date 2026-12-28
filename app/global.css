@@ -40,6 +40,12 @@ html {
   min-width: 360px;
 }
 
+/* Korean: break lines between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 body {
   font-family: var(--font-ibm-plex-sans-kr), 'IBM Plex Sans KR', ui-sans-serif,
     system-ui, sans-serif;
@@ -232,5 +238,23 @@ input[type='email'] {
     max-width: 100%;
     margin-left: 0;
     margin-right: 0;
+  }
+}
+
+/* Printing or saving as PDF: leave out the menu and the interactive frames. */
+@media print {
+  #nav,
+  .prose iframe {
+    display: none;
+  }
+
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+  }
+
+  .prose figure,
+  .prose tr {
+    break-inside: avoid;
   }
 }

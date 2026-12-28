@@ -66,7 +66,7 @@ export default function Footer({ locale }: { locale: Locale }) {
           </a>
         </li>
       </ul>
-      <p className="mt-8 text-sm text-neutral-500 dark:text-neutral-500">
+      <p className="mt-8 text-sm text-neutral-500 dark:text-neutral-400">
         © {new Date().getFullYear()} {t.footer.copyright}
       </p>
     </footer>

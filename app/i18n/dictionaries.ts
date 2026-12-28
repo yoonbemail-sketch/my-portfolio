@@ -9,6 +9,7 @@ type Dictionary = {
     certifications: string
     education: string
     language: string
+    skip: string
   }
   home: {
     role: string
@@ -23,6 +24,9 @@ type Dictionary = {
     title: string
     description: string
   }
+  posts: {
+    openFullScreen: string
+  }
   footer: {
     email: string
     linkedin: string
@@ -33,6 +37,7 @@ type Dictionary = {
   notFound: {
     title: string
     body: string
+    back: string
   }
 }
 
@@ -45,6 +50,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       certifications: '자격증',
       education: '학력',
       language: '언어',
+      skip: '본문으로 건너뛰기',
     },
     home: {
       role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
@@ -58,7 +64,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     projects: {
       title: '프로젝트',
-      description: '프로젝트마다 질문, 푼 방법, 결과, 한계를 순서대로 정리했습니다.',
+      description: '프로젝트마다 질문, 푼 방법, 결과, 한계를 정리했습니다.',
+    },
+    posts: {
+      openFullScreen: '전체 화면으로 열기',
     },
     footer: {
       email: '이메일',
@@ -70,6 +79,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     notFound: {
       title: '404 - 페이지를 찾을 수 없습니다',
       body: '요청하신 페이지가 존재하지 않습니다.',
+      back: '홈으로 가기',
     },
   },
   en: {
@@ -80,6 +90,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       certifications: 'certifications',
       education: 'education',
       language: 'Language',
+      skip: 'Skip to content',
     },
     home: {
       role: 'Operations Analyst · Mathematical Optimization (OR) · LSSGB',
@@ -96,6 +107,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       description:
         'Each one covers the question, how I worked on it, what I found, and what it can’t show.',
     },
+    posts: {
+      openFullScreen: 'Open full screen',
+    },
     footer: {
       email: 'email',
       linkedin: 'linkedin',
@@ -106,6 +120,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     notFound: {
       title: '404 - Page Not Found',
       body: 'The page you are looking for does not exist.',
+      back: 'Go to the home page',
     },
   },
 }

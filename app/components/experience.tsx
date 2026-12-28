@@ -14,9 +14,9 @@ export function Experience({ locale }: { locale: Locale }) {
       {experience.map((item) => (
         <article key={item.id} className="flex flex-col gap-1">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-            <time className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-500 sm:w-[7.5rem]">
+            <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400 sm:w-[7.5rem]">
               {item.dateLabel}
-            </time>
+            </p>
             <h3 className="text-base font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
               {item.title}
               <span className="font-normal text-neutral-600 dark:text-neutral-400">
@@ -50,35 +50,41 @@ export function Certifications({ locale }: { locale: Locale }) {
       {certifications.map((item) => (
         <article key={item.id} className="flex flex-col gap-1">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-            <time className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-500 sm:w-[7.5rem]">
+            <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400 sm:w-[7.5rem]">
               {item.dateLabel}
-            </time>
+            </p>
             <h3 className="text-base font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline hover:underline-offset-4"
-              >
-                {item.name}
-              </a>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline hover:underline-offset-4"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
               <span className="font-normal text-neutral-600 dark:text-neutral-400">
                 {' '}
                 · {item.issuer}
               </span>
             </h3>
           </div>
-          <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
-            >
-              {t.home.certificatePdf}
-            </a>
-            {item.note ? ` · ${item.note}` : null}
-          </p>
+          {item.href ? (
+            <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:pl-[calc(7.5rem+0.75rem)]">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
+              >
+                {t.home.certificatePdf}
+              </a>
+              {item.note ? ` · ${item.note}` : null}
+            </p>
+          ) : null}
         </article>
       ))}
     </div>
@@ -93,9 +99,9 @@ export function Education({ locale }: { locale: Locale }) {
       {education.map((item) => (
         <article key={item.id} className="flex flex-col gap-1">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-            <time className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-500 sm:w-[7.5rem]">
+            <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400 sm:w-[7.5rem]">
               {item.dateLabel}
-            </time>
+            </p>
             <h3 className="text-base font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
               {item.degree}
               <span className="font-normal text-neutral-600 dark:text-neutral-400">

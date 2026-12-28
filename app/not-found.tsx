@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { getDictionary } from 'app/i18n/dictionaries'
 import { getLocale } from 'app/i18n/get-locale'
 
@@ -11,6 +12,11 @@ export default async function NotFound() {
         {t.notFound.title}
       </h1>
       <p className="mb-4">{t.notFound.body}</p>
+      <p>
+        <Link href="/" className="underline underline-offset-4">
+          {t.notFound.back}
+        </Link>
+      </p>
     </section>
   )
 }

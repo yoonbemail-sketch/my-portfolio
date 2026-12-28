@@ -20,6 +20,11 @@ function TableWrapper(props) {
 function CustomLink(props) {
   let href = props.href
 
+  // Pages under public/ are plain files, so they need a plain link.
+  if (href.startsWith('/') && href.includes('.html')) {
+    return <a {...props} />
+  }
+
   if (href.startsWith('/')) {
     return (
       <Link href={href} {...props}>
@@ -69,10 +74,12 @@ function DemoEmbed({
   src,
   title = 'Interactive demo',
   href,
+  openLabel = 'Open full screen',
 }: {
   src: string
   title?: string
   href?: string
+  openLabel?: string
 }) {
   // Prefer /path/index.html so relative assets resolve under /path/ on Vercel.
   const normalized = src.includes('.html')
@@ -106,7 +113,7 @@ function DemoEmbed({
             rel="noopener noreferrer"
             className="text-sm font-medium text-neutral-900 underline underline-offset-2 decoration-neutral-400 hover:decoration-neutral-700 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-300"
           >
-            Open full screen
+            {openLabel}
           </a>
         </div>
       ) : null}
@@ -222,7 +229,8 @@ function slugify(str) {
     .trim() // Remove whitespace from both ends of a string
     .replace(/\s+/g, '-') // Replace spaces with -
     .replace(/&/g, '-and-') // Replace & with 'and'
-    .replace(/[^\w\-]+/g, '') // Remove all non-word characters except for -
+    // Keep letters and numbers of any language, so Korean headings get ids too.
+    .replace(new RegExp('[^\\p{L}\\p{N}_-]+', 'gu'), '')
     .replace(/\-\-+/g, '-') // Replace multiple - with single -
 }
 
@@ -265,11 +273,15 @@ let components = {
   table: TableWrapper,
 }
 
-export function CustomMDX(props) {
+export function CustomMDX({ openLabel, ...props }) {
   return (
     <MDXRemote
       {...props}
-      components={{ ...components, ...(props.components || {}) }}
+      components={{
+        ...components,
+        DemoEmbed: (embed) => <DemoEmbed openLabel={openLabel} {...embed} />,
+        ...(props.components || {}),
+      }}
       options={{
         mdxOptions: {
           remarkPlugins: [remarkGfm],

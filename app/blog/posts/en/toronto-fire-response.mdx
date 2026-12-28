@@ -6,7 +6,7 @@ summary: 'Toronto Fire wants to reach 90% of emergency calls within 6 minutes 24
 
 ## The answer
 
-**Toronto Fire misses its goal because of driving time, and new stations alone will not fix it.** The goal is to reach 90% of emergency calls within [6 minutes 24 seconds](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf#page=38). In 2024 it reached 76.9%, about 13 percentage points short.
+**Toronto Fire misses its goal mainly because of driving time, and new stations alone will not fix it.** The goal is to reach 90% of emergency calls within [6 minutes 24 seconds](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf#page=38). In 2024 it reached 76.9%, about 13 percentage points short.
 
 <figure className="my-8">
   <img
@@ -18,7 +18,7 @@ summary: 'Toronto Fire wants to reach 90% of emergency calls within 6 minutes 24
   />
 </figure>
 
-This chart uses Toronto Fire's own reports for [2024](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf) and [2025](https://www.toronto.ca/wp-content/uploads/2026/07/971d-FINAL-UPDATED-2025-Annual-Report-2026-07-27.pdf). Crews became much faster at leaving the station: 89% now leave within the goal of 1:20, up from 50% in 2020. Over the same years, trips within the 4-minute driving goal fell from 70% to 53%. One cancelled the other.
+This chart uses Toronto Fire's own reports for [2024](https://www.toronto.ca/legdocs/mmis/2025/ec/bgrd/backgroundfile-258060.pdf) and [2025](https://www.toronto.ca/wp-content/uploads/2026/07/971d-FINAL-UPDATED-2025-Annual-Report-2026-07-27.pdf). Crews became much faster at leaving the station: 89% now leave within the goal of 1:20, up from 50% in 2020. Over the same years, trips within the 4-minute driving goal fell from 70% to 53%. The slower driving outweighed it: the total slipped from 79% to 76%.
 
 Then I used public records of 516,000 emergency calls from 2023 to 2025 to ask **how much each fix could add at most:**
 
@@ -71,13 +71,13 @@ I built an optimization model. It splits the city into 250 m squares, tests abou
 
 Toronto has about 40,000 late calls a year. The low number counts only calls with an exact location. The high number assumes that medical calls, which have none, would gain as much.
 
-**The City is already planning one.** A [station in Flemingdon Park](https://createto.ca/projects/flemingdon-fire-hall) is due in 2029. It will cost [$16.3 million to build and about $3.7 million a year to run](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261164.pdf). In my model it prevents about 85–230 late calls a year. That is $16,000–43,000 in running costs for each one.
+**The City is already planning one.** A new [station in Flemingdon Park](https://createto.ca/projects/flemingdon-fire-hall) is [due in 2029, and will cost $16.3 million to build and about $3.7 million a year to run](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261164.pdf). In my model it prevents about 85–230 late calls a year. That is $16,000–43,000 in running costs for each late call prevented.
 
-This is not a case against that station. It is going to the right place: 52% of calls in that area were late in 2024, the highest share on the mainland. It also brings another crew when others are busy, and it prepares for growth that my model cannot see. But a station has to be judged by what it does for its own area, not as a fix for the citywide number.
+This is not a case against that station. It is going to the right place: 44 to 52% of calls in that area were late in each year from 2023 to 2025, always among the five highest on the mainland. It also brings another crew when others are busy, and it prepares for growth that my model cannot see. But a station has to be judged by what it does for its own area, not as a fix for the citywide number.
 
 ## Different areas, different problems
 
-I grouped 79 areas by two questions. Are calls late even in the daytime when the station is free? And how many more are late when it is busy?
+I grouped 79 of the 84 areas by two questions (the other 5 have too few calls). Are calls late even in the daytime when the station is free? And how many more are late when it is busy?
 
 | Group | Areas | What would help |
 | --- | ---: | --- |
@@ -144,7 +144,7 @@ Pick a station area to see how it is doing and what makes it slow.
   title="Toronto Fire response dashboard"
 />
 
-## Stack
+## Tools
 
 Python (pandas, NumPy), PuLP and HiGHS for the optimization, Plotly for the dashboard.
 
@@ -154,7 +154,7 @@ The study follows the DMAIC steps from Lean Six Sigma: define, measure, analyze,
 <summary>The optimization model</summary>
 
 ```
-minimise    Σ w(i) · p(distance from i to j) · x(i,j)
+minimize    Σ w(i) · p(distance from i to j) · x(i,j)
 subject to  each square i is served by one station j
             only open stations can serve
             the 84 existing stations stay open

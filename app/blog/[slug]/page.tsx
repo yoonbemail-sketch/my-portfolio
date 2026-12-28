@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
 import { formatDate, getBlogPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
+import { getDictionary } from 'app/i18n/dictionaries'
 import { getLocale } from 'app/i18n/get-locale'
 import { locales } from 'app/i18n/config'
 
@@ -40,15 +41,19 @@ export async function generateMetadata(props: {
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description,
+      siteName: 'Yoon Lee · Portfolio',
       type: 'article',
       publishedTime,
       url: `${baseUrl}/blog/${post.slug}`,
       images: [
         {
           url: ogImage,
+          width: 1200,
+          height: 630,
         },
       ],
     },
@@ -72,6 +77,8 @@ export default async function Blog(props: {
     notFound()
   }
 
+  const t = getDictionary(locale)
+
   return (
     <section>
       <script
@@ -87,7 +94,7 @@ export default async function Blog(props: {
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
-              : `/og?post=${post.slug}&lang=${locale}`,
+              : `${baseUrl}/og?post=${post.slug}&lang=${locale}`,
             url: `${baseUrl}/blog/${post.slug}`,
             inLanguage: locale === 'ko' ? 'ko-KR' : 'en-US',
             author: {
@@ -111,7 +118,7 @@ export default async function Blog(props: {
         </p>
       </div>
       <article className="prose">
-        <CustomMDX source={post.content} />
+        <CustomMDX source={post.content} openLabel={t.posts.openFullScreen} />
       </article>
     </section>
   )

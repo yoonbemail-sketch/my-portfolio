@@ -14,7 +14,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   ]
 
   return (
-    <aside className="-ml-[8px] mb-8 tracking-tight">
+    <div className="-ml-[8px] mb-8 tracking-tight">
       <div className="lg:sticky lg:top-20">
         <nav
           className="flex flex-row items-baseline justify-between relative px-0 pb-0 sm:items-center md:overflow-auto scroll-pr-6 md:relative"
@@ -37,6 +37,6 @@ export function Navbar({ locale }: { locale: Locale }) {
           <LanguageToggle locale={locale} label={t.nav.language} />
         </nav>
       </div>
-    </aside>
+    </div>
   )
 }

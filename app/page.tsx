@@ -7,6 +7,8 @@ import {
 import { getDictionary } from 'app/i18n/dictionaries'
 import { getLocale } from 'app/i18n/get-locale'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default async function Page() {
   const locale = await getLocale()
   const t = getDictionary(locale)
