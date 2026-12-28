@@ -35,7 +35,7 @@ export async function generateMetadata(props: {
   } = post.metadata
   let ogImage = image
     ? image
-    : `${baseUrl}/og?title=${encodeURIComponent(title)}`
+    : `${baseUrl}/og?post=${post.slug}&lang=${locale}`
 
   return {
     title,
@@ -87,7 +87,7 @@ export default async function Blog(props: {
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
-              : `/og?title=${encodeURIComponent(post.metadata.title)}`,
+              : `/og?post=${post.slug}&lang=${locale}`,
             url: `${baseUrl}/blog/${post.slug}`,
             inLanguage: locale === 'ko' ? 'ko-KR' : 'en-US',
             author: {

@@ -1,8 +1,16 @@
 import { ImageResponse } from 'next/og'
+import { getBlogPosts } from 'app/blog/utils'
+import { defaultLocale, isLocale } from 'app/i18n/config'
 
+// The URL only picks a post. The words always come from this repo.
 export function GET(request: Request) {
-  let url = new URL(request.url)
-  let title = url.searchParams.get('title') || 'Yoon Lee · Operations Analyst'
+  let params = new URL(request.url).searchParams
+  let lang = params.get('lang')
+  let slug = params.get('post')
+  let post = getBlogPosts(isLocale(lang) ? lang : defaultLocale).find(
+    (post) => post.slug === slug
+  )
+  let title = post ? post.metadata.title : 'Yoon Lee · Operations Analyst'
 
   return new ImageResponse(
     (
