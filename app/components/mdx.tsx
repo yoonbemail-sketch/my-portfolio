@@ -273,7 +273,14 @@ let components = {
   table: TableWrapper,
 }
 
-export function CustomMDX({ openLabel, ...props }) {
+export function CustomMDX({
+  openLabel,
+  ...props
+}: {
+  source: string
+  openLabel?: string
+  components?: Record<string, any>
+}) {
   return (
     <MDXRemote
       {...props}
