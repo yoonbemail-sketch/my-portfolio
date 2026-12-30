@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 446" role="img" aria-label="제품 하나의 예: Tito’s 보드카 1.75L, 주별 병 수">
+<style>text{font-family:'IBM Plex Sans KR','Helvetica Neue',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;fill:#525252}.bg{fill:#fafafa}.grid{stroke:#e5e5e5}.base{stroke:#a3a3a3}.rest{fill:#c4c4c4}.big{fill:#257de0}.ln{fill:none;stroke:#171717;stroke-width:1.75;stroke-linejoin:round}.t{font-size:15px;fill:#171717}.b{font-weight:600;fill:#171717}@media(prefers-color-scheme:dark){text{fill:#a3a3a3}.bg{fill:#0a0a0a}.grid{stroke:#262626}.base{stroke:#525252}.rest{fill:#525252}.big{fill:#338ced}.t,.b{fill:#f5f5f5}.ln{stroke:#f5f5f5}}</style>
+<rect class="bg" width="480" height="446"/>
+<text class="t" x="0" y="16">제품 하나의 예: Tito’s 보드카 1.75L, 주별 병 수</text>
+<rect class="big" x="0" y="29" width="10" height="10" rx="2"/><text x="16" y="38">큰 주문</text><rect class="rest" x="76" y="29" width="10" height="10" rx="2"/><text x="92" y="38">나머지 주문</text><path class="ln" d="M168,34h14"/><text x="188" y="38">재고</text>
+<text class="b" x="0" y="66">미리 모를 때: 평균 재고 28,000병</text>
+<line class="base" x1="52" x2="476" y1="224.0" y2="224.0"/><text x="46" y="228.0" text-anchor="end">0</text>
+<line class="grid" x1="52" x2="476" y1="194.8" y2="194.8"/>
+<line class="grid" x1="52" x2="476" y1="165.6" y2="165.6"/><text x="46" y="169.6" text-anchor="end">20,000</text>
+<line class="grid" x1="52" x2="476" y1="136.4" y2="136.4"/>
+<line class="grid" x1="52" x2="476" y1="107.2" y2="107.2"/><text x="46" y="111.2" text-anchor="end">40,000</text>
+<line class="grid" x1="52" x2="476" y1="78.0" y2="78.0"/>
+<rect class="rest" x="52.8" y="215.8" width="6.6" height="8.2"/>
+<rect class="big" x="52.8" y="207.9" width="6.6" height="6.9"/>
+<rect class="rest" x="61.0" y="215.1" width="6.6" height="8.9"/>
+<rect class="big" x="61.0" y="214.8" width="6.6" height="0.5"/>
+<rect class="rest" x="69.1" y="213.9" width="6.6" height="10.1"/>
+<rect class="big" x="69.1" y="213.2" width="6.6" height="0.5"/>
+<rect class="rest" x="77.3" y="214.4" width="6.6" height="9.6"/>
+<rect class="big" x="77.3" y="213.3" width="6.6" height="0.5"/>
+<rect class="rest" x="85.4" y="214.4" width="6.6" height="9.6"/>
+<rect class="big" x="85.4" y="212.8" width="6.6" height="0.7"/>
+<rect class="rest" x="93.6" y="214.7" width="6.6" height="9.3"/>
+<rect class="big" x="93.6" y="197.9" width="6.6" height="15.7"/>
+<rect class="rest" x="101.7" y="216.3" width="6.6" height="7.7"/>
+<rect class="big" x="101.7" y="215.3" width="6.6" height="0.5"/>
+<rect class="rest" x="109.9" y="214.6" width="6.6" height="9.4"/>
+<rect class="big" x="109.9" y="212.8" width="6.6" height="0.8"/>
+<rect class="rest" x="118.0" y="215.2" width="6.6" height="8.8"/>
+<rect class="big" x="118.0" y="214.0" width="6.6" height="0.5"/>
+<rect class="rest" x="126.2" y="215.4" width="6.6" height="8.6"/>
+<rect class="big" x="126.2" y="173.1" width="6.6" height="41.3"/>
+<rect class="rest" x="134.3" y="217.1" width="6.6" height="6.9"/>
+<rect class="big" x="134.3" y="200.4" width="6.6" height="15.7"/>
+<rect class="rest" x="142.5" y="216.2" width="6.6" height="7.8"/>
+<rect class="big" x="142.5" y="202.7" width="6.6" height="12.5"/>
+<rect class="rest" x="150.6" y="216.2" width="6.6" height="7.8"/>
+<rect class="big" x="150.6" y="179.8" width="6.6" height="35.5"/>
+<rect class="rest" x="158.8" y="215.5" width="6.6" height="8.5"/>
+<rect class="big" x="158.8" y="206.6" width="6.6" height="7.8"/>
+<rect class="rest" x="167.0" y="215.9" width="6.6" height="8.1"/>
+<rect class="big" x="167.0" y="213.6" width="6.6" height="1.3"/>
+<rect class="rest" x="175.1" y="216.5" width="6.6" height="7.5"/>
+<rect class="big" x="175.1" y="215.5" width="6.6" height="0.5"/>
+<rect class="rest" x="183.3" y="215.6" width="6.6" height="8.4"/>
+<rect class="rest" x="191.4" y="215.3" width="6.6" height="8.7"/>
+<rect class="big" x="191.4" y="214.7" width="6.6" height="0.5"/>
+<rect class="rest" x="199.6" y="214.8" width="6.6" height="9.2"/>
+<rect class="big" x="199.6" y="205.9" width="6.6" height="7.9"/>
+<rect class="rest" x="207.7" y="215.5" width="6.6" height="8.5"/>
+<rect class="big" x="207.7" y="213.4" width="6.6" height="1.2"/>
+<rect class="rest" x="215.9" y="214.2" width="6.6" height="9.8"/>
+<rect class="big" x="215.9" y="213.7" width="6.6" height="0.5"/>
+<rect class="rest" x="224.0" y="215.1" width="6.6" height="8.9"/>
+<rect class="big" x="224.0" y="206.2" width="6.6" height="7.9"/>
+<rect class="rest" x="232.2" y="215.6" width="6.6" height="8.4"/>
+<rect class="big" x="232.2" y="167.6" width="6.6" height="47.0"/>
+<rect class="rest" x="240.3" y="214.6" width="6.6" height="9.4"/>
+<rect class="big" x="240.3" y="191.8" width="6.6" height="21.8"/>
+<rect class="rest" x="248.5" y="213.9" width="6.6" height="10.1"/>
+<rect class="big" x="248.5" y="196.2" width="6.6" height="16.7"/>
+<rect class="rest" x="256.6" y="215.1" width="6.6" height="8.9"/>
+<rect class="big" x="256.6" y="178.9" width="6.6" height="35.2"/>
+<rect class="rest" x="264.8" y="214.8" width="6.6" height="9.2"/>
+<rect class="big" x="264.8" y="211.2" width="6.6" height="2.6"/>
+<rect class="rest" x="273.0" y="214.0" width="6.6" height="10.0"/>
+<rect class="big" x="273.0" y="211.3" width="6.6" height="1.7"/>
+<rect class="rest" x="281.1" y="213.5" width="6.6" height="10.5"/>
+<rect class="big" x="281.1" y="210.7" width="6.6" height="1.7"/>
+<rect class="rest" x="289.3" y="212.8" width="6.6" height="11.2"/>
+<rect class="big" x="289.3" y="204.1" width="6.6" height="7.7"/>
+<rect class="rest" x="297.4" y="211.3" width="6.6" height="12.7"/>
+<rect class="big" x="297.4" y="203.1" width="6.6" height="7.2"/>
+<rect class="rest" x="305.6" y="214.2" width="6.6" height="9.8"/>
+<rect class="big" x="305.6" y="210.2" width="6.6" height="3.1"/>
+<rect class="rest" x="313.7" y="212.9" width="6.6" height="11.1"/>
+<rect class="big" x="313.7" y="209.7" width="6.6" height="2.2"/>
+<rect class="rest" x="321.9" y="213.2" width="6.6" height="10.8"/>
+<rect class="big" x="321.9" y="209.8" width="6.6" height="2.3"/>
+<rect class="rest" x="330.0" y="213.4" width="6.6" height="10.6"/>
+<rect class="big" x="330.0" y="211.3" width="6.6" height="1.1"/>
+<rect class="rest" x="338.2" y="214.0" width="6.6" height="10.0"/>
+<rect class="big" x="338.2" y="152.3" width="6.6" height="60.7"/>
+<rect class="rest" x="346.3" y="213.8" width="6.6" height="10.2"/>
+<rect class="big" x="346.3" y="195.1" width="6.6" height="17.6"/>
+<rect class="rest" x="354.5" y="214.6" width="6.6" height="9.4"/>
+<rect class="big" x="354.5" y="200.9" width="6.6" height="12.7"/>
+<rect class="rest" x="362.6" y="214.2" width="6.6" height="9.8"/>
+<rect class="big" x="362.6" y="178.5" width="6.6" height="34.7"/>
+<rect class="rest" x="370.8" y="213.6" width="6.6" height="10.4"/>
+<rect class="big" x="370.8" y="206.2" width="6.6" height="6.4"/>
+<rect class="rest" x="379.0" y="214.8" width="6.6" height="9.2"/>
+<rect class="rest" x="387.1" y="212.7" width="6.6" height="11.3"/>
+<rect class="rest" x="395.3" y="215.2" width="6.6" height="8.8"/>
+<rect class="big" x="395.3" y="214.2" width="6.6" height="0.5"/>
+<rect class="rest" x="403.4" y="215.7" width="6.6" height="8.3"/>
+<rect class="big" x="403.4" y="214.1" width="6.6" height="0.6"/>
+<rect class="rest" x="411.6" y="214.7" width="6.6" height="9.3"/>
+<rect class="big" x="411.6" y="213.2" width="6.6" height="0.5"/>
+<rect class="rest" x="419.7" y="214.6" width="6.6" height="9.4"/>
+<rect class="big" x="419.7" y="171.9" width="6.6" height="41.7"/>
+<rect class="rest" x="427.9" y="215.7" width="6.6" height="8.3"/>
+<rect class="big" x="427.9" y="184.7" width="6.6" height="30.0"/>
+<rect class="rest" x="436.0" y="215.6" width="6.6" height="8.4"/>
+<rect class="big" x="436.0" y="209.9" width="6.6" height="4.8"/>
+<rect class="rest" x="444.2" y="214.0" width="6.6" height="10.0"/>
+<rect class="big" x="444.2" y="205.2" width="6.6" height="7.8"/>
+<rect class="rest" x="452.3" y="215.8" width="6.6" height="8.2"/>
+<rect class="big" x="452.3" y="190.7" width="6.6" height="24.1"/>
+<rect class="rest" x="460.5" y="213.6" width="6.6" height="10.4"/>
+<rect class="big" x="460.5" y="184.6" width="6.6" height="28.0"/>
+<rect class="rest" x="468.6" y="215.4" width="6.6" height="8.6"/>
+<rect class="big" x="468.6" y="213.0" width="6.6" height="1.4"/>
+<path class="ln" d="M52,162.4H60.2V170.8H68.3V118.1H76.5V96.1H84.6V91.0H92.8V94.8H100.9V111.3H109.1V109.6H117.2V109.0H125.4V101.5H133.5V152.4H141.7V165.6H149.8V176.5H158.0V159.7H166.2V150.5H174.3V149.9H182.5V111.6H190.6V101.9H198.8V100.6H206.9V111.0H215.1V114.2H223.2V115.2H231.4V117.1H239.5V162.0H247.7V184.0H255.8V191.5H264.0V166.1H272.2V144.3H280.3V127.3H288.5V107.5H296.6V116.7H304.8V124.9H312.9V124.2H321.1V114.8H329.2V104.9H337.4V105.4H345.5V162.0H353.7V176.3H361.8V188.0H370.0V147.6H378.2V137.6H386.3V125.7H394.5V100.9H402.6V91.4H410.8V93.1H418.9V93.3H427.1V139.4H435.2V172.3H443.4V175.4H451.5V130.5H459.7V116.7H467.8V141.2H476"/>
+<text x="56.1" y="242" text-anchor="middle">12월</text>
+<text x="129.5" y="242" text-anchor="middle">2월</text>
+<text x="202.8" y="242" text-anchor="middle">4월</text>
+<text x="268.1" y="242" text-anchor="middle">6월</text>
+<text x="341.5" y="242" text-anchor="middle">8월</text>
+<text x="414.8" y="242" text-anchor="middle">10월</text>
+<text class="b" x="0" y="262">4주 전에 알 때: 평균 재고 4,200병</text>
+<line class="base" x1="52" x2="476" y1="420.0" y2="420.0"/><text x="46" y="424.0" text-anchor="end">0</text>
+<line class="grid" x1="52" x2="476" y1="390.8" y2="390.8"/>
+<line class="grid" x1="52" x2="476" y1="361.6" y2="361.6"/><text x="46" y="365.6" text-anchor="end">20,000</text>
+<line class="grid" x1="52" x2="476" y1="332.4" y2="332.4"/>
+<line class="grid" x1="52" x2="476" y1="303.2" y2="303.2"/><text x="46" y="307.2" text-anchor="end">40,000</text>
+<line class="grid" x1="52" x2="476" y1="274.0" y2="274.0"/>
+<rect class="rest" x="52.8" y="411.8" width="6.6" height="8.2"/>
+<rect class="big" x="52.8" y="403.9" width="6.6" height="6.9"/>
+<rect class="rest" x="61.0" y="411.1" width="6.6" height="8.9"/>
+<rect class="big" x="61.0" y="410.8" width="6.6" height="0.5"/>
+<rect class="rest" x="69.1" y="409.9" width="6.6" height="10.1"/>
+<rect class="big" x="69.1" y="409.2" width="6.6" height="0.5"/>
+<rect class="rest" x="77.3" y="410.4" width="6.6" height="9.6"/>
+<rect class="big" x="77.3" y="409.3" width="6.6" height="0.5"/>
+<rect class="rest" x="85.4" y="410.4" width="6.6" height="9.6"/>
+<rect class="big" x="85.4" y="408.8" width="6.6" height="0.7"/>
+<rect class="rest" x="93.6" y="410.7" width="6.6" height="9.3"/>
+<rect class="big" x="93.6" y="393.9" width="6.6" height="15.7"/>
+<rect class="rest" x="101.7" y="412.3" width="6.6" height="7.7"/>
+<rect class="big" x="101.7" y="411.3" width="6.6" height="0.5"/>
+<rect class="rest" x="109.9" y="410.6" width="6.6" height="9.4"/>
+<rect class="big" x="109.9" y="408.8" width="6.6" height="0.8"/>
+<rect class="rest" x="118.0" y="411.2" width="6.6" height="8.8"/>
+<rect class="big" x="118.0" y="410.0" width="6.6" height="0.5"/>
+<rect class="rest" x="126.2" y="411.4" width="6.6" height="8.6"/>
+<rect class="big" x="126.2" y="369.1" width="6.6" height="41.3"/>
+<rect class="rest" x="134.3" y="413.1" width="6.6" height="6.9"/>
+<rect class="big" x="134.3" y="396.4" width="6.6" height="15.7"/>
+<rect class="rest" x="142.5" y="412.2" width="6.6" height="7.8"/>
+<rect class="big" x="142.5" y="398.7" width="6.6" height="12.5"/>
+<rect class="rest" x="150.6" y="412.2" width="6.6" height="7.8"/>
+<rect class="big" x="150.6" y="375.8" width="6.6" height="35.5"/>
+<rect class="rest" x="158.8" y="411.5" width="6.6" height="8.5"/>
+<rect class="big" x="158.8" y="402.6" width="6.6" height="7.8"/>
+<rect class="rest" x="167.0" y="411.9" width="6.6" height="8.1"/>
+<rect class="big" x="167.0" y="409.6" width="6.6" height="1.3"/>
+<rect class="rest" x="175.1" y="412.5" width="6.6" height="7.5"/>
+<rect class="big" x="175.1" y="411.5" width="6.6" height="0.5"/>
+<rect class="rest" x="183.3" y="411.6" width="6.6" height="8.4"/>
+<rect class="rest" x="191.4" y="411.3" width="6.6" height="8.7"/>
+<rect class="big" x="191.4" y="410.7" width="6.6" height="0.5"/>
+<rect class="rest" x="199.6" y="410.8" width="6.6" height="9.2"/>
+<rect class="big" x="199.6" y="401.9" width="6.6" height="7.9"/>
+<rect class="rest" x="207.7" y="411.5" width="6.6" height="8.5"/>
+<rect class="big" x="207.7" y="409.4" width="6.6" height="1.2"/>
+<rect class="rest" x="215.9" y="410.2" width="6.6" height="9.8"/>
+<rect class="big" x="215.9" y="409.7" width="6.6" height="0.5"/>
+<rect class="rest" x="224.0" y="411.1" width="6.6" height="8.9"/>
+<rect class="big" x="224.0" y="402.2" width="6.6" height="7.9"/>
+<rect class="rest" x="232.2" y="411.6" width="6.6" height="8.4"/>
+<rect class="big" x="232.2" y="363.6" width="6.6" height="47.0"/>
+<rect class="rest" x="240.3" y="410.6" width="6.6" height="9.4"/>
+<rect class="big" x="240.3" y="387.8" width="6.6" height="21.8"/>
+<rect class="rest" x="248.5" y="409.9" width="6.6" height="10.1"/>
+<rect class="big" x="248.5" y="392.2" width="6.6" height="16.7"/>
+<rect class="rest" x="256.6" y="411.1" width="6.6" height="8.9"/>
+<rect class="big" x="256.6" y="374.9" width="6.6" height="35.2"/>
+<rect class="rest" x="264.8" y="410.8" width="6.6" height="9.2"/>
+<rect class="big" x="264.8" y="407.2" width="6.6" height="2.6"/>
+<rect class="rest" x="273.0" y="410.0" width="6.6" height="10.0"/>
+<rect class="big" x="273.0" y="407.3" width="6.6" height="1.7"/>
+<rect class="rest" x="281.1" y="409.5" width="6.6" height="10.5"/>
+<rect class="big" x="281.1" y="406.7" width="6.6" height="1.7"/>
+<rect class="rest" x="289.3" y="408.8" width="6.6" height="11.2"/>
+<rect class="big" x="289.3" y="400.1" width="6.6" height="7.7"/>
+<rect class="rest" x="297.4" y="407.3" width="6.6" height="12.7"/>
+<rect class="big" x="297.4" y="399.1" width="6.6" height="7.2"/>
+<rect class="rest" x="305.6" y="410.2" width="6.6" height="9.8"/>
+<rect class="big" x="305.6" y="406.2" width="6.6" height="3.1"/>
+<rect class="rest" x="313.7" y="408.9" width="6.6" height="11.1"/>
+<rect class="big" x="313.7" y="405.7" width="6.6" height="2.2"/>
+<rect class="rest" x="321.9" y="409.2" width="6.6" height="10.8"/>
+<rect class="big" x="321.9" y="405.8" width="6.6" height="2.3"/>
+<rect class="rest" x="330.0" y="409.4" width="6.6" height="10.6"/>
+<rect class="big" x="330.0" y="407.3" width="6.6" height="1.1"/>
+<rect class="rest" x="338.2" y="410.0" width="6.6" height="10.0"/>
+<rect class="big" x="338.2" y="348.3" width="6.6" height="60.7"/>
+<rect class="rest" x="346.3" y="409.8" width="6.6" height="10.2"/>
+<rect class="big" x="346.3" y="391.1" width="6.6" height="17.6"/>
+<rect class="rest" x="354.5" y="410.6" width="6.6" height="9.4"/>
+<rect class="big" x="354.5" y="396.9" width="6.6" height="12.7"/>
+<rect class="rest" x="362.6" y="410.2" width="6.6" height="9.8"/>
+<rect class="big" x="362.6" y="374.5" width="6.6" height="34.7"/>
+<rect class="rest" x="370.8" y="409.6" width="6.6" height="10.4"/>
+<rect class="big" x="370.8" y="402.2" width="6.6" height="6.4"/>
+<rect class="rest" x="379.0" y="410.8" width="6.6" height="9.2"/>
+<rect class="rest" x="387.1" y="408.7" width="6.6" height="11.3"/>
+<rect class="rest" x="395.3" y="411.2" width="6.6" height="8.8"/>
+<rect class="big" x="395.3" y="410.2" width="6.6" height="0.5"/>
+<rect class="rest" x="403.4" y="411.7" width="6.6" height="8.3"/>
+<rect class="big" x="403.4" y="410.1" width="6.6" height="0.6"/>
+<rect class="rest" x="411.6" y="410.7" width="6.6" height="9.3"/>
+<rect class="big" x="411.6" y="409.2" width="6.6" height="0.5"/>
+<rect class="rest" x="419.7" y="410.6" width="6.6" height="9.4"/>
+<rect class="big" x="419.7" y="367.9" width="6.6" height="41.7"/>
+<rect class="rest" x="427.9" y="411.7" width="6.6" height="8.3"/>
+<rect class="big" x="427.9" y="380.7" width="6.6" height="30.0"/>
+<rect class="rest" x="436.0" y="411.6" width="6.6" height="8.4"/>
+<rect class="big" x="436.0" y="405.9" width="6.6" height="4.8"/>
+<rect class="rest" x="444.2" y="410.0" width="6.6" height="10.0"/>
+<rect class="big" x="444.2" y="401.2" width="6.6" height="7.8"/>
+<rect class="rest" x="452.3" y="411.8" width="6.6" height="8.2"/>
+<rect class="big" x="452.3" y="386.7" width="6.6" height="24.1"/>
+<rect class="rest" x="460.5" y="409.6" width="6.6" height="10.4"/>
+<rect class="big" x="460.5" y="380.6" width="6.6" height="28.0"/>
+<rect class="rest" x="468.6" y="411.4" width="6.6" height="8.6"/>
+<rect class="big" x="468.6" y="409.0" width="6.6" height="1.4"/>
+<path class="ln" d="M52,402.3H60.2V408.1H68.3V406.5H76.5V410.5H84.6V410.3H92.8V394.6H100.9V408.4H109.1V406.8H117.2V408.4H125.4V367.1H133.5V393.9H141.7V394.1H149.8V369.7H158.0V396.9H166.2V406.0H174.3V408.3H182.5V409.2H190.6V408.3H198.8V400.9H206.9V410.2H215.1V411.5H223.2V402.6H231.4V362.8H239.5V388.5H247.7V394.1H255.8V375.3H264.0V408.1H272.2V407.9H280.3V408.4H288.5V402.4H296.6V403.3H304.8V406.0H312.9V406.8H321.1V406.9H329.2V408.1H337.4V348.4H345.5V390.5H353.7V395.7H361.8V372.7H370.0V400.4H378.2V407.7H386.3V407.7H394.5V408.0H402.6V405.4H410.8V404.8H418.9V361.3H427.1V374.4H435.2V401.0H443.4V397.3H451.5V382.2H459.7V379.0H467.8V408.3H476"/>
+<text x="56.1" y="438" text-anchor="middle">12월</text>
+<text x="129.5" y="438" text-anchor="middle">2월</text>
+<text x="202.8" y="438" text-anchor="middle">4월</text>
+<text x="268.1" y="438" text-anchor="middle">6월</text>
+<text x="341.5" y="438" text-anchor="middle">8월</text>
+<text x="414.8" y="438" text-anchor="middle">10월</text>
+</svg>

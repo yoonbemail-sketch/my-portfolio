@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock and notice planner</title>
+<meta name="claude:search" content="An interactive stock simulator for one product in a liquor warehouse. Pick a product, a lead time and how many weeks ahead big orders are announced, and see the weekly orders, the stock on hand and how much stock is needed to fill 95 to 99% of demand. In English and Korean, with a weekly column chart and five comparison bars. Similar to a safety stock or reorder point calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* The site's memo look (DESIGN.md): neutral paper and ink, hairlines, no shadows. Blue is kept for big orders. */
+:root{color-scheme:light dark;--paper:light-dark(#fafafa,#0a0a0a);--raised:light-dark(#f5f5f5,#171717);--ink:light-dark(#171717,#f5f5f5);--body:light-dark(#262626,#e5e5e5);--ink2:light-dark(#525252,#a3a3a3);--rule:light-dark(#e5e5e5,#262626);--edge:light-dark(#a3a3a3,#525252);--rest:light-dark(#c4c4c4,#525252);--big:light-dark(#257de0,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.65 "IBM Plex Sans KR",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1,h2{color:var(--ink);font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.625rem,4vw,2.25rem);line-height:1.2}h2{font-size:1.125rem;line-height:1.4}
+p{margin:.5rem 0 0;max-width:68ch}.small{font-size:.875rem;line-height:1.5;color:var(--ink2)}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:2px}
+.ctl{display:grid;gap:1rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));margin-top:1.25rem;border-top:1px solid var(--rule);padding-top:1.25rem}
+fieldset{border:0;padding:0;margin:0}legend,label{padding:0;font-weight:500;color:var(--ink);font-size:.9375rem;display:block}
+.seg{display:flex;margin-top:.375rem}
+.seg button{flex:1 1 0;min-height:44px;padding:0 .125rem;margin-left:-1px;border:1px solid var(--rule);background:var(--raised);color:var(--ink2);font:inherit;font-size:.9375rem;font-weight:500;line-height:1.2;cursor:pointer}
+.seg button:first-child{margin-left:0}.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:600;position:relative;z-index:1}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:0;min-height:44px;padding:0 .5rem;width:100%;margin-top:.375rem}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,svg:focus-visible{outline:2px solid var(--big);outline-offset:2px;z-index:2}
+.big{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline;margin-top:1.5rem;color:var(--ink);line-height:1.35}
+.big b{font-size:clamp(2.25rem,8vw,3.25rem);line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);margin-top:1.75rem}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:2.5rem}}
+.two>section{border-top:1px solid var(--rule);padding-top:1rem}
+.key{display:flex;flex-wrap:wrap;gap:.125rem 1rem;margin-top:.375rem;font-size:.875rem;color:var(--ink2)}
+.key i{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.35em}.key .l{height:0;width:1.1em;border-top:2px solid var(--ink);border-radius:0;vertical-align:.25em}
+#plot{display:block;width:100%;height:250px;margin-top:.5rem;touch-action:pan-y}#plot text{font:12px "IBM Plex Sans KR",sans-serif;fill:var(--ink2)}
+.read{min-height:3em}
+.bars{margin-top:.5rem}.bars button{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:left;border:0;background:none;padding:.35rem 0;min-height:44px;font:inherit;font-size:.9375rem;color:var(--ink2);cursor:pointer}
+.bars span.b{display:flex;align-items:center;gap:.5rem}.bars i{display:block;height:14px;background:var(--rest);border-radius:0 3px 3px 0;flex:none}
+.bars button[aria-pressed=true]{color:var(--ink);font-weight:600}.bars button[aria-pressed=true] i{background:var(--big)}.bars em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lang{display:flex;justify-content:flex-end;gap:.25rem;font-size:.875rem;color:var(--ink2);margin:-.75rem -.5rem .25rem}
+.lang button{border:0;background:none;padding:0 .5rem;min-height:44px;font:inherit;color:inherit;cursor:pointer}.lang button[aria-pressed=true]{color:var(--ink);font-weight:500}.lang span{align-self:center;color:var(--edge)}
+.scroll{overflow-x:auto;max-height:22rem}table{border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums;width:100%}th,td{text-align:right;padding:.3rem 0 .3rem .75rem;border-bottom:1px solid var(--rule);font-weight:400}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:nowrap}
+details{margin-top:1.75rem;border-top:1px solid var(--rule);padding-top:.75rem}summary{cursor:pointer;font-weight:500;color:var(--ink);min-height:32px}ul{margin:.5rem 0 0;padding-left:1.2rem;max-width:68ch}li{margin:.35rem 0}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="lang" id="lang" role="group" aria-label="Language / 언어"><button type="button" id="l-en" data-v="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" id="l-ko" data-v="ko" lang="ko" aria-label="한국어">KO</button></div>
+<h1 data-t="h1">How much stock does one product need?</h1>
+<p data-t="lede">Pick a best seller from Iowa’s liquor warehouse. Then change how early the big orders are announced and watch the stock it needs.</p>
+<p id="wait" data-t="wait">Loading the orders…</p>
+<div id="tool" hidden>
+  <div class="ctl">
+    <div><label for="prod" data-t="prodL">Product</label><select id="prod"></select></div>
+    <fieldset><legend data-t="noticeL">Big orders are announced</legend><div class="seg" id="notice"></div></fieldset>
+    <fieldset><legend data-t="leadL">Weeks from order to arrival</legend><div class="seg" id="lead"></div></fieldset>
+    <fieldset><legend data-t="fillL">Share of demand to fill</legend><div class="seg" id="fill"></div></fieldset>
+  </div>
+  <div aria-live="polite"><p class="big"><b id="n"></b><span id="n2"></span></p><p id="say"></p></div>
+  <div class="two">
+    <section><h2 data-t="chartH">Weekly orders and stock</h2>
+      <p class="key"><span><i style="background:var(--big)"></i><span data-t="kBig">Big orders ($2,000 or more)</span></span><span><i style="background:var(--rest)"></i><span data-t="kRest">All other orders</span></span><span><i class="l"></i><span data-t="kStock">Stock at the start of the week</span></span></p>
+      <svg id="plot" role="img" tabindex="0"></svg><p class="small read" id="read"></p></section>
+    <section><h2 data-t="barsH">Stock needed, by weeks of notice</h2><div class="bars" id="bars"></div><p class="small" id="cliff"></p></section>
+  </div>
+  <details><summary data-t="tblS">Show the weeks as a table</summary><div class="scroll"><table><thead><tr><th scope="col" data-t="cW">Week of</th><th scope="col" data-t="cA">Ordered</th><th scope="col" data-t="cB">In big orders</th><th scope="col" data-t="cS">Stock at start</th><th scope="col" data-t="cM">Not filled</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+  <details open><summary data-t="howS">What is real and what is assumed</summary><ul>
+    <li data-t="r1">Real: every order in the chart, its week and its size, from the State of Iowa’s public invoice data, December 2025 to November 2026. Stock value uses Iowa’s own cost per bottle.</li>
+    <li data-t="r2">Assumed: the time from order to arrival, one order a week, and that a customer who gets nothing does not come back. Iowa does not publish its real stock or lead times.</li>
+    <li data-t="r3">Each week the warehouse orders enough to cover the lead time plus one week: the average of the last 13 weeks, plus the big orders it already knows, plus safety stock from its own past errors.</li>
+    <li data-t="r4">The safety stock is set to just reach the share of demand you pick, so every option gives the same service.</li>
+  </ul></details>
+</div>
+</main>
+<script src="engine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

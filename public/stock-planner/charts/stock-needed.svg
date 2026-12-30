@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" role="img" aria-label="Average stock needed to fill 98% of sales: Simple average 15.5, Machine learning forecast 12.2, 4 weeks’ notice on big orders 8.6, Both 7.3">
+<style>text{font-family:'IBM Plex Sans KR','Helvetica Neue',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;fill:#525252}.bg{fill:#fafafa}.grid{stroke:#e5e5e5}.base{stroke:#a3a3a3}.rest{fill:#c4c4c4}.big{fill:#257de0}.ln{fill:none;stroke:#171717;stroke-width:1.75;stroke-linejoin:round}.t{font-size:15px;fill:#171717}.b{font-weight:600;fill:#171717}@media(prefers-color-scheme:dark){text{fill:#a3a3a3}.bg{fill:#0a0a0a}.grid{stroke:#262626}.base{stroke:#525252}.rest{fill:#525252}.big{fill:#338ced}.t,.b{fill:#f5f5f5}.ln{stroke:#f5f5f5}}</style>
+<rect class="bg" width="480" height="250"/>
+<text class="t" x="0" y="16">Average stock needed to fill 98% of sales</text>
+<text x="0" y="44">Simple average</text>
+<path class="rest" d="M0,52h356.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-356.0z"/>
+<text class="b" x="368.0" y="67">$15.5M<tspan font-weight="400"></tspan></text>
+<text x="0" y="98">Machine learning forecast</text>
+<path class="rest" d="M0,106h278.6a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-278.6z"/>
+<text class="b" x="290.6" y="121">$12.2M<tspan font-weight="400">  −21%</tspan></text>
+<text x="0" y="152" class="b">4 weeks’ notice on big orders</text>
+<path class="big" d="M0,160h195.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-195.5z"/>
+<text class="b" x="207.5" y="175">$8.6M<tspan font-weight="400">  −45%</tspan></text>
+<text x="0" y="206">Both</text>
+<path class="rest" d="M0,214h165.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-165.7z"/>
+<text class="b" x="177.7" y="229">$7.3M<tspan font-weight="400">  −53%</tspan></text>
+</svg>
