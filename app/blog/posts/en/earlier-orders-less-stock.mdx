@@ -1,0 +1,127 @@
+---
+title: 'Hold Less Stock: Better Forecasts or Earlier Orders?'
+publishedAt: '2026-12-30'
+summary: 'I compared both on real orders from 27 million public records. Knowing 1 in every 160 orders four weeks ahead cuts the stock a warehouse needs by 45%. A machine learning forecast cuts it by 21%.'
+tools: 'Python, SQL, LightGBM, simulation'
+demo: '/stock-planner/index.html?lang=en'
+demoLabel: 'Try the stock planner'
+---
+
+## The answer
+
+**To hold less stock, ask a few big customers to order four weeks ahead. Do that before you build a better forecast.** I tested both on Iowa's public liquor records. The state is the [only wholesaler of spirits](https://www.legis.iowa.gov/docs/code//123.22.pdf) to its stores, as the LCBO is [in Ontario](https://www.agco.ca/en/news/lcbo-becomes-exclusive-wholesaler-beverage-alcohol-april-1-2026). So its records show every order from every store: 27 million order lines since 2016.
+
+<figure className="my-8">
+  <img
+    src="/stock-planner/charts/stock-needed.svg"
+    alt="Bar chart of the average stock needed to fill 98% of sales. A simple average needs $15.5 million, a machine learning forecast $12.2 million, four weeks' notice on big orders $8.6 million, and both together $7.3 million."
+    width="480"
+    height="250"
+    className="w-full max-w-[600px] h-auto"
+  />
+</figure>
+
+Every bar fills the same 98% of sales, so less stock does not mean more lost sales. A **big order** is one store ordering $2,000 or more of one product in a day. That is 1 in every 160 order lines (one product on one order), and 19% of sales.
+
+**The orders are real. The stock is simulated,** because Iowa does not publish its stock levels. I assumed that a delivery arrives three weeks after the warehouse orders it.
+
+[Try it with one product](/stock-planner/index.html?lang=en)
+
+## Why so few orders matter
+
+A warehouse holds extra stock for surprises, and big orders are most of the surprise. This is the best seller, a 1.75 L bottle of Tito's vodka:
+
+<figure className="my-8">
+  <img
+    src="/stock-planner/charts/one-product.svg"
+    alt="Two charts of the same product over 52 weeks, December 2025 to November 2026. Weekly orders are mostly flat, with tall spikes made of big orders. With no notice, the stock line stays high all year, at 28,000 bottles on average. With four weeks' notice it stays low and rises only before each spike, at 4,200 bottles on average."
+    width="480"
+    height="446"
+    className="w-full max-w-[600px] h-auto"
+  />
+</figure>
+
+Only 4% of its orders are big, but they are 56% of the bottles. Without them, sales are nearly flat. With no notice, the warehouse has to be ready for a spike every week. With four weeks' notice, it orders the bottles when it hears about them.
+
+**Isn't it obvious that knowing orders early helps?** It is, so I checked how much depends on which orders. Knowing a random 18% of order lines, about the same share of sales, cuts the stock by only 14–16%.
+
+## Start with four chains and fifty products
+
+Four chains place 71% of the big orders by value: Hy-Vee, Sam's Club, Costco and Fareway.
+
+| Who gives notice | Lines a week | Stock |
+| --- | ---: | ---: |
+| Every store with a big order | 269 | −45% |
+| Four chains, all products | 178 | −37% |
+| Four chains, 100 best sellers | 129 | −28% |
+| **Four chains, 50 best sellers** | **106** | **−25%** |
+| Four chains, 25 best sellers | 79 | −20% |
+| No one, machine learning forecast | 0 | −21% |
+
+"Lines a week" is how many orders someone has to collect. About a hundred a week fit in one spreadsheet, and they save a little more than the forecast does.
+
+**Do the chains know four weeks ahead?** I can't tell from the data, but these orders look planned. About 60% of the four chains' big-order dollars fall in weeks when at least three of their stores placed one for the same product. In the week of October 12, 2026, 31 Hy-Vee stores did that for the vodka above. The warehouse cannot see this in its own price list: only 1–2% of big-order dollars fall in weeks with a price cut. So it has to ask.
+
+## What I would do
+
+1. **Give each product its own safety stock,** based on how far off its past forecasts were. Holding the same number of weeks for every product needs $20.9 million. This one formula brings it to $15.5 million.
+2. **Ask the four chains about fifty products.** At a holding cost of 20% a year, holding less stock saves about $770,000 a year. That pays for a discount of up to 2.3% on those orders.
+3. **Then build the forecast.** On top of notice, it takes off another 15%.
+
+The forecast is still worth having. Its error over four weeks was 27% lower than the simple average's. But to save as much as notice on every big order, the error would have to be 45–48% lower.
+
+## When it breaks
+
+I changed one thing at a time, with notice on every big order:
+
+| Case | Stock |
+| --- | ---: |
+| As planned | −45% |
+| Amounts wrong by up to 50% | −43% |
+| A quarter arrive a week later than announced | −41% |
+| 1 in 5 announced orders never comes | −39% |
+| Half of the stores take part | −24% |
+| **Three weeks' notice, not four** | **−22%** |
+| Two weeks' notice | −14% |
+
+- **Timing matters most.** An order today has to cover three weeks of delivery plus one week until the next order. Notice one week short of that loses half of the gain.
+- **Rough amounts are fine.** A chain that says "about 2,000 bottles" four weeks ahead is worth more than an exact number two weeks ahead.
+
+With notice as long as the delivery time plus a week, the cut was 37–45% for deliveries of one to eight weeks. The forecast stayed behind at every length I tried, with 14–27%.
+
+## How I tested it
+
+1. **The rule.** Every week, the warehouse orders enough full cases for the next four weeks, plus safety stock. Demand it cannot fill is lost.
+2. **The same service.** I raised the safety stock in each case until 98% of sales were filled, and compared the stock.
+3. **One year to choose, two years to test.** I chose the methods on December 2023 to November 2024, and wrote down what I expected. Then I opened the next two years, with almost 5 million order lines. Notice cut the stock by 44% and 46%, and the forecast by 24% and 19%. I chose the fifty products and checked the price cuts after that.
+4. **Error range.** Notice needs 17–42% less stock than the forecast. That covers the 95% range of both years.
+5. **A second simulator.** I wrote the stock rule again in a different way, and ran 20 products with and without notice in two of the years. 76 of the 80 results matched exactly, and the stock in the other four was within 0.1%.
+6. **Another business.** At a [British online gift wholesaler](https://archive.ics.uci.edu/dataset/502/online+retail+ii), 1% of order lines were £200 or more. Knowing those early cut the stock by 58%.
+
+## Limits
+
+- **I have not asked the chains.** That is the first thing to do. If they cannot commit four weeks ahead, the other way is to deliver big orders four weeks after they are placed, and they may not accept that.
+- **It is a simulation.** Delivery time, weekly ordering, lost demand and the 20% holding cost are my assumptions. In Iowa the suppliers are [paid only once a bottle is sold](https://www.legis.iowa.gov/docs/iac/chapter/05-13-2026.701.1001.pdf), so the savings would be partly theirs. Read the percentages, not the dollars.
+- **Invoices show what was shipped, not what stores wanted.** Leaving out products with signs of a real shortage gave almost the same result (−46% to −47%).
+- **Products that sell rarely are left out.** I kept those sold in at least 26 of the 52 weeks before each year: about 2,600 products and 89% of sales. With every product sold at least once in those weeks, notice still cut the stock by 45–47%.
+- **The measure matters.** Counted as product-weeks with no shortage, notice cuts the stock by 28–30%, and the forecast by 17–18%.
+- **A store could split a big order to avoid the rule.** I would add up a chain's orders before checking them against $2,000.
+- This is my own analysis of public data, not a State of Iowa report.
+
+## Try it
+
+Pick a product and change how early the big orders are announced.
+
+<DemoEmbed
+  src="/stock-planner/index.html?lang=en"
+  href="/stock-planner/index.html?lang=en"
+  title="Stock and notice planner"
+/>
+
+## Tools
+
+Python (pandas, NumPy, LightGBM), DuckDB (SQL), JavaScript
+
+The idea is not new. [Hariharan and Zipkin](https://ideas.repec.org/a/inm/ormnsc/v41y1995i10p1599-1607.html) (1995) showed that hearing about demand earlier works like a shorter delivery time. [Dekker, Kleijn and de Kok](https://repub.eur.nl/pub/1383) (1996) showed that serving large orders separately can cut stock costs. This project measures how much it is worth on real orders, next to a better forecast.
+
+The data is [Iowa Liquor Sales](https://catalog.data.gov/dataset/iowa-liquor-sales-2026) from the State of Iowa and [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository, both under CC BY 4.0.
